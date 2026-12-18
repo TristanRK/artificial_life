@@ -1,0 +1,8 @@
+# Development log
+
+## 18 December 2026
+
+- Preserved the historical prototypes and handover. Created the phase-0a/engine-benchmarks branch.
+- Baseline checkpoint 65d5091 includes the scientific principles and first workload. Replaced restricted macOS time measurements with per-child wait4.
+- Added controlled integer workloads with independent site updates, threaded execution and a periodic spatial comparison. Used an isolated environment for Numba and SciPy.
+- Numba inferred an optional index for dictionary get. Explicit membership and indexing keep hash chain indices integral.

@@ -35,3 +35,41 @@ loop runs in Python. No Numba, GPU, within-world parallelism or sustained
 throughput tests were performed. Before locking the engine choice, compare
 radius-based neighbour queries against a brute-force reference, standardise
 index widths and repeat with randomised order across larger populations.
+
+## Decision after round two · 18 December 2026
+
+Select C++ for the headless engine and Python for experiment configuration,
+batch control and analysis. Start with coarse calls across that boundary
+(run a batch, read a snapshot), contiguous arrays and a uniform spatial grid.
+Keep the frontend independent. No engine or binding has been implemented yet.
+
+The [experiment log](EXPERIMENT_LOG.md) shows C++ led all tested animal cases
+and the largest landscape, with low process memory in round one. Julia led
+the eight-worker environmental test. Rust was competitive on single-worker
+decisions and offers stronger compile-time memory safeguards. Numba made
+Python viable for prototypes. The choice prioritises consistent throughput
+and memory headroom. Small margins could change across machines. GPU,
+distributed execution and long-term maintainability remain unmeasured.
+
+### Extensibility review
+
+This is source inspection, without a timed change exercise. All four kernels
+hardcode species counts and decision rules. Adding species currently changes
+the species calculation. A heritable trait or environmental variable requires
+new state, initialisation, update and checksum logic. None includes inheritance.
+Separate these responsibilities in the engine.
+
+| Change | Design for Phase 1 | Verification |
+| --- | --- | --- |
+| Species with existing rules | Parameter table entry | Existing species still replay |
+| Feeding or behaviour rule | Select a compiled policy per group | Density sweep or scripted encounter |
+| Environmental field | Typed grid with explicit units and budget | Conservation test |
+| Heritable trait | Individual array with reproduction and checkpoint support | Parent-offspring and resume tests |
+
+Julia functions and multiple dispatch simplify adding alternative rules.
+Rust's disjoint slices constrain shared mutation. Numba requires compiled
+types in hot loops, illustrated by the optional hash index failure. C++
+requires explicit lifetime and race checks. Use owned containers, immutable
+inputs and separate outputs, with sanitizers and deterministic reference
+tests before optimising. Revisit the index for clustered, sparse or variable
+radius workloads. Validate the C++ port against the same boundary fixture.
