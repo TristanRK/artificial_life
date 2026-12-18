@@ -358,3 +358,80 @@ section p {
     display: block;
   }
 }
+.legend {
+  font-size: 13px;
+  margin: 14px 0;
+}
+.legend p {
+  margin: 5px 0;
+}
+.legend input[type="number"] {
+  width: 84px;
+}
+.legend form,
+.reference {
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.gradient {
+  height: 10px;
+  border-radius: 4px;
+  margin: 10px 0 5px;
+}
+.ticks,
+.classes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.classes span {
+  flex: 1;
+  text-align: center;
+}
+.clip {
+  background: #fff0cb;
+  color: #8c4516;
+  padding: 6px;
+  border-radius: 6px;
+}
+.stats {
+  font-size: 13px;
+  grid-column: 1/-1;
+}
+.stats h2 {
+  margin: 18px 0 10px;
+  border-top: 1px solid #ddd;
+  padding-top: 14px;
+}
+.stats .row {
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.stats button {
+  margin-top: 9px;
+}
+.layout > section > .row,
+.reference {
+  flex-wrap: wrap;
+}
+.map {
+  aspect-ratio: 1;
+}
+.layout > section select {
+  max-width: 100%;
+}
+@media (max-width: 720px) {
+  .layout > section {
+    min-width: 0;
+  }
+  .reference button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .legend label {
+    display: block !important;
+  }
+  .ticks {
+    font-size: 11px;
+  }
+}

@@ -14,9 +14,28 @@ const assert = require("node:assert/strict");
     const click = (name) => button(name).click();
     const ready = () =>
       p.waitForFunction(() => !document.querySelector("fieldset")?.disabled);
-    await p.goto("http://127.0.0.1:8731");
+    await p.goto("http://127.0.0.1:8732");
     await p.getByText("Day 365", { exact: true }).first().waitFor();
     await p.screenshot({ path: "/private/tmp/landscape.png", fullPage: true });
+    const scale = p.getByLabel("Colour scale");
+    await scale.selectOption("Automatic");
+    await click("Lock range");
+    await p.getByLabel("Max", { exact: true }).fill("2");
+    await click("Apply");
+    await p.getByText(/outside the scale/).waitFor();
+    await scale.selectOption("Logarithmic");
+    await click("Set reference");
+    await ready();
+    await click("Since day 365");
+    await p.getByText(/Nearly uniform/).waitFor();
+    await p.getByLabel("Map layer").selectOption("0");
+    await click("Start dry period");
+    await ready();
+    await p.getByText(/30 dry days/).waitFor();
+    await click("End dry period");
+    await ready();
+    await click("Apply patch loss");
+    await ready();
     await click("Branch");
     await p.getByText("Compare maps").waitFor();
     await click("Clear");
@@ -33,6 +52,8 @@ const assert = require("node:assert/strict");
     await ready();
     await click("+1d");
     await p.getByText("Day 366", { exact: true }).first().waitFor();
+    await click("Last day");
+    await p.getByText(/Orange loss/).waitFor();
     await click("Load");
     await p
       .getByRole("dialog")

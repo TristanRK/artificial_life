@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 _vector = np.ctypeslib.ndpointer(np.float64, flags=('C_CONTIGUOUS', 'ALIGNED'))
-_evolve = ct.CDLL(str(Path(__file__).with_name('engine.so'))).evolve
-_evolve.argtypes = [ct.c_int, ct.c_int, ct.c_double] + [_vector]*4
+_evolve = ct.CDLL(str(Path(__file__).with_name('engine.so'))).evolve_v2
+_evolve.argtypes = [ct.c_int, ct.c_int, ct.c_double] + [_vector]*4 + [ct.c_void_p]
 _evolve.restype = ct.c_int
 FLUX = ('rain', 'infiltration', 'uptake', 'soil_loss', 'growth', 'mortality')
 REVISION = 'dryland-euler-1'
@@ -31,6 +31,7 @@ class Config:
     soil: float = .1
     spread: float = .1
     feedback: bool = True
+    variation: float = 0.
 
     def __post_init__(self):
         if not (type(self.n) is int and 3 <= self.n <= 26000 and
@@ -38,7 +39,7 @@ class Config:
             raise ValueError('Invalid grid or step count')
         if not all(np.isfinite(v) and v >= 0 for v in asdict(self).values()):
             raise ValueError('Nonfinite or negative parameter')
-        if min(self.h,self.k1,self.k2) <= 0 or self.bare > 1:
+        if min(self.h,self.k1,self.k2) <= 0 or self.bare > 1 or self.variation > 1:
             raise ValueError('Invalid spacing, saturation or bare fraction')
 
     def rates(self, rain):
@@ -48,7 +49,7 @@ class Config:
                          -1 if self.feedback else 1/9], dtype=np.float64)
 
 
-def integrate(fields, cfg, rain, count):
+def integrate(fields, cfg, rain, count, pattern=None):
     """Return a new state and daily diagnostics without mutating inputs."""
     data = np.array(fields, dtype=np.float64, order='C', copy=True)
     if data.shape != (3,cfg.n,cfg.n) or not np.isfinite(data).all() or data.min()<0:
@@ -57,7 +58,13 @@ def integrate(fields, cfg, rain, count):
         raise ValueError('Invalid rainfall or step count')
     scratch = np.empty_like(data)
     stats = np.zeros(9)
-    index = _evolve(cfg.n,count,1/cfg.steps,data,scratch,cfg.rates(rain),stats)
+    if pattern is not None:
+        pattern = np.require(pattern,dtype=np.float64,requirements=['C','A'])
+        if (pattern.shape != (cfg.n,cfg.n) or pattern.min()<0 or
+                not np.isclose(pattern.mean(),1,rtol=0,atol=1e-12)):
+            raise ValueError('Rain multipliers must be nonnegative with mean one')
+    index = _evolve(cfg.n,count,1/cfg.steps,data,scratch,cfg.rates(rain),stats,
+                    None if pattern is None else pattern.ctypes.data)
     if index < 0:
         raise ArithmeticError({-1:'Subdivision limit',-2:'Invalid state',
                                -3:'Balance failure'}[index])
@@ -67,6 +74,7 @@ def integrate(fields, cfg, rain, count):
 class World:
     def __init__(self, cfg=Config(), seed=0, fields=None):
         self.cfg = cfg
+        self.weather_seed = seed
         self.rng = np.random.Generator(np.random.PCG64(seed))
         if fields is None:
             noise = self.rng.uniform(-1,1,(cfg.n,cfg.n))
@@ -95,7 +103,16 @@ class World:
             raise ValueError('Use whole nonnegative days')
         for _ in range(days):
             rain = self.schedule.get(self.day,self.cfg.rain)
-            fields,s = integrate(self.fields,self.cfg,rain,self.cfg.steps)
+            pattern = None
+            if rain and self.cfg.variation:
+                # Paired worlds share the same weather on the same date,
+                # even after a drought or a random vegetation disturbance.
+                weather = np.random.default_rng([self.weather_seed,self.day])
+                index = np.arange(self.cfg.n)*10//self.cfg.n
+                tiles = weather.uniform(-1,1,(10,10))
+                pattern = 1+self.cfg.variation*tiles[index[:,None],index]
+                pattern /= pattern.mean()
+            fields,s = integrate(self.fields,self.cfg,rain,self.cfg.steps,pattern)
             totals = self.totals+s[:6]
             o,w,p = means = fields.mean(axis=(1,2))
             water = self.initial[:2].sum()+totals[0]+self.external[0]
@@ -116,7 +133,7 @@ class World:
         return self
 
     def save(self, path):
-        meta = dict(revision=REVISION,cfg=asdict(self.cfg),day=self.day,
+        meta = dict(weather_seed=self.weather_seed,revision=REVISION,cfg=asdict(self.cfg),day=self.day,
                     schedule=self.schedule,rng=self.rng.bit_generator.state,
                     history=self.history)
         with open(path,'wb') as f:
@@ -133,6 +150,7 @@ class World:
             if 'external' in data:
                 world.external = data['external']
             world.initial,world.totals = data['initial'],data['totals']
+        world.weather_seed = meta.get('weather_seed',0)
         world.day,world.history = meta['day'],meta['history']
         world.schedule = {int(k):v for k,v in meta['schedule'].items()}
         world.rng.bit_generator.state = meta['rng']

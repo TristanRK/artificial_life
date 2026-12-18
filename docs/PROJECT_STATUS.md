@@ -1,6 +1,6 @@
 # Project status · 18 December 2026
 
-Phase 2B live laboratory is available on phase-2b/live-laboratory.
+Phase 2B.1 live diagnostics are available on phase-2b1/diagnostics at http://127.0.0.1:8732.
 Double-click Living Landscape.command on the development Mac. See the
 [application guide](../lab/README.md) and [engine guide](../landscape/README.md).
 

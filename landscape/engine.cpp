@@ -11,6 +11,7 @@ struct Stepper {
            mortality, surface, soil, spread, fixed;
     double *old, *next, *stats;
     double max_p, min_w;
+    const double *pattern;
 
     double lap(const double *v, int i, int x, int up, int down) const {
         return v[up+x]+v[down+x]+v[x ? i-1 : i+n-1]
@@ -38,7 +39,8 @@ struct Stepper {
                 double a=fixed<0 ? alpha*(p[i]+k2*bare)/(p[i]+k2) : fixed;
                 double inf=a*o[i], use=uptake*p[i]*w[i]/(w[i]+k1);
                 double drain=loss*w[i], grow=conversion*use, die=mortality*p[i];
-                double O=o[i]+dt*(rain-inf+surface*inv_area*lap(o,i,x,up,down));
+                double input = pattern ? rain*pattern[i] : rain;
+                double O=o[i]+dt*(input-inf+surface*inv_area*lap(o,i,x,up,down));
                 double W=w[i]+dt*(inf-use-drain+soil*inv_area*lap(w,i,x,up,down));
                 double P=p[i]+dt*(grow-die+spread*inv_area*lap(p,i,x,up,down));
                 if (!(O>=0 && W>=0 && P>=0 && std::isfinite(O+W+P))) return 2;
@@ -47,7 +49,7 @@ struct Stepper {
                 max_p=std::max(max_p,P);
                 row[0]+=inf; row[1]+=use; row[2]+=drain;
                 row[3]+=grow; row[4]+=die;
-                row[5]+=(O-o[i])+(W-w[i])-dt*(rain-use-drain);
+                row[5]+=(O-o[i])+(W-w[i])-dt*(input-use-drain);
                 row[6]+=P-p[i]-dt*(grow-die);
             }
             for(int j=0;j<7;j++) totals[j]+=row[j];
@@ -68,11 +70,11 @@ struct Stepper {
 
 // Python validates dimensions, rates and disjoint contiguous buffers.
 // Return the active buffer index, or a negative error code.
-extern "C" int evolve(int n, int count, double dt, double *data, double *scratch,
-                      const double *cfg, double *stats) {
+extern "C" int evolve_v2(int n, int count, double dt, double *data, double *scratch,
+                      const double *cfg, double *stats, const double *pattern) {
     Stepper s{n,n*n,1/(cfg[0]*cfg[0]),cfg[1],cfg[2],cfg[3],cfg[4],cfg[5],
               cfg[6],cfg[7],cfg[8],cfg[9],cfg[10],cfg[11],cfg[12],cfg[13],
-              data,scratch,stats,0,INFINITY};
+              data,scratch,stats,0,INFINITY,pattern};
     for(int i=0;i<s.cells;i++){
         s.max_p=std::max(s.max_p,data[i+2*s.cells]);
         s.min_w=std::min(s.min_w,data[i+s.cells]);

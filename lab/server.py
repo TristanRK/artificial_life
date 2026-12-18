@@ -18,7 +18,7 @@ from landscape import World, Config
 ROOT = Path(__file__).parent
 SAVES = ROOT/'saves'
 LIMITS = dict(rain=4, alpha=.5, surface=200, mortality=.5, conversion=15,
-              uptake=.08, spread=1, loss=.4)
+              uptake=.08, spread=1, loss=.4, variation=1)
 app = FastAPI()
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1'])
 
@@ -34,10 +34,16 @@ class Lab:
         self.seed = seed or 0
         self.control = self.fork = None
         self.events = []
+        self.pin()
+        self.delta = None
 
-    def brush(self, tool, points, radius):
+    def pin(self):
+        self.reference = self.world.fields[2].copy()
+        self.ref_day = self.world.day
+
+    def brush(self, tool, points, radius, fraction=None):
         w = self.world
-        if tool not in ('water','plant','clear') or not 1 <= radius <= 25 or not 1 <= len(points) <= 500:
+        if (tool not in ('water','plant','clear') and not (tool=='thin' and fraction)) or not 1 <= radius <= 25 or not 1 <= len(points) <= 500:
             raise ValueError('Invalid stroke')
         n = w.cfg.n
         mask = np.zeros((n,n),bool)
@@ -49,6 +55,8 @@ class Lab:
         field = w.fields[index]
         before = field[mask]
         after = 0 if tool=='clear' else before+(5 if index==0 else 4)
+        if tool=="thin":
+            after = before*(1-fraction)
         field[mask] = after
         w.external[index//2] += np.sum(after-before)/field.size
 
@@ -62,6 +70,9 @@ class Lab:
                     if w is not None:
                         w.save(path/key)
                         z.write(path/key,key)
+                np.savez_compressed(path/'maps.npz',ref=self.reference,day=self.ref_day,
+                                    delta=self.delta if self.delta is not None else np.empty(0))
+                z.write(path/'maps.npz','maps')
                 z.writestr('session',json.dumps([self.seed,self.fork,self.events]))
             (path/'bundle').rename(SAVES/(name+'.zip'))
         return name
@@ -77,6 +88,13 @@ class Lab:
                 return World.load(file)
             active = read('active')
             control = read('control') if fork is not None else None
+            ref,day,delta = active.fields[2].copy(),active.day,None
+            if 'maps' in z.namelist():
+                with z.open('maps') as buf, np.load(buf,allow_pickle=False) as maps:
+                    ref,day = maps['ref'],int(maps['day'])
+                    if maps['delta'].size:
+                        delta = maps['delta']
+        self.reference,self.ref_day,self.delta = ref,day,delta
         self.world,self.control,self.seed,self.fork,self.events = active,control,seed,fork,events
 
     def handle(self, msg):
@@ -88,6 +106,7 @@ class Lab:
             if type(days) is not int or not 1<=days<=4:
                 raise ValueError('Invalid batch')
             for _ in range(days):
+                previous = w.fields[2]
                 if self.control is None:
                     w.run(1)
                 else:
@@ -100,6 +119,24 @@ class Lab:
                         w.fields,w.day,w.totals,length = state
                         del w.history[length:]
                         raise
+                self.delta = w.fields[2]-previous
+        elif op=='pin':
+            self.pin()
+            note = f'Biomass reference set at day {w.day}'
+        elif op=='drought':
+            duration = msg['days']
+            if type(duration) is not int or not 0<=duration<=365:
+                raise ValueError('Drought must last 0 to 365 days')
+            w.schedule = {d:r for d,r in w.schedule.items() if d<w.day or r!=0}
+            w.schedule.update(dict.fromkeys(range(w.day,w.day+duration),0.))
+        elif op=='disturb':
+            count, radius, fraction = msg['count'],msg['radius'],msg['fraction']
+            if (type(count) is not int or not 1<=count<=50 or type(radius) is not int
+                    or not 1<=radius<=25 or not 0<fraction<=1):
+                raise ValueError('Invalid disturbance')
+            points = w.rng.integers(0,w.cfg.n,(count,2)).tolist()
+            self.brush('thin',points,radius,fraction)
+            msg = dict(msg,points=points)
         elif op=='reset':
             self.reset(msg['seed'])
         elif op=='settings':
@@ -123,19 +160,27 @@ class Lab:
             note = 'Checkpoint restored'
         elif op!='sync':
             raise ValueError('Unknown command')
-        if op in ('settings','branch','brush'):
+        if op in ('settings','branch','brush','disturb','drought','pin'):
             self.events.append([w.day,msg])
         return self.frame(note)
 
     def frame(self,note='',error=False):
         w,c = self.world,self.control
-        info = dict(day=w.day,cfg=asdict(w.cfg),seed=self.seed,fork=self.fork,
+        remaining = 0
+        while w.schedule.get(w.day+remaining)==0:
+            remaining += 1
+        last = w.history[-1] if w.history else None
+        info = dict(refDay=self.ref_day,hasDelta=self.delta is not None,
+                    drought=remaining,last=last,day=w.day,cfg=asdict(w.cfg),seed=self.seed,fork=self.fork,
                     saves=sorted([p.stem for p in SAVES.glob('*.zip')],reverse=True),
                     note=note,error=error,external=w.external.tolist(),
                     history=[[r['day'],r['P'],r['W'],r['O']] for r in w.history[-365:]],
                     baseline=[r['P'] for r in c.history[-365:]] if c else [])
         header = json.dumps(info,allow_nan=False).encode()
         arrays = [w.fields] if c is None else [w.fields,c.fields]
+        arrays.append(self.reference)
+        if self.delta is not None:
+            arrays.append(self.delta)
         return struct.pack('<I',len(header))+header+b''.join(a.astype('<f4').tobytes() for a in arrays)
 
 
@@ -158,4 +203,4 @@ async def live(ws:WebSocket):
         pass
 
 
-app.mount('/',StaticFiles(directory=ROOT/'dist',html=True,check_dir=False))
+app.mount('/',StaticFiles(directory=ROOT/'diagnostics',html=True,check_dir=False))

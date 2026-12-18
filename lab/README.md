@@ -1,7 +1,7 @@
 # Living Landscape
 
 On the development Mac double-click **Living Landscape.command** in the
-repository root. The app runs at http://127.0.0.1:8731. Keep the server
+repository root. The app runs at http://127.0.0.1:8732. Keep the server
 running while experimenting. Stop a launcher-started server with Ctrl+C.
 
 ## First experiment
@@ -27,9 +27,42 @@ net vegetation edits are included separately in cumulative conservation.
 The chart shows end-of-day records for the last 365 days. Edits affect
 current averages immediately and enter the chart on the next day.
 
-Landscape uses square-root colour scaling with slope shading. Biomass uses
-a linear scale. Inspect for exact display values beyond saturated colour
-limits. Flux layers show instantaneous rates. Fields are streamed at float32
+## Reading the maps
+
+Landscape defaults to log(1 + biomass) and Biomass to linear, both over
+0–100 g/m². Fixed uses a linear preset. Automatic follows current extrema
+and falls back to a zero-based range on nearly uniform fields. Lock range
+captures those limits as Custom. Signed maps are centred on zero and
+use symmetric limits. Clipped values retain their physical values.
+Compare dates with a stable range. Read the cell inspector for numbers.
+
+Set reference copies current biomass. Since day N includes all changes since
+that snapshot, including brushes. Last day is the most recent integrated
+24-hour biomass change including spread, excluding instantaneous edits.
+It becomes available after a simulation day. Orange shows loss, cream no
+change and green gain. Compare maps instead compares two worlds on the
+same date. Reference and last-day maps persist in saves. Older saves use
+the loaded field as reference. Use the updated lab for new checkpoints.
+
+Spatial SD measures variation over the map. Local variation is population
+SD over nine periodic cells. Biomass classes use the threshold T and breaks
+at T, 5T and 15T g/m². Percentages describe cells, not fractional plant
+cover. Water limitation is 100 k₁/(W+k₁), a dimensionless indicator of the
+uptake response. Daily totals exclude brush edits, which are accounted for
+separately. Colour preferences and thresholds are local display settings.
+
+## Optional experiments
+
+Start dry period overrides rain for the selected number of days and then
+resumes the configured rate. End dry period releases that override early.
+Drought instead sets the underlying rate to zero indefinitely. Rain variation
+draws a new seeded 10 × 10 mosaic daily with multipliers uniform over
+[1−variation,1+variation], normalised to preserve total rain. It is a
+synthetic sensitivity test. Random patch loss reduces biomass once across
+the union of seeded periodic discs. Use Branch before an intervention to
+keep a paired control. The reference model has no active disturbances.
+
+ Flux layers show instantaneous rates. Fields are streamed at float32
 precision while the engine retains float64. Speed labels are targets.
 The browser requests steps, so background tabs may run slower. The thermal,
 seasonal and nutrient extensions are outside this reference model.
@@ -45,7 +78,8 @@ python -m pip install -r lab/requirements.txt
 make -C landscape
 (cd lab && npm ci && npm run build)
 python -m unittest discover -s tests
-python -m uvicorn lab.server:app --host 127.0.0.1 --port 8731
+node lab/scale-test.cjs
+python -m uvicorn lab.server:app --host 127.0.0.1 --port 8732
 ~~~
 
 Use a local single-user machine. Keep the server on loopback. The browser

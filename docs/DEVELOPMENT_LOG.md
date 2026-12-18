@@ -28,3 +28,12 @@ FastAPI serves a React/TypeScript client using WebSockets and WebGL2 with
 a Canvas fallback. Added a paired control, reversible rainfall settings,
 periodic brushes, external resource accounting and local session saves.
 Verified nine Python tests and a Chrome playback, editing and reload test.
+
+## Phase 2B.1 · 18 December 2026
+
+Replaced the 26 g/m² ceiling with adjustable map scales, marked clipping,
+and added temporal references, daily change, biomass classes, local SD,
+water limitation and flux diagnostics. Added optional seeded patch mortality,
+spatially variable rainfall and timed drought. Legacy checkpoints remain
+readable. The launcher uses port 8732 to preserve the previous running lab.
+Eleven Python tests, the renderer regression and Chrome smoke test passed.

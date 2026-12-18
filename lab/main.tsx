@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Play,
@@ -21,13 +21,15 @@ import {
   Droplets,
   X,
 } from "lucide-react";
-import { Frame, decode, renderer, layers, values } from "./map";
+import { Frame, decode, renderer, layers, prepare, range, Scale } from "./map";
 import "./style.css";
+import { Legend, Stats, Disturbances } from "./diagnostics";
 
 const params: [string, string, number, number, string][] = [
   ["rain", "Rainfall", 4, 0.05, "mm/d"],
   ["alpha", "Infiltration", 0.5, 0.01, "/d"],
   ["surface", "Surface flow", 200, 5, "m²/d"],
+  ["variation", "Rain variation", 1, 0.05, "fraction"],
   ["loss", "Soil water loss", 0.4, 0.01, "/d"],
   ["conversion", "Growth yield", 15, 0.5, "g/m²/mm"],
   ["uptake", "Water uptake", 0.08, 0.005, "mm·m²/g/d"],
@@ -142,6 +144,14 @@ function App() {
     [seed, seedSet] = useState("0"),
     [hover, point] = useState<number[]>(),
     [online, connect] = useState(true);
+  const [scales, update] = useState<Record<number, Scale>>({});
+  const [threshold, change] = useState(1);
+  const scale = scales[layer] ?? range(layer);
+  const data = useMemo(
+    () =>
+      f ? prepare(f, layer, scales[layer] ?? range(layer), threshold) : null,
+    [f, layer, scales, threshold],
+  );
   const previous = useRef(0);
   const socket = useRef<WebSocket | null>(null),
     canvas = useRef<HTMLCanvasElement>(null),
@@ -167,6 +177,7 @@ function App() {
       wait(false);
       if (frame.error) stop();
       if (frame.note) tell(frame.note);
+      if (!frame.hasDelta) setLayer((i) => (i === 9 ? 8 : i));
       if (frame.fork === null) setLayer((i) => (i === 7 ? 0 : i));
     };
     ws.onclose = () => {
@@ -186,8 +197,8 @@ function App() {
   useEffect(() => {
     if (!f || !canvas.current) return;
     draw.current ??= renderer(canvas.current);
-    draw.current(f, layer);
-  }, [f, layer]);
+    draw.current(f, layer, data!.fractions);
+  }, [f, layer, data]);
   useEffect(() => {
     if (!f || busy || (!playing && !left) || !online) return;
     const n = left ? Math.min(4, left) : speed === 0 ? 4 : 1;
@@ -227,7 +238,7 @@ function App() {
     pick(i);
   }
   const j = hover ? hover[1] * c.n + hover[0] : 0;
-  const [label, unit, max, palette] = layers[layer];
+  const [label, unit] = layers[layer];
   const blocked = busy || !online;
   function reset(seed: number | null) {
     stop();
@@ -361,12 +372,14 @@ function App() {
             <fieldset disabled={blocked || run}>
               <div className="group">
                 <button
+                  disabled={f.drought > 0}
                   onClick={() => send("settings", { values: { rain: 0 } })}
                 >
                   <Sun />
                   Drought
                 </button>
                 <button
+                  disabled={f.drought > 0}
                   onClick={() => send("settings", { values: { rain: 1.1 } })}
                 >
                   <CloudRain />
@@ -375,7 +388,7 @@ function App() {
               </div>
               {params.map(([k, title, m, step, u], idx) => (
                 <div key={k}>
-                  {idx === 4 && (
+                  {idx === 5 && (
                     <h2>
                       <Leaf />
                       Vegetation
@@ -404,6 +417,7 @@ function App() {
                   }
                 />
               </label>
+              <Disturbances f={f} send={send} />
             </fieldset>
             <p>
               {run
@@ -426,7 +440,9 @@ function App() {
                     <option
                       key={i}
                       value={i}
-                      disabled={i === 7 && f.fork === null}
+                      disabled={
+                        (i === 7 && f.fork === null) || (i === 9 && !f.hasDelta)
+                      }
                     >
                       {l}
                     </option>
@@ -435,6 +451,11 @@ function App() {
               </div>
               <span className="muted">400 × 400 m</span>
             </div>
+            {f.drought > 0 && (
+              <p className="clip">
+                No rainfall · {f.drought} dry days left, then {c.rain} mm/day
+              </p>
+            )}
             <div
               className="map"
               onPointerDown={(e) => {
@@ -486,16 +507,21 @@ function App() {
               )}
               <span className="scale">50 m</span>
             </div>
-            <div className="row muted">
-              {layer === 7 ? -max : 0}
-              <div
-                className="bar"
-                style={{
-                  background:
-                    "linear-gradient(90deg,#" + palette.join(",#") + ")",
-                }}
-              />
-              {max} {unit}
+            <Legend
+              key={layer}
+              i={layer}
+              data={data!}
+              scale={scale}
+              update={(s) => update({ ...scales, [layer]: s })}
+            />
+            <div className="group reference">
+              <button disabled={blocked || run} onClick={() => send("pin")}>
+                Set reference
+              </button>
+              <button onClick={() => setLayer(8)}>Since day {f.refDay}</button>
+              <button disabled={!f.hasDelta} onClick={() => setLayer(9)}>
+                Last day
+              </button>
             </div>
             <div className="tools">
               {[MousePointer2, Droplets, Sprout, Eraser].map((Icon, i) => (
@@ -528,7 +554,7 @@ function App() {
                   ? "Cell " +
                     hover.join(", ") +
                     " · " +
-                    values(f, layer)[j].toFixed(3) +
+                    data!.vals[j].toFixed(3) +
                     " " +
                     unit
                   : "Move across the map to inspect a cell."}
@@ -569,6 +595,7 @@ function App() {
                 </button>
               </>
             )}
+            <Stats f={f} threshold={threshold} change={change} />
           </aside>
         </div>
         <footer>

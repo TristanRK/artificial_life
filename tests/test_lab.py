@@ -41,3 +41,39 @@ class LaboratoryTests(unittest.TestCase):
                         dict(op='load',name='../archive'),dict(op='reset',seed=-1)):
             with self.assertRaises(ValueError):
                 lab.handle(command)
+
+    def test_diagnostics_checkpoint_and_disturbance(self):
+        lab = Lab()
+        lab.handle(dict(op='step',days=1))
+        lab.handle(dict(op='pin'))
+        ref = lab.world.fields[2].copy()
+        lab.handle(dict(op='settings',values={'variation':.8}))
+        lab.handle(dict(op='drought',days=2))
+        lab.handle(dict(op='step',days=1))
+        np.testing.assert_array_equal(lab.delta,lab.world.fields[2]-ref)
+        with tempfile.TemporaryDirectory() as folder, patch('lab.server.SAVES',Path(folder)):
+            saved = lab.save()
+            clone = Lab()
+            clone.load(saved)
+        for session in (lab,clone):
+            np.testing.assert_array_equal(session.reference,ref)
+            self.assertEqual(session.ref_day,366)
+            np.testing.assert_array_equal(session.delta,lab.delta)
+        for session in (lab,clone):
+            session.handle(dict(op='disturb',radius=5,count=4,fraction=.7))
+            self.assertLess(session.world.external[1],0)
+            session.handle(dict(op='step',days=2))
+            self.assertEqual(session.world.history[-2]['rain'],0)
+            self.assertAlmostEqual(session.world.history[-1]['rain'],1.1)
+            self.assertLess(abs(session.world.history[-1]['water_error']),1e-9)
+        np.testing.assert_array_equal(lab.world.fields,clone.world.fields)
+
+    def test_variable_rain(self):
+        from landscape import World, Config
+        cfg = Config(n=20,rain=1.,alpha=0,surface=0)
+        uniform = World(cfg)
+        patchy = uniform.branch(variation=.9)
+        uniform.run(1)
+        patchy.run(1)
+        self.assertGreater(patchy.fields[0].std(),.1)
+        self.assertAlmostEqual(patchy.fields[0].mean(),uniform.fields[0].mean())
