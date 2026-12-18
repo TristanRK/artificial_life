@@ -36,3 +36,9 @@ matched for all available methods, including the periodic boundary fixture.
 Different implementations and workloads make addition of these times invalid.
 The uniform grid's advantage over brute force motivates early spatial indexing.
 Confirm under clustering before projecting population limits.
+
+## Phase 0B · 18 December 2026
+
+[Linear analysis for L01](landscape/EXPERIMENTS.md) predicts spatial growth
+only with both mechanisms enabled. At 1 m and 2 m, a fastest mode is (5,7)
+with rate +0.026401/day. Numerical verification and nonlinear trials are pending.
