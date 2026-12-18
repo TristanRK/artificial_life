@@ -1,0 +1,55 @@
+# Living landscape · Phase 1
+
+[Open the standalone pilot](../docs/landscape/Pilot.html) in a browser.
+The nine snapshots use a common scale per layer. Their colour values are
+quantised for display. Use checkpoints for quantitative work.
+
+From the repository root on macOS with make, a C++17 compiler and Python
+3.12 with NumPy (tested with 2.1.2), run these commands. This project does
+not need Streamlit or TensorFlow. Rebuild after changing the C++ source.
+
+~~~sh
+make -C landscape
+python3 -m unittest discover -s tests -v
+python3 -m landscape.verify
+pilot=$(mktemp -d)
+python3 -m landscape.pilot "$pilot"
+python3 -m landscape.view "$pilot" "$pilot/Pilot.html"
+echo "$pilot"
+~~~
+
+The temporary directory holds full precision checkpoints, daily records
+and the exported viewer. Use a persistent directory to keep a new run.
+The pilot writes fixed filenames and replaces prior snapshots there.
+
+## Python experiments
+
+~~~python
+from landscape import World
+
+world = World(seed=0).run(100)
+world.save("day100.npz")
+control = world.branch()
+dry = World.load("day100.npz")
+dry.schedule.update({day: 0. for day in range(100,130)})
+for branch in (control,dry):
+    branch.run(90)
+    print(branch.day, branch.history[-1])
+~~~
+
+A day is the number of completed simulation days. Schedule keys are
+zero-based integers. Each entry overrides rainfall in mm/day for one
+day. Absent dates use the configured rate. A branch copies history, state,
+schedule and PCG64 state. Use branch(feedback=False) or branch(surface=0)
+for L01 controls. Geometry is fixed within a branch. Config defaults and
+initial values follow the [contract](../docs/landscape/README.md).
+Changing rates does not recalculate equilibrium. Pass fields explicitly
+for other initial states. Treat world.fields as read-only once started.
+
+The C++ stepper advances a full day per Python call, in double precision
+on one CPU thread. Independent pilot worlds use separate threads.
+World.fields has shape (3,n,n) in O,W,P order. Daily records include
+means, extrema, biomass spatial SD, accepted substeps, integrated fluxes
+per unit area, maximum absolute step residuals and signed cumulative
+residuals. Save files include the algorithm revision. Use the same build
+and hardware for exact replay. Only the flat periodic model is implemented.

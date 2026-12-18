@@ -13,3 +13,10 @@ Specified a flat dryland reference system and a separate seasonal extension.
 Checked the equilibrium and discrete spatial modes with NumPy. Proposed
 2 m cells and subdaily integration to resolve water diffusion and patch scales.
 Review before Phase 1.
+
+## Phase 1 · 18 December 2026
+
+Added a C++17 periodic stepper, NumPy interface, daily budgets, branches,
+checkpoint replay, verification and a standalone viewer of the four pilot
+arms. Seven unit tests and all three mode tests passed. Checked 108 embedded
+PNG images and exercised viewer controls with a simulated DOM in Node.

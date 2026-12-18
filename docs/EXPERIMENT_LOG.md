@@ -42,3 +42,40 @@ Confirm under clustering before projecting population limits.
 [Linear analysis for L01](landscape/EXPERIMENTS.md) predicts spatial growth
 only with both mechanisms enabled. At 1 m and 2 m, a fastest mode is (5,7)
 with rate +0.026401/day. Numerical verification and nonlinear trials are pending.
+
+## Phase 1 · L01 pilot · 18 December 2026
+
+[Viewer](landscape/Pilot.html) · [Reproduce](../landscape/README.md)
+· [Protocol](landscape/EXPERIMENTS.md)
+
+The single-mode log amplitude slopes over days 40–100 passed the 2% gate.
+The day-30 checkpoint reproduced day 100 fields and history exactly at 2 m
+and 128 steps/day.
+
+| Cell m | Steps/day | Expected /day | Observed /day |
+|---:|---:|---:|---:|
+| 2 | 128 | 0.02639828 | 0.02639803 |
+| 2 | 256 | 0.02639964 | 0.02639939 |
+| 1 | 512 | 0.02640032 | 0.02640035 |
+
+Seed 0 started with biomass SD 0.023026 g/m². Day 365 results follow.
+The four concurrent runs took about 51 seconds on this machine including
+snapshot writes. Timing includes contention from verification jobs.
+
+| Infiltration | Surface transport | Mean biomass g/m² | Spatial SD g/m² |
+|---|---|---:|---:|
+| Plant dependent | On | 10.247245 | 8.648269 |
+| Fixed | On | 4.000000 | 0.00001511 |
+| Plant dependent | Off | 4.000000 | 0.000000123 |
+| Fixed | Off | 4.000000 | 0.00001511 |
+
+Fixed infiltration keeps surface water uniform, so its two controls agree.
+In the full treatment radial bin 9 led at days 100 and 365. The 44.44 m
+bin spacing is consistent with the predicted 46.5 m mode given rounding.
+Bins 7–10 contained 45.9% of nonzero biomass power at day 365.
+Peak absolute cumulative mean residuals across arms were under 1.9e−12 mm
+and 8.0e−13 g/m². All step residuals were under 2e−17 in respective units.
+
+One paired seed demonstrates amplification under the specified rules.
+Persistence, sensitivity to discretisation in nonlinear runs, regional
+validity and generality across seeds remain open.

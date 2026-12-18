@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living landscape · L01</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#173d36;font:16px/1.5 system-ui;margin:0 auto;padding:4vw;max-width:1420px}
+header,section,.legend,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small{letter-spacing:.14em;font:bold 12px monospace;color:#536d60}h1{font:normal clamp(32px,4vw,64px) Georgia;margin:12px 0}
+p{max-width:80ch;color:#48625c}section{padding:16px 0;border-block:1px solid #bdc9bf;margin:24px 0}
+button,select{font:inherit;padding:8px 12px;color:inherit;border:1px solid #9fb6a8;border-radius:7px;background:white;cursor:pointer}
+input{accent-color:#176850;width:clamp(100px,27vw,420px)}main{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+article{min-width:0}img{width:100%;border-radius:6px}h2{font-size:16px;margin:6px 0}
+.ledger{font:13px/1.8 monospace}#bar{width:180px;height:10px;border-radius:5px}
+.legend{justify-content:flex-start;font-size:14px;margin:18px 0}footer{margin-top:28px;border-top:1px solid #bdc9bf}
+@media(max-width:850px){main{grid-template-columns:1fr 1fr}}@media(max-width:480px){main{grid-template-columns:1fr}}
+</style>
+<header><small>ARTIFICIAL LIFE &nbsp; / &nbsp; L01</small><small>400 × 400 m &nbsp; · &nbsp; SEED 0</small></header>
+<h1>Where vegetation gathers</h1>
+<p>Four landscapes started with the same tiny variations in grass biomass. Follow what happens when plants can change infiltration and surface water can move between cells.</p>
+<section><select id="field" aria-label="Layer"><option>Live biomass</option><option>Soil water</option><option>Surface water</option></select>
+<nav><button id="prev" aria-label="Earlier snapshot">←</button><input id="time" aria-label="Snapshot" type="range" min="0" max="8" value="8"><button id="next" aria-label="Later snapshot">→</button></nav>
+<strong id="day" aria-live="polite"></strong></section>
+<main></main>
+<div class="legend"><span id="low"></span><div id="bar"></div><span id="high"></span> · Shared scale across all dates and treatments</div>
+<footer><p>Each map covers 16 hectares. SD measures variation between cells. Use the arrows to step through nine recorded dates. Snapshot intervals vary.</p>
+<p>Fixed infiltration removes the influence of vegetation on water entry. Local surface water disables lateral surface transport. The fourth landscape combines both changes. Rainfall is constant at 1.10 mm/day.</p>
+<small>THEORETICAL DRYLAND MODEL · ONE PAIRED PILOT</small></footer>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), t=el('time'), f=el('field');
+const titles=['Both mechanisms','Fixed infiltration','Local surface water','Both disabled'];
+function draw(){
+ const i=f.selectedIndex, layer=data[i], unit=i?' mm':' g/m²';
+ el('day').textContent='Day '+[0,30,60,100,150,200,250,300,365][t.value];
+ el('prev').disabled=t.value==='0';el('next').disabled=t.value==='8';
+ el('low').textContent=layer.low.toFixed(2)+unit;el('high').textContent=layer.high.toFixed(2)+unit;
+ el('bar').style.background='linear-gradient(to right,#'+layer.colors.join(',#')+')';
+ document.querySelector('main').innerHTML=layer.frames[t.value].map((m,j)=>
+ '<article><h2>'+titles[j]+'</h2><img alt="'+titles[j]+', '+f.options[i].text+'" src="data:image/png;base64,'+m.img+'"><div class="ledger">Mean '+m.mean.toFixed(3)+unit+'<br>SD '+m.sd.toPrecision(3)+unit+'</div></article>').join('');
+}
+el('prev').onclick=()=>{t.stepDown();draw()};el('next').onclick=()=>{t.stepUp();draw()};
+t.oninput=f.onchange=draw;draw();
+</script></html>
