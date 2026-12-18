@@ -1,0 +1,54 @@
+# Living Landscape
+
+On the development Mac double-click **Living Landscape.command** in the
+repository root. The app runs at http://127.0.0.1:8731. Keep the server
+running while experimenting. Stop a launcher-started server with Ctrl+C.
+
+## First experiment
+
+1. The initial world is the seed 0 full-feedback pilot at day 365.
+   Branch to keep a control with identical fields and settings.
+2. Choose Drought and +30d. Both worlds advance. Pause interrupts after the
+   current batch of up to four days. Compare maps shows active biomass minus
+   control, orange for loss and green for gain.
+3. Restore rain sets 1.10 mm/day. Advance again and compare the mean biomass
+   with the dashed control trace. Drought otherwise remains active.
+4. Save before reloading or closing. Each tab has one independent working
+   world and one optional control. Rebranch replaces the control. Checkpoints
+   in lab/saves include both worlds, parameter and brush events and budgets.
+   They stay local and are ignored by Git. Load reads this shared folder.
+5. New world starts at day zero with default rates and your selected seed.
+   Reset also offers the original pilot. Pause to adjust parameters.
+
+A drag affects each covered cell once per stroke, across periodic edges.
+Water adds 5 mm to the surface, Plant adds 4 g/m², Clear removes all
+live biomass. Each stroke records up to 500 sampled centres. Added water and
+net vegetation edits are included separately in cumulative conservation.
+The chart shows end-of-day records for the last 365 days. Edits affect
+current averages immediately and enter the chart on the next day.
+
+Landscape uses square-root colour scaling with slope shading. Biomass uses
+a linear scale. Inspect for exact display values beyond saturated colour
+limits. Flux layers show instantaneous rates. Fields are streamed at float32
+precision while the engine retains float64. Speed labels are targets.
+The browser requests steps, so background tabs may run slower. The thermal,
+seasonal and nutrient extensions are outside this reference model.
+
+## Rebuild from the repository root
+
+Requires Python 3.12, Node 22.12+ with npm, make and a C++17 compiler.
+
+~~~sh
+python3 -m venv lab/.venv
+source lab/.venv/bin/activate
+python -m pip install -r lab/requirements.txt
+make -C landscape
+(cd lab && npm ci && npm run build)
+python -m unittest discover -s tests
+python -m uvicorn lab.server:app --host 127.0.0.1 --port 8731
+~~~
+
+Use a local single-user machine. Keep the server on loopback. The browser
+test uses installed Chrome and a running server. Running node lab/smoke.cjs
+creates one day-365 checkpoint. Regenerate reference.npz by copying the
+full-365.npz output of the [pilot](../landscape/README.md).

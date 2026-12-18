@@ -20,3 +20,11 @@ Added a C++17 periodic stepper, NumPy interface, daily budgets, branches,
 checkpoint replay, verification and a standalone viewer of the four pilot
 arms. Seven unit tests and all three mode tests passed. Checked 108 embedded
 PNG images and exercised viewer controls with a simulated DOM in Node.
+
+## Phase 2B · 18 December 2026
+
+Built the local live laboratory ahead of the extended Phase 2A experiments.
+FastAPI serves a React/TypeScript client using WebSockets and WebGL2 with
+a Canvas fallback. Added a paired control, reversible rainfall settings,
+periodic brushes, external resource accounting and local session saves.
+Verified nine Python tests and a Chrome playback, editing and reload test.

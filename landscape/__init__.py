@@ -80,6 +80,7 @@ class World:
         self.schedule = {}
         self.totals = np.zeros(6)
         self.history = []
+        self.external = np.zeros(2)  # net surface water and plant additions
 
     def branch(self, **changes):
         from copy import deepcopy
@@ -97,8 +98,8 @@ class World:
             fields,s = integrate(self.fields,self.cfg,rain,self.cfg.steps)
             totals = self.totals+s[:6]
             o,w,p = means = fields.mean(axis=(1,2))
-            water = self.initial[:2].sum()+totals[0]
-            biomass = self.initial[2]+totals[4]
+            water = self.initial[:2].sum()+totals[0]+self.external[0]
+            biomass = self.initial[2]+totals[4]+self.external[1]
             dw = o+w-water+totals[2]+totals[3]
             dp = p-biomass+totals[5]
             if not (abs(dw)<1e-8*max(1,water) and abs(dp)<1e-8*max(1,biomass)):
@@ -120,7 +121,7 @@ class World:
                     history=self.history)
         with open(path,'wb') as f:
             np.savez_compressed(f,fields=self.fields,initial=self.initial,
-                                totals=self.totals,meta=json.dumps(meta))
+                                external=self.external,totals=self.totals,meta=json.dumps(meta))
 
     @classmethod
     def load(cls,path):
@@ -129,6 +130,8 @@ class World:
             if meta['revision'] != REVISION:
                 raise ValueError('Incompatible checkpoint')
             world = cls(Config(**meta['cfg']),fields=data['fields'])
+            if 'external' in data:
+                world.external = data['external']
             world.initial,world.totals = data['initial'],data['totals']
         world.day,world.history = meta['day'],meta['history']
         world.schedule = {int(k):v for k,v in meta['schedule'].items()}

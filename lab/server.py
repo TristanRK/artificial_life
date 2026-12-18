@@ -1,0 +1,161 @@
+"""Single-user loopback laboratory. Each browser connection owns a world."""
+import asyncio
+from dataclasses import asdict, replace
+from datetime import datetime
+import json
+from pathlib import Path
+import re
+import struct
+import tempfile
+from zipfile import ZipFile
+
+import numpy as np
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from landscape import World, Config
+
+ROOT = Path(__file__).parent
+SAVES = ROOT/'saves'
+LIMITS = dict(rain=4, alpha=.5, surface=200, mortality=.5, conversion=15,
+              uptake=.08, spread=1, loss=.4)
+app = FastAPI()
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1'])
+
+
+class Lab:
+    def __init__(self):
+        self.reset(None)
+
+    def reset(self, seed):
+        if seed is not None and (type(seed) is not int or not 0 <= seed <= 999999):
+            raise ValueError('Enter a seed between 0 and 999999')
+        self.world = World.load(ROOT/'reference.npz') if seed is None else World(seed=seed)
+        self.seed = seed or 0
+        self.control = self.fork = None
+        self.events = []
+
+    def brush(self, tool, points, radius):
+        w = self.world
+        if tool not in ('water','plant','clear') or not 1 <= radius <= 25 or not 1 <= len(points) <= 500:
+            raise ValueError('Invalid stroke')
+        n = w.cfg.n
+        mask = np.zeros((n,n),bool)
+        y,x = np.mgrid[-radius:radius+1,-radius:radius+1]
+        inside = x*x+y*y <= radius**2
+        for a,b in points:
+            mask[(b+y[inside])%n,(a+x[inside])%n] = True
+        index = 0 if tool=='water' else 2
+        field = w.fields[index]
+        before = field[mask]
+        after = 0 if tool=='clear' else before+(5 if index==0 else 4)
+        field[mask] = after
+        w.external[index//2] += np.sum(after-before)/field.size
+
+    def save(self):
+        SAVES.mkdir(exist_ok=True)
+        name = datetime.now().strftime(f'Day {self.world.day} - %Y%m%d-%H%M%S-%f')
+        with tempfile.TemporaryDirectory(dir=SAVES) as temp:
+            path = Path(temp)
+            with ZipFile(path/'bundle','w') as z:
+                for key,w in [('active',self.world),('control',self.control)]:
+                    if w is not None:
+                        w.save(path/key)
+                        z.write(path/key,key)
+                z.writestr('session',json.dumps([self.seed,self.fork,self.events]))
+            (path/'bundle').rename(SAVES/(name+'.zip'))
+        return name
+
+    def load(self, name):
+        if not re.fullmatch(r'Day \d+ - \d{8}-\d{6}-\d{6}',name):
+            raise ValueError('Unknown save')
+        with ZipFile(SAVES/(name+'.zip')) as z, tempfile.TemporaryDirectory() as temp:
+            seed,fork,events = json.loads(z.read('session'))
+            def read(key):
+                file = Path(temp)/key
+                file.write_bytes(z.read(key))
+                return World.load(file)
+            active = read('active')
+            control = read('control') if fork is not None else None
+        self.world,self.control,self.seed,self.fork,self.events = active,control,seed,fork,events
+
+    def handle(self, msg):
+        op = msg['op']
+        w = self.world
+        note = ''
+        if op=='step':
+            days = msg['days']
+            if type(days) is not int or not 1<=days<=4:
+                raise ValueError('Invalid batch')
+            for _ in range(days):
+                if self.control is None:
+                    w.run(1)
+                else:
+                    # Keep both timelines aligned even when an update fails.
+                    state = w.fields,w.day,w.totals,len(w.history)
+                    w.run(1)
+                    try:
+                        self.control.run(1)
+                    except Exception:
+                        w.fields,w.day,w.totals,length = state
+                        del w.history[length:]
+                        raise
+        elif op=='reset':
+            self.reset(msg['seed'])
+        elif op=='settings':
+            changes = msg['values']
+            for k,v in changes.items():
+                if k=='feedback' and type(v) is bool:
+                    continue
+                if k not in LIMITS or not 0<=v<=LIMITS[k]:
+                    raise ValueError('Parameter outside range')
+            w.cfg = replace(w.cfg,**changes)
+        elif op=='branch':
+            self.control = w.branch()
+            self.fork = w.day
+            note = 'Control created. Both worlds advance together.'
+        elif op=='brush':
+            self.brush(msg['tool'],msg['points'],msg['radius'])
+        elif op=='save':
+            note = 'Saved '+self.save()
+        elif op=='load':
+            self.load(msg['name'])
+            note = 'Checkpoint restored'
+        elif op!='sync':
+            raise ValueError('Unknown command')
+        if op in ('settings','branch','brush'):
+            self.events.append([w.day,msg])
+        return self.frame(note)
+
+    def frame(self,note='',error=False):
+        w,c = self.world,self.control
+        info = dict(day=w.day,cfg=asdict(w.cfg),seed=self.seed,fork=self.fork,
+                    saves=sorted([p.stem for p in SAVES.glob('*.zip')],reverse=True),
+                    note=note,error=error,external=w.external.tolist(),
+                    history=[[r['day'],r['P'],r['W'],r['O']] for r in w.history[-365:]],
+                    baseline=[r['P'] for r in c.history[-365:]] if c else [])
+        header = json.dumps(info,allow_nan=False).encode()
+        arrays = [w.fields] if c is None else [w.fields,c.fields]
+        return struct.pack('<I',len(header))+header+b''.join(a.astype('<f4').tobytes() for a in arrays)
+
+
+@app.websocket('/live')
+async def live(ws:WebSocket):
+    if ws.headers.get('origin') != 'http://'+ws.headers.get('host',''):
+        return await ws.close()
+    await ws.accept()
+    lab = Lab()
+    try:
+        await ws.send_bytes(lab.frame())
+        while True:
+            msg = await ws.receive_json()
+            try:
+                frame = await asyncio.to_thread(lab.handle,msg)
+            except (ValueError,ArithmeticError,KeyError,TypeError,OSError,IndexError) as e:
+                frame = lab.frame(str(e),True)
+            await ws.send_bytes(frame)
+    except WebSocketDisconnect:
+        pass
+
+
+app.mount('/',StaticFiles(directory=ROOT/'dist',html=True,check_dir=False))
