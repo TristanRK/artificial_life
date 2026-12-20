@@ -9,3 +9,5 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [Coexistence investigation](landscape/seasonal/coexistence.md) completed on phase-2c/coexistence. H05 remains on hold pending root and reserve diagnostics.
 
 [Phase 2C.4b diagnostics](landscape/seasonal/H04b.md) completed on phase-2c/mechanisms. Defaults unchanged. Next proposed step is 2C.4c root investment costs.
+
+[Phase 2C.4b.2](landscape/seasonal/H04b2.md) completed on phase-2c/robustness. Next investigate bounded water uptake and routing scale before changing biological costs.

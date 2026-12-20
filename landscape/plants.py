@@ -1,5 +1,26 @@
 """H04 two functional groups. Axes are pool, group, row, column."""
+from dataclasses import dataclass
 import numpy as np
+
+
+@dataclass(frozen=True)
+class Rules:
+    compensation: float = 0.
+    plants_first: bool = False
+    efficiency: float = 2.5
+    maintenance: float = .012
+    mortality: float = 1.
+    capacity: float = 400.
+    entry_feedback: float = .5
+
+    def __post_init__(self):
+        if not (0 <= self.compensation <= 1 and 0 <= self.mortality <= 10
+                and self.capacity > 0 and min(self.efficiency, self.maintenance,
+                                              self.entry_feedback) >= 0):
+            raise ValueError('Invalid experimental rates')
+
+
+DEFAULT = Rules()
 
 ROOTS = np.array([.85, .35])[:, None, None]
 
@@ -21,26 +42,39 @@ def allocate(store, requests):
 
 
 def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
-            regrowth_roots=None, observe=None):
+            regrowth_roots=None, observe=None, rules=DEFAULT, dt=1.):
     """Optional H04b experiment overrides. Defaults retain the H04 root weights."""
     uptake_roots = ROOTS if uptake_roots is None else uptake_roots
     regrowth_roots = ROOTS if regrowth_roots is None else regrowth_roots
     shoot, reserve, dormant, litter = plants
     before = plants.sum(axis=(0, 1))
-    evap = np.minimum(upper, demand * (1 - .8 * canopy))
+    potential = demand * (1 - .8 * canopy)
+    evap = np.zeros_like(upper) if rules.plants_first else np.minimum(upper, potential)
     requests = .8 * demand * canopy * shoot / np.maximum(shoot.sum(axis=0), 1e-30)
     top, shallow = allocate(upper - evap, requests * uptake_roots)
     bottom, deep = allocate(lower, requests * (1 - uptake_roots))
+    if rules.compensation:
+        # Only the unmet request from the opposite layer can be redirected.
+        extra_u, to_upper = allocate(upper - evap - top, rules.compensation *
+                                    np.maximum(0, requests * (1 - uptake_roots) - deep))
+        extra_v, to_lower = allocate(lower - bottom, rules.compensation *
+                                    np.maximum(0, requests * uptake_roots - shallow))
+        top = np.minimum(upper - evap, top + extra_u)
+        bottom = np.minimum(lower, bottom + extra_v)
+        shallow += to_upper
+        deep += to_lower
+    if rules.plants_first:
+        evap = np.minimum(upper - top, potential)
     uptake = shallow + deep
     stress = np.clip(1 - uptake / np.maximum(requests, 1e-30), 0, 1)
     # Buds can restart from stored mass even when all shoots have senesced.
     wet = ((upper - evap - top) * regrowth_roots + (lower - bottom) * (1 - regrowth_roots)) > 2
-    regrowth = np.minimum(reserve, .12 * dormant) * wet * (shoot < 15)
-    growth = 2.5 * uptake * np.maximum(0, 1 - shoot.sum(axis=0) / 400)
+    regrowth = np.minimum(reserve, .12 * dt * dormant) * wet * (shoot < 15)
+    growth = rules.efficiency * uptake * np.maximum(0, 1 - shoot.sum(axis=0) / rules.capacity)
     bank = np.minimum(.2 * growth, np.maximum(0, 50 - reserve))
     buds = np.minimum(.05 * growth, np.maximum(0, 5 - dormant))
-    loss = shoot * (.008 + .045 * stress)
-    respiration = np.minimum(reserve - regrowth, .012 * dormant)
+    loss = shoot * (.008 + .045 * stress) * rules.mortality * dt
+    respiration = np.minimum(reserve - regrowth, rules.maintenance * dt * dormant)
     death = np.where(reserve <= regrowth + respiration, dormant, 0)
     shoot = shoot - loss + regrowth + growth - bank - buds
     reserve = reserve - regrowth - respiration + bank

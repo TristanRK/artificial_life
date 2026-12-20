@@ -117,3 +117,7 @@ peak pond depth while changing total surface export very little.
 ## Phase 2C.4b · 20 December 2026
 
 [Root mechanism experiment](landscape/seasonal/H04b.md) isolated root allocation during uptake as the main driver of shallow decline in the test valley. Both archived controls reproduced across 15 years.
+
+## H04b.2 · 20 December 2026
+
+[Robustness sweep](landscape/seasonal/H04b2.md) found persistent shallow biomass with partial water substitution. Temporal and spatial convergence remain open.

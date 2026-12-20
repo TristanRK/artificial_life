@@ -108,7 +108,9 @@ class Catchment:
     def rainfall(self):
         return forcing(self,self.day)[0]
 
-    def step(self, pulse=0., steps=96):
+    def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1):
+        if plant_steps not in (1, 2, 4, 8) or routes not in (1, 2, 4):
+            raise ValueError("Invalid substeps")
         if not 0<=pulse<=100:
             raise ValueError('Invalid storm')
         s = self.settings
@@ -119,7 +121,7 @@ class Catchment:
         wet = self.surface+rain
         if self.plants is not None:
             canopy = plants.cover(self.plants)
-            limit = limit * (1 + .5 * canopy)
+            limit = limit * (1 + rules.entry_feedback * canopy)
         entry = np.minimum(wet,limit)
         u = self.upper+entry
         recharge = np.maximum(0,u-cap1)
@@ -133,13 +135,42 @@ class Catchment:
             evap = np.minimum(u,.3*demand)
             top = np.minimum(u-evap,.7*demand*s['share'])
             bottom = np.minimum(v,.7*demand*(1-s['share']))
+            u -= evap
+            u -= top
+            v -= bottom
         else:
-            next_plants, evap, top, bottom, metrics = plants.advance(
-                self.plants, u, v, demand, canopy)
-        u -= evap
-        u -= top
-        v -= bottom
+            next_plants = self.plants
+            for i in range(plant_steps):
+                if i:
+                    canopy = plants.cover(next_plants)
+                next_plants, e, t, b, daily = plants.advance(
+                    next_plants, u, v, demand/plant_steps, canopy,
+                    rules=rules, dt=1/plant_steps)
+                if rules.plants_first:
+                    u -= t
+                    u -= e
+                else:
+                    u -= e
+                    u -= t
+                v -= b
+                if i == 0:
+                    evap, top, bottom, metrics = e, t, b, daily
+                else:
+                    evap += e
+                    top += t
+                    bottom += b
+                    for key, value in daily.items():
+                        if key == 'shoots':
+                            metrics[key] = value
+                        elif key == 'mass_error':
+                            metrics[key] = max(metrics[key], value)
+                        else:
+                            metrics[key] += value
         surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps)
+        for _ in range(routes-1):
+            surface, more, extra = route(self.z,surface,s['boundary'],s['stage'],steps)
+            flow += more
+            export += extra
         flux = dict(rain=rain,export=export,drainage=drain.mean(),
                     evaporation=evap.mean(),uptake=(top+bottom).mean())
         change = (surface+u+v).mean()-old

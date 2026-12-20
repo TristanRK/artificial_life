@@ -64,3 +64,7 @@ tests, both Chrome checks and the [paired experiment](landscape/seasonal/H03.md)
 ## Phase 2C.4 · 20 December 2026
 
 Added opt-in plant competition, reserves, dormancy, litter, map comparisons and H04 saves on port 8735. Verified 30 Python tests, both browser checks and the three soil layouts.
+
+## Phase 2C.4b.2 · 20 December 2026
+
+Added reusable scenarios, root compensation, evaporation priority, numerical checks and annual indicators. The default application keeps its existing rules. Verified 39 tests and identical repeat output for the main sweep.
