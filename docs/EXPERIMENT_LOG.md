@@ -125,3 +125,7 @@ peak pond depth while changing total surface export very little.
 ## H04b.3 · Root-limited extraction
 
 [Matched establishment trials](landscape/seasonal/H04b3.md) show that both groups can persist after simultaneous planting while shallow introductions fail against established deep plants.
+
+## H04b.4 · Spatial hydrology
+
+[Matched valley and ponding tests](landscape/seasonal/H04b4.md) show improved agreement across grids in a smooth valley. Strict stepping remains expensive on irregular pools.

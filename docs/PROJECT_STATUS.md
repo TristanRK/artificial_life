@@ -13,3 +13,5 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [Phase 2C.4b.2](landscape/seasonal/H04b2.md) completed on phase-2c/robustness. Next investigate bounded water uptake and routing scale before changing biological costs.
 
 [H04b.3](landscape/seasonal/H04b3.md) completed on phase-2c/bounded-uptake. The app keeps fixed uptake. Next investigate routing scale in H04b.4.
+
+[H04b.4](landscape/seasonal/H04b4.md) added opt-in sheet routing on phase-2c/spatial-routing. Keep H02 in the app pending storm-scale infiltration and ponding checks.

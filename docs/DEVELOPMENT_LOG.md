@@ -68,3 +68,7 @@ Added opt-in plant competition, reserves, dormancy, litter, map comparisons and 
 ## Phase 2C.4b.2 · 20 December 2026
 
 Added reusable scenarios, root compensation, evaporation priority, numerical checks and annual indicators. The default application keeps its existing rules. Verified 39 tests and identical repeat output for the main sweep.
+
+## Phase 2C.4b.4 · Spatial routing
+
+Added the C++ sheet solver and matched-area benchmarks. All 49 tests pass. Strict integration is the experimental default. See the [limits of relaxed stepping](landscape/seasonal/H04b4.md).

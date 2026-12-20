@@ -1,5 +1,7 @@
 """H02. Isolated finite water columns with synchronous overland routing."""
 import ctypes as ct
+from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 from . import plants
@@ -15,7 +17,31 @@ BOUNDARIES = ('closed','south','column')
 TERRAINS = ('valley','basin','slope','flat')
 
 
-def route(z, depth, boundary='closed', stage=0., steps=96):
+@dataclass(frozen=True)
+class Sheet:
+    cell_m: float = 4.
+    roughness: float = .1
+    seconds: float = 86400.
+    max_dt: float = 86400.
+    safety: float = .4
+    relaxation: float = 0.
+
+    def __post_init__(self):
+        if not (0 <= self.relaxation <= .001 and 0 < self.safety <= .5 and .01 <= self.cell_m <= 10000
+                and .001 <= self.roughness <= 10 and 0 < self.seconds <= 86400
+                and 0 < self.max_dt <= 86400):
+            raise ValueError('Invalid sheet flow settings')
+
+
+@lru_cache(maxsize=1)
+def _sheet():
+    fn = ct.CDLL(str(Path(__file__).with_name('sheet.so'))).sheet
+    fn.argtypes = [ct.c_int]*2 + [ct.c_double]*7 + [GRID]*3
+    fn.restype = ct.c_double
+    return fn
+
+
+def route(z, depth, boundary='closed', stage=0., steps=96, *, sheet=None):
     z = np.require(z,dtype=float,requirements=['C','A'])
     water = np.array(depth,dtype=float,order='C',copy=True)
     if (z.ndim != 2 or not 1<=len(z)<=4096 or z.shape!=(len(z),len(z))
@@ -27,7 +53,14 @@ def route(z, depth, boundary='closed', stage=0., steps=96):
     flow = np.zeros_like(water)
     if boundary=='column':
         return np.zeros_like(water), flow, water.mean()
-    exported = _route(len(z),steps,int(boundary=='south'),stage,z,water,flow)
+    if sheet is None:
+        exported = _route(len(z),steps,int(boundary=='south'),stage,z,water,flow)
+    else:
+        exported = _sheet()(len(z), int(boundary=='south'), stage, sheet.cell_m,
+                            sheet.roughness, sheet.seconds, sheet.max_dt, sheet.safety, sheet.relaxation,
+                            z, water, flow)
+        if not exported >= 0 or not np.isfinite(water).all() or water.min() < 0:
+            raise ArithmeticError('Sheet flow failed to advance within stability limits')
     return water,flow,exported/water.size
 
 
@@ -108,7 +141,9 @@ class Catchment:
     def rainfall(self):
         return forcing(self,self.day)[0]
 
-    def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1):
+    def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1, sheet=None):
+        if sheet is not None and routes != 1:
+            raise ValueError("Use sheet duration instead of repeated routing")
         if plant_steps not in (1, 2, 4, 8) or routes not in (1, 2, 4):
             raise ValueError("Invalid substeps")
         if not 0<=pulse<=100:
@@ -166,7 +201,7 @@ class Catchment:
                             metrics[key] = max(metrics[key], value)
                         else:
                             metrics[key] += value
-        surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps)
+        surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps,sheet=sheet)
         for _ in range(routes-1):
             surface, more, extra = route(self.z,surface,s['boundary'],s['stage'],steps)
             flow += more
