@@ -1,10 +1,23 @@
 export const N = 128,
   cells = N * N;
 export type WaterFrame = {
+  nextDate: string;
+  hasFile: boolean;
+  dryDays: number;
+  nextYearRain: number;
+  controlRain: number | null;
+  forecast: [number, number, number | null, number][];
   day: number;
   seed: number;
   kind: string;
   settings: {
+    annual: number;
+    events: number;
+    wet_days: number;
+    climate_seed: number;
+    temperature: number;
+    amplitude: number;
+    base_demand: number;
     rain: number;
     weather: string;
     stage: number;

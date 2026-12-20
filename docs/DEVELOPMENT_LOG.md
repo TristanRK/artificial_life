@@ -54,3 +54,9 @@ passed. The reference engine and live lab remain unchanged.
 
 Added a separate C++ surface router, Python catchment model and live water
 workspace on port 8733. All 21 tests and both Chrome workflows passed.
+
+## Phase 2C.3 · 20 December 2026
+
+Added seasonal weather, daily CSV replay, forecasts and timed rain exclusion.
+H03 reads H02 saves. The new build runs on port 8734. Verified 25 Python
+tests, both Chrome checks and the [paired experiment](landscape/seasonal/H03.md).

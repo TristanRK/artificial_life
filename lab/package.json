@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "tsc --noEmit && vite build --outDir terrain"
+    "build": "tsc --noEmit && vite build --outDir climate"
   },
   "dependencies": {
     "@types/react": "^19.3.4",

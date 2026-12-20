@@ -6,6 +6,7 @@ from pathlib import Path
 import struct
 import numpy as np
 from landscape.hydrology import Catchment
+from landscape.weather import forcing, parse_csv, calendar
 
 SAVES = Path(__file__).parent/'saves'/'catchments'
 FIELDS = ('z','soil','surface','upper','lower','flow','entry','recharge','drain')
@@ -28,7 +29,7 @@ class HydroLab:
             data[tag] = json.dumps({k:v for k,v in vars(w).items() if k not in FIELDS})
             for k in FIELDS:
                 data[tag+k] = getattr(w,k)
-        np.savez_compressed(SAVES/(name+'.npz'),version='H02-1',
+        np.savez_compressed(SAVES/(name+'.npz'),version='H03-1',
                             fork=-1 if self.fork is None else self.fork,**data)
         return name
 
@@ -36,13 +37,16 @@ class HydroLab:
         if name not in self.saves():
             raise ValueError('Unknown checkpoint')
         with np.load(SAVES/(name+'.npz'),allow_pickle=False) as data:
-            if str(data['version'])!='H02-1':
+            if str(data['version']) not in ('H02-1','H03-1'):
                 raise ValueError('Unknown format')
             def read(tag):
                 w = Catchment()
                 for key,value in json.loads(str(data[tag])).items():
                     if key in vars(w) and key not in FIELDS:
-                        setattr(w,key,value)
+                        if key=='settings':
+                            w.settings.update(value)
+                        else:
+                            setattr(w,key,value)
                 for key in FIELDS:
                     a = data[tag+key]
                     if a.shape!=(128,128) or not np.isfinite(a).all():
@@ -68,6 +72,15 @@ class HydroLab:
             self.world,self.control,self.fork = w,None,None
         elif op=='settings':
             w.configure(msg['values'])
+        elif op=='weather_file':
+            w.imported = parse_csv(msg['text'])
+            w.configure({'weather':'csv'})
+            note = 'Imported 365 days. The calendar repeats each model year.'
+        elif op=='drought':
+            days = msg['days']
+            if type(days) is not int or not 0<=days<=730:
+                raise ValueError('Use 0–730 days')
+            w.dry_until = w.day+days
         elif op=='step':
             days = msg['days']
             if type(days) is not int or not 1<=days<=10:
@@ -92,7 +105,12 @@ class HydroLab:
 
     def frame(self,note='',error=False):
         w,c = self.world,self.control
-        info = dict(day=w.day,seed=w.seed,kind=w.kind,settings=w.settings,
+        forecast = [forcing(w,w.day+i) for i in range(365)]
+        info = dict(nextDate=calendar(w.day),forecast=forecast,
+                    nextYearRain=sum(r[0] for r in forecast),
+                    dryDays=max(0,w.dry_until-w.day),hasFile=w.imported is not None,
+                    controlRain=c.rainfall() if c else None,
+                    day=w.day,seed=w.seed,kind=w.kind,settings=w.settings,
                     ledger=w.ledger,residual=w.residual(),history=w.history[-365:],
                     fork=self.fork,storage=w.storage(),nextRain=w.rainfall(),
                     control=c.storage() if c else None,saves=self.saves(),note=note,error=error)

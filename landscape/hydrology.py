@@ -2,6 +2,7 @@
 import ctypes as ct
 from pathlib import Path
 import numpy as np
+from .weather import DEFAULTS, LIMITS, forcing
 
 GRID = np.ctypeslib.ndpointer(np.float64, ndim=2, flags=('C_CONTIGUOUS','ALIGNED'))
 _route = ct.CDLL(str(Path(__file__).with_name('routing.so'))).route
@@ -69,7 +70,9 @@ class Catchment:
         self.drain = self.flow.copy()
         self.day = 0
         self.settings = dict(boundary='south',stage=0.,rain=0.,demand=3.,share=.8,
-                             weather='manual')
+                             weather='manual', **DEFAULTS)
+        self.dry_until = 0
+        self.imported = None
         self.ledger = dict(initial=self.storage(),added=0.,rain=0.,export=0.,
                            drainage=0.,evaporation=0.,uptake=0.)
         self.history = []
@@ -86,25 +89,29 @@ class Catchment:
         for k,v in changes.items():
             if k=='boundary' and v in BOUNDARIES:
                 continue
-            if k=='weather' and v in ('manual','frequent','intense'):
+            if k=='weather' and v in ('manual','frequent','intense','seasonal','csv'):
+                if v=='csv' and not self.imported:
+                    raise ValueError('Import a climate CSV first')
                 continue
-            limits = dict(rain=(0,100),stage=(-10,20),share=(0,1),demand=(0,10))
+            if k in ('events','wet_days','climate_seed') and type(v) is not int:
+                raise ValueError('Use whole days, events and seed')
+            limits = dict(**LIMITS,rain=(0,100),stage=(-10,20),share=(0,1),demand=(0,10))
             if k not in limits or not limits[k][0]<=v<=limits[k][1]:
                 raise ValueError('Invalid setting')
+        proposed = {**self.settings,**changes}
+        if proposed['events']>proposed['wet_days']:
+            raise ValueError('Events cannot exceed wet-season days')
         self.settings.update(changes)
 
     def rainfall(self):
-        mode = self.settings['weather']
-        if mode=='manual':
-            return self.settings['rain']
-        count = 50 if mode=='frequent' else 25
-        return 500/count if self.day%365 in range_days(count) else 0.
+        return forcing(self,self.day)[0]
 
     def step(self, pulse=0., steps=96):
         if not 0<=pulse<=100:
             raise ValueError('Invalid storm')
         s = self.settings
-        rain = self.rainfall()+pulse
+        effective,demand,temp,scheduled = forcing(self,self.day)
+        rain = effective+pulse
         old = self.storage()
         cap1,cap2,limit = np.moveaxis(PROFILES[self.soil],-1,0)
         wet = self.surface+rain
@@ -115,10 +122,10 @@ class Catchment:
         v = self.lower+recharge
         drain = np.maximum(0,v-cap2)
         v = np.minimum(v,cap2)
-        evap = np.minimum(u,.3*s['demand'])
+        evap = np.minimum(u,.3*demand)
         u -= evap
-        top = np.minimum(u,.7*s['demand']*s['share'])
-        bottom = np.minimum(v,.7*s['demand']*(1-s['share']))
+        top = np.minimum(u,.7*demand*s['share'])
+        bottom = np.minimum(v,.7*demand*(1-s['share']))
         u -= top
         v -= bottom
         surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps)
@@ -134,6 +141,10 @@ class Catchment:
             self.ledger[key] += value
         self.day += 1
         self.history.append(dict(day=self.day,**flux,entry=entry.mean(),
+                                 temperature=temp,demand=demand,scheduled=scheduled,
+                                 withheld=scheduled-effective,pulse=pulse,
+                                 shallow=u.mean(),deep=v.mean(),
+                                 unmet=demand-evap.mean()-top.mean()-bottom.mean(),
                                  recharge=recharge.mean(),storage=self.storage(),
                                  ponded=surface.mean(),residual=residual))
 
@@ -168,7 +179,3 @@ class Catchment:
             raise ValueError('Invalid tool')
         if not abs(self.residual())<1e-7:
             raise ArithmeticError('Edit balance failed')
-
-
-def range_days(count):
-    return {180*j//count for j in range(count)}

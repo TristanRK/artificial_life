@@ -205,4 +205,4 @@ async def live(ws:WebSocket):
         pass
 
 
-app.mount('/',StaticFiles(directory=ROOT/'terrain',html=True,check_dir=False))
+app.mount('/',StaticFiles(directory=ROOT/'climate',html=True,check_dir=False))

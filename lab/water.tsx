@@ -24,6 +24,7 @@ import {
   average,
 } from "./waterMap";
 import "./water.css";
+import { WeatherSettings, Forecast } from "./weather";
 const tools = {
   inspect: "Inspect",
   raise: "Raise",
@@ -112,6 +113,7 @@ function Trend({ f }: { f: WaterFrame }) {
   );
 }
 export function Water() {
+  const [remaining, advance] = useState(0);
   const [f, set] = useState<WaterFrame>(),
     [running, play] = useState(false),
     [busy, wait] = useState(false),
@@ -134,6 +136,10 @@ export function Water() {
     canvas = useRef<HTMLCanvasElement>(null),
     stroke = useRef<number[][]>([]),
     pending = useRef(0);
+  function stop() {
+    play(false);
+    advance(0);
+  }
   function send(op: string, args = {}) {
     if (ws.current?.readyState !== 1) return;
     pending.current++;
@@ -152,26 +158,30 @@ export function Water() {
       frame.fields = new Float32Array(b.slice(4 + len));
       if (frame.fork === null) choose((i) => (i === 10 ? 0 : i));
       if (frame.note) tell(frame.note);
-      if (frame.error) play(false);
+      if (frame.error) stop();
       set(frame);
       pending.current = Math.max(0, pending.current - 1);
       wait(pending.current > 0);
     };
     s.onclose = () => {
       connected(false);
-      play(false);
+      stop();
       tell("Disconnected. Reload and load a saved catchment.");
     };
     return () => s.close();
   }, []);
   useEffect(() => {
-    if (!f || !running || busy || !online) return;
+    if (!f || (!running && !remaining) || busy || !online) return;
     const id = setTimeout(
-      () => send("step", { days: speed }),
-      speed === 1 ? 300 : 25,
+      () => {
+        const days = remaining ? Math.min(10, remaining) : speed;
+        send("step", { days });
+        if (remaining) advance(remaining - days);
+      },
+      !remaining && speed === 1 ? 300 : 25,
     );
     return () => clearTimeout(id);
-  }, [f, running, busy, speed, online]);
+  }, [f, running, busy, speed, online, remaining]);
   useEffect(() => {
     if (f && canvas.current) legendSet(paint(canvas.current, f, layer));
   }, [layer, f]);
@@ -185,7 +195,8 @@ export function Water() {
   const frame = f,
     s = f.settings,
     r = f.history.at(-1),
-    disabled = running || busy || !online;
+    active = running || remaining > 0,
+    disabled = active || busy || !online;
   const change = (name: string, value: string | number) =>
     send("settings", { values: { [name]: value } });
   function locate(e: React.PointerEvent) {
@@ -198,7 +209,7 @@ export function Water() {
     return p;
   }
   function toolSelect(t: Tool) {
-    play(false);
+    stop();
     pick(t);
     choose(
       t === "sand" || t === "clay" || t === "silt"
@@ -211,7 +222,7 @@ export function Water() {
     );
   }
   function dialog(name: string) {
-    play(false);
+    stop();
     show(name);
   }
   const j = hover ? hover[1] * N + hover[0] : 0;
@@ -283,12 +294,12 @@ export function Water() {
       <div className="wrap">
         <div className="row title">
           <div>
-            <small>SPATIAL HYDROLOGY &nbsp; / &nbsp; H02</small>
+            <small>SEASONAL HYDROLOGY &nbsp; / &nbsp; H03</small>
             <h1>Water & terrain</h1>
           </div>
           <div className="group">
             <span className="status">
-              {!online ? "Offline" : running ? "Running" : "Paused"}
+              {!online ? "Offline" : active ? "Running" : "Paused"}
             </span>
             <b>Day {f.day}</b>
             <span>
@@ -303,11 +314,11 @@ export function Water() {
               disabled={!online}
               onClick={() => {
                 pick("inspect");
-                play(!running);
+                active ? stop() : play(true);
               }}
             >
-              {running ? <Pause /> : <Play />}
-              {running ? "Pause" : "Play"}
+              {active ? <Pause /> : <Play />}
+              {active ? "Pause" : "Play"}
             </button>
             <button
               disabled={disabled}
@@ -320,6 +331,15 @@ export function Water() {
               onClick={() => send("step", { days: 10 })}
             >
               +10d
+            </button>
+            <button
+              disabled={disabled}
+              onClick={() => {
+                pick("inspect");
+                advance(365);
+              }}
+            >
+              {remaining ? remaining + "d left" : "+1 year"}
             </button>
             <select
               aria-label="Playback"
@@ -350,6 +370,24 @@ export function Water() {
             </button>
           </div>
         </div>
+        <div className="climateRibbon">
+          <div>
+            Next day <b>{f.nextDate}</b>
+          </div>
+          <div>
+            Rain <b>{fmt(f.nextRain)} mm</b>
+          </div>
+          <div>
+            Temperature{" "}
+            <b>
+              {f.forecast[0][2] === null ? "—" : fmt(f.forecast[0][2]) + " °C"}
+            </b>
+          </div>
+          <div>
+            Demand <b>{fmt(f.forecast[0][1])} mm</b>
+          </div>
+          {f.dryDays > 0 && <strong>Drought · {f.dryDays}d left</strong>}
+        </div>
         <div className="layout">
           <aside>
             <h2>
@@ -362,15 +400,16 @@ export function Water() {
                 value={s.weather}
                 onChange={(e) => change("weather", e.target.value)}
               >
+                <option value="seasonal">Seasonal climate</option>
+                {f.hasFile && <option value="csv">Imported year</option>}
                 <option value="manual">Constant rain</option>
                 <option value="frequent">50 × 10 mm / year</option>
                 <option value="intense">25 × 20 mm / year</option>
               </select>
-              {s.weather === "manual" ? (
-                slider("Daily rain", "rain", 100, "mm", 0, 0.1)
-              ) : (
-                <p>Next day · {f.nextRain} mm. Wet season starts on day 1.</p>
-              )}
+              {s.weather === "manual"
+                ? slider("Daily rain", "rain", 100, "mm", 0, 0.1)
+                : null}
+              <WeatherSettings f={f} send={send} />
               <Slider
                 text="Storm pulse"
                 value={storm}
@@ -382,7 +421,8 @@ export function Water() {
               <p>
                 Storm adds one pulse to the active world and advances one day.
               </p>
-              {slider("Demand", "demand", 10, "mm/d", 0, 0.1)}
+              {!["seasonal", "csv"].includes(s.weather) &&
+                slider("Demand", "demand", 10, "mm/d", 0, 0.1)}
               {slider("Shallow share", "share", 1, "", 0, 0.05)}
               <h2>Drainage</h2>
               <select
@@ -576,6 +616,7 @@ export function Water() {
                 "Inspect any cell to read its soil, elevation and water stores."
               )}
             </div>
+            <Forecast f={f} />
           </section>
           <aside>
             <h2>
@@ -595,6 +636,9 @@ export function Water() {
             {r ? (
               <>
                 {row("Rain", r.rain)}
+                {r.demand != null && row("Demand", r.demand)}
+                {r.withheld > 0 && row("Withheld", r.withheld)}
+                {r.unmet != null && row("Unmet demand", Math.max(0, r.unmet))}
                 {row("Infiltration", r.entry)}
                 {row("Deep recharge", r.recharge)}
                 {row("Surface export", r.export)}
@@ -614,6 +658,7 @@ export function Water() {
               <>
                 {row("Stored · day " + f.day, f.control)}
                 {row("Difference", f.storage - f.control)}
+                {row("Next rain", f.controlRain!)}
                 <button onClick={() => choose(layer === 10 ? 0 : 10)}>
                   {layer === 10 ? "Show catchment" : "Compare surface"}
                 </button>
@@ -622,7 +667,7 @@ export function Water() {
           </aside>
         </div>
         <footer>
-          H02 · 4 m cells · Synthetic profiles and prescribed uptake · No
+          H03 · 4 m cells · Synthetic profiles and prescribed uptake · No
           vegetation growth · Save before refreshing.
         </footer>
       </div>

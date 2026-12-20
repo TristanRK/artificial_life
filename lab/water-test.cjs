@@ -13,7 +13,7 @@ const assert = require("node:assert/strict");
       p.waitForFunction(
         () => document.querySelector("fieldset")?.disabled === false,
       );
-    await p.goto("http://127.0.0.1:8733/#water");
+    await p.goto("http://127.0.0.1:8734/#water");
     await ready();
     await p.screenshot({ path: "/private/tmp/h02.png", fullPage: true });
     await click("Branch");
@@ -65,6 +65,35 @@ const assert = require("node:assert/strict");
     await p.setViewportSize({ width: 390, height: 844 });
     await p.screenshot({ path: "/private/tmp/h02mobile.png" });
     assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await p.getByLabel("Rain schedule").selectOption("seasonal");
+    await ready();
+    await click("Apply climate");
+    await ready();
+    await click("Start drought");
+    await click("End drought");
+    await ready();
+    await p.screenshot({ path: "/private/tmp/h03.png", fullPage: true });
+    assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await p.setViewportSize({ width: 1360, height: 960 });
+    await click("New");
+    await click("Create catchment");
+    await ready();
+    await p.getByLabel("Weather CSV").setInputFiles({
+      name: "weather.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(
+        [
+          "day,rain_mm,demand_mm,temp_c",
+          ...Array.from({ length: 365 }, (_, i) => [i + 1, 1, 3, 22].join(",")),
+        ].join("\n"),
+      ),
+    });
+    await button("Export weather CSV").waitFor();
+    await click("+1 year");
+    await p
+      .getByText("Day 365", { exact: true })
+      .first()
+      .waitFor({ timeout: 60000 });
     assert.deepEqual(errors, []);
     console.log("Water workspace passed");
   } finally {

@@ -55,3 +55,60 @@ header a:hover {
     display: block;
   }
 }
+.climateRibbon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  background: #dfeadf;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.climateRibbon b {
+  margin-left: 5px;
+}
+.climateRibbon strong {
+  color: #8f391a;
+}
+.weatherSettings details {
+  margin: 12px 0;
+  font-size: 13px;
+}
+.weatherSettings summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.weatherSettings code {
+  display: block;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.weatherSettings input[type="file"] {
+  width: 180px;
+  margin: 10px 0;
+}
+.hydro .forecast {
+  margin: 14px 0 0;
+}
+.forecast svg {
+  background: #f1f5f2;
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+  cursor: crosshair;
+}
+.forecast .row {
+  flex-wrap: wrap;
+}
+.forecast .muted span:first-child {
+  color: #216e91;
+}
+.forecast .muted span:last-child {
+  color: #9e4b26;
+}
+.hydro .transport {
+  flex-wrap: wrap;
+}

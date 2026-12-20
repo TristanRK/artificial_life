@@ -100,3 +100,8 @@ under ordinary and failed seasons. These are separate models.
 [Routing checks and ridge intervention](landscape/seasonal/H02.md)
 cover the slope, basin and valley. The day-11 ridge experiment increased
 peak pond depth while changing total surface export very little.
+
+## H03 · 20 December 2026
+
+[Paired rain exclusion](landscape/seasonal/H03.md) removed 190.037 mm in
+60 days. Year-end storage remained 2.037 mm lower in the affected valley.
