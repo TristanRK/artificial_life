@@ -113,3 +113,7 @@ peak pond depth while changing total surface export very little.
 ## H04 coexistence · 20 December 2026
 
 [Five weather seeds and paired introductions](landscape/seasonal/coexistence.md) show deep-root dominance. Shallow plants also decline alone. Test root-dependent regrowth separately from water uptake before H05.
+
+## Phase 2C.4b · 20 December 2026
+
+[Root mechanism experiment](landscape/seasonal/H04b.md) isolated root allocation during uptake as the main driver of shallow decline in the test valley. Both archived controls reproduced across 15 years.

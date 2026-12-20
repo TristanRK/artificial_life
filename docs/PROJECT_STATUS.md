@@ -7,3 +7,5 @@ The [earlier vegetation pilot](http://127.0.0.1:8735/) remains available.
 Field calibration and long-term persistence checks remain open. H05 covers nutrients.
 
 [Coexistence investigation](landscape/seasonal/coexistence.md) completed on phase-2c/coexistence. H05 remains on hold pending root and reserve diagnostics.
+
+[Phase 2C.4b diagnostics](landscape/seasonal/H04b.md) completed on phase-2c/mechanisms. Defaults unchanged. Next proposed step is 2C.4c root investment costs.
