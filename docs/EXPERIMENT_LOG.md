@@ -94,3 +94,9 @@ at 1.30 mm/day even after 2,000 days at common forcing.
 on ten landscapes. The [H01 column check](landscape/seasonal/README.md)
 tested two rainfall schedules, three soil profiles and two uptake profiles
 under ordinary and failed seasons. These are separate models.
+
+## 20 December 2026 · H02
+
+[Routing checks and ridge intervention](landscape/seasonal/H02.md)
+cover the slope, basin and valley. The day-11 ridge experiment increased
+peak pond depth while changing total surface export very little.

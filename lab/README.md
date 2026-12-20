@@ -1,7 +1,7 @@
 # Living Landscape
 
 On the development Mac double-click **Living Landscape.command** in the
-repository root. The app runs at http://127.0.0.1:8732. Keep the server
+repository root. The app runs at http://127.0.0.1:8733. Keep the server
 running while experimenting. Stop a launcher-started server with Ctrl+C.
 
 ## First experiment
@@ -79,10 +79,18 @@ make -C landscape
 (cd lab && npm ci && npm run build)
 python -m unittest discover -s tests
 node lab/scale-test.cjs
-python -m uvicorn lab.server:app --host 127.0.0.1 --port 8732
+python -m uvicorn lab.server:app --host 127.0.0.1 --port 8733
 ~~~
 
 Use a local single-user machine. Keep the server on loopback. The browser
 test uses installed Chrome and a running server. Running node lab/smoke.cjs
 creates one day-365 checkpoint. Regenerate reference.npz by copying the
 full-365.npz output of the [pilot](../landscape/README.md).
+
+## Water and terrain
+
+[H02 guide and reproducible ridge experiment](../docs/landscape/seasonal/H02.md).
+Open http://127.0.0.1:8733/#water for the independent catchment workspace.
+Build both native libraries with make -C landscape and rebuild the client
+after switching branches. Run node lab/water-test.cjs with the local server
+running and Chrome installed. This writes a catchment test save.

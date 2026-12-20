@@ -14,6 +14,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from landscape import World, Config
+from .hydro import HydroLab
 
 ROOT = Path(__file__).parent
 SAVES = ROOT/'saves'
@@ -184,12 +185,13 @@ class Lab:
         return struct.pack('<I',len(header))+header+b''.join(a.astype('<f4').tobytes() for a in arrays)
 
 
+@app.websocket('/water')
 @app.websocket('/live')
 async def live(ws:WebSocket):
     if ws.headers.get('origin') != 'http://'+ws.headers.get('host',''):
         return await ws.close()
     await ws.accept()
-    lab = Lab()
+    lab = HydroLab() if ws.url.path=='/water' else Lab()
     try:
         await ws.send_bytes(lab.frame())
         while True:
@@ -203,4 +205,4 @@ async def live(ws:WebSocket):
         pass
 
 
-app.mount('/',StaticFiles(directory=ROOT/'diagnostics',html=True,check_dir=False))
+app.mount('/',StaticFiles(directory=ROOT/'terrain',html=True,check_dir=False))

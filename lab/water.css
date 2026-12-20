@@ -1,0 +1,57 @@
+header a {
+  color: #d8e6c6;
+  font: 14px system-ui;
+  text-decoration: none;
+}
+header a:hover {
+  text-decoration: underline;
+}
+.hydro .brushes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.hydro aside label,
+.hydro .stat {
+  margin: 10px 0;
+  font-size: 13px;
+}
+.hydro aside h2:not(:first-child) {
+  border-top: 1px solid #dfe5df;
+  margin: 16px 0 10px;
+  padding-top: 14px;
+}
+.hydro input[type="number"] {
+  width: 68px;
+  border: 1px solid #d9e3dd;
+  border-radius: 6px;
+  padding: 5px;
+}
+.hydro aside select {
+  width: 100%;
+  max-width: 100%;
+}
+.hydro .readout {
+  min-height: 60px;
+  background: #eef3ed;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.hydro .stat,
+.hydro .group,
+.hydro section > .row {
+  flex-wrap: wrap;
+}
+.hydro .map canvas {
+  image-rendering: pixelated;
+}
+.hydro .scale {
+  background: #10282666;
+}
+@media (max-width: 1080px) {
+  .hydro .layout aside:last-child {
+    display: block;
+  }
+}

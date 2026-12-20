@@ -1,0 +1,174 @@
+"""H02. Isolated finite water columns with synchronous overland routing."""
+import ctypes as ct
+from pathlib import Path
+import numpy as np
+
+GRID = np.ctypeslib.ndpointer(np.float64, ndim=2, flags=('C_CONTIGUOUS','ALIGNED'))
+_route = ct.CDLL(str(Path(__file__).with_name('routing.so'))).route
+_route.argtypes = [ct.c_int,ct.c_int,ct.c_int,ct.c_double,GRID,GRID,GRID]
+_route.restype = ct.c_double
+# H01 available storage in 0–20 cm, 20–100 cm, entry per day, in mm.
+PROFILES = np.array([[18.,72.,25.],[34.,136.,15.],[24.,96.,10.]])
+BOUNDARIES = ('closed','south','column')
+TERRAINS = ('valley','basin','slope','flat')
+
+
+def route(z, depth, boundary='closed', stage=0., steps=96):
+    z = np.require(z,dtype=float,requirements=['C','A'])
+    water = np.array(depth,dtype=float,order='C',copy=True)
+    if (z.ndim != 2 or not 1<=len(z)<=4096 or z.shape!=(len(z),len(z))
+            or water.shape!=z.shape or not np.isfinite(z).all()
+            or not np.isfinite(water).all() or water.min()<0
+            or not np.isfinite(stage) or type(steps) is not int or not 48<=steps<=4096
+            or boundary not in BOUNDARIES):
+        raise ValueError('Invalid routing input')
+    flow = np.zeros_like(water)
+    if boundary=='column':
+        return np.zeros_like(water), flow, water.mean()
+    exported = _route(len(z),steps,int(boundary=='south'),stage,z,water,flow)
+    return water,flow,exported/water.size
+
+
+def terrain(n, kind, seed):
+    if kind not in TERRAINS:
+        raise ValueError('Unknown terrain')
+    rng = np.random.default_rng(seed)
+    y,x = np.mgrid[0:1:complex(n),0:1:complex(n)]
+    def hills():
+        return sum(a*np.sin(x*fx+y*fy+phase) for fx,fy,phase,a in
+                   rng.uniform([-22,-22,0,.1],[22,22,6.28,.6],(9,4)))
+    ridge = hills()
+    channel = x-.5-.12*np.sin(8*y+seed)
+    if kind=='valley':
+        z = 6*(1-y)+np.abs(channel)*(14+ridge*3)+.25*ridge
+    elif kind=='basin':
+        z = 26*((x-.5)**2+(y-.5)**2)+ridge*.65
+    elif kind=='slope':
+        z = 8*(1-y)
+    else:
+        z = np.zeros_like(x)
+    soils = np.digitize(hills(),[-.45,.45]).astype(np.uint8)
+    return z,soils
+
+
+class Catchment:
+    def __init__(self, kind='valley', seed=0, n=128, soil='mixed'):
+        if type(seed) is not int or not 0<=seed<=999999:
+            raise ValueError('Seed must be an integer from 0 to 999999')
+        self.seed,self.kind = seed,kind
+        self.z,self.soil = terrain(n,kind,seed)
+        if soil!='mixed':
+            if soil not in (0,1,2):
+                raise ValueError('Invalid soil')
+            self.soil.fill(soil)
+        self.surface = np.zeros_like(self.z)
+        self.upper,self.lower = np.moveaxis(PROFILES[self.soil]/2,-1,0)[:2].copy()
+        self.flow = np.zeros_like(self.z)
+        self.entry = self.flow.copy()
+        self.recharge = self.flow.copy()
+        self.drain = self.flow.copy()
+        self.day = 0
+        self.settings = dict(boundary='south',stage=0.,rain=0.,demand=3.,share=.8,
+                             weather='manual')
+        self.ledger = dict(initial=self.storage(),added=0.,rain=0.,export=0.,
+                           drainage=0.,evaporation=0.,uptake=0.)
+        self.history = []
+
+    def storage(self):
+        return float((self.surface+self.upper+self.lower).mean())
+
+    def residual(self):
+        b = self.ledger
+        return (self.storage()-b['initial']-b['rain']-b['added']+b['export']
+                +b['drainage']+b['evaporation']+b['uptake'])
+
+    def configure(self, changes):
+        for k,v in changes.items():
+            if k=='boundary' and v in BOUNDARIES:
+                continue
+            if k=='weather' and v in ('manual','frequent','intense'):
+                continue
+            limits = dict(rain=(0,100),stage=(-10,20),share=(0,1),demand=(0,10))
+            if k not in limits or not limits[k][0]<=v<=limits[k][1]:
+                raise ValueError('Invalid setting')
+        self.settings.update(changes)
+
+    def rainfall(self):
+        mode = self.settings['weather']
+        if mode=='manual':
+            return self.settings['rain']
+        count = 50 if mode=='frequent' else 25
+        return 500/count if self.day%365 in range_days(count) else 0.
+
+    def step(self, pulse=0., steps=96):
+        if not 0<=pulse<=100:
+            raise ValueError('Invalid storm')
+        s = self.settings
+        rain = self.rainfall()+pulse
+        old = self.storage()
+        cap1,cap2,limit = np.moveaxis(PROFILES[self.soil],-1,0)
+        wet = self.surface+rain
+        entry = np.minimum(wet,limit)
+        u = self.upper+entry
+        recharge = np.maximum(0,u-cap1)
+        u = np.minimum(u,cap1)
+        v = self.lower+recharge
+        drain = np.maximum(0,v-cap2)
+        v = np.minimum(v,cap2)
+        evap = np.minimum(u,.3*s['demand'])
+        u -= evap
+        top = np.minimum(u,.7*s['demand']*s['share'])
+        bottom = np.minimum(v,.7*s['demand']*(1-s['share']))
+        u -= top
+        v -= bottom
+        surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps)
+        flux = dict(rain=rain,export=export,drainage=drain.mean(),
+                    evaporation=evap.mean(),uptake=(top+bottom).mean())
+        change = (surface+u+v).mean()-old
+        residual = change-rain+export+flux['drainage']+flux['evaporation']+flux['uptake']
+        if not abs(residual)<1e-9 or min(surface.min(),u.min(),v.min())<0:
+            raise ArithmeticError('Water budget failed')
+        self.surface,self.upper,self.lower = surface,u,v
+        self.entry,self.flow,self.recharge,self.drain = entry,flow,recharge,drain
+        for key,value in flux.items():
+            self.ledger[key] += value
+        self.day += 1
+        self.history.append(dict(day=self.day,**flux,entry=entry.mean(),
+                                 recharge=recharge.mean(),storage=self.storage(),
+                                 ponded=surface.mean(),residual=residual))
+
+    def paint(self, tool, points, radius, strength):
+        if (type(radius) is not int or not 1<=radius<=24 or not 1<=len(points)<=512
+                or not .01<=strength<=100):
+            raise ValueError('Invalid brush')
+        n = len(self.z)
+        weight = np.zeros_like(self.z)
+        for x,y in points:
+            if type(x) is not int or type(y) is not int or not (0<=x<n and 0<=y<n):
+                raise ValueError('Stroke outside map')
+            window = np.s_[max(0,y-radius):y+radius+1,max(0,x-radius):x+radius+1]
+            yy,xx = np.ogrid[window]
+            weight[window] = np.maximum(weight[window],1-((yy-y)**2+(xx-x)**2)/(radius+.5)**2)
+        mask = weight>0
+        if tool in ('raise','lower'):
+            self.z += weight*strength*(1 if tool=='raise' else -1)
+        elif tool=='water':
+            self.surface[mask] += strength
+            self.ledger['added'] += mask.mean()*strength
+        elif tool in ('sand','silt','clay'):
+            self.soil[mask] = ('sand','silt','clay').index(tool)
+            # Retain available water. Displaced water fills the deeper
+            # store first, then returns to the surface.
+            upper,lower,_ = np.moveaxis(PROFILES[self.soil],-1,0)
+            self.lower += np.maximum(0,self.upper-upper)
+            self.upper = np.minimum(self.upper,upper)
+            self.surface += np.maximum(0,self.lower-lower)
+            self.lower = np.minimum(self.lower,lower)
+        else:
+            raise ValueError('Invalid tool')
+        if not abs(self.residual())<1e-7:
+            raise ArithmeticError('Edit balance failed')
+
+
+def range_days(count):
+    return {180*j//count for j in range(count)}

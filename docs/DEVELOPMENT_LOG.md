@@ -49,3 +49,8 @@ stay local. No changes to the engine or interactive application.
 Added a resumable paired L02 runner and audited report generation.
 Added standalone H01 equations and 17-year column fixtures. All 16 tests
 passed. The reference engine and live lab remain unchanged.
+
+## 20 December 2026 · Phase 2C.2
+
+Added a separate C++ surface router, Python catchment model and live water
+workspace on port 8733. All 21 tests and both Chrome workflows passed.

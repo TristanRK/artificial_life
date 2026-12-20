@@ -1,3 +1,4 @@
+import { Water } from "./water";
 import { useMemo, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -255,6 +256,9 @@ function App() {
             <Mountain size={23} />
           </span>
           Artificial Life
+          <a href="/#water" target="_blank" rel="noopener">
+            Water &amp; terrain ↗
+          </a>
         </div>
         <div className="group">
           <button
@@ -687,4 +691,6 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  location.hash === "#water" ? <Water /> : <App />,
+);
