@@ -87,3 +87,10 @@ includes all 40 L01 runs, 12 refinement runs, paired drought branches,
 two rainfall cycle speeds, and a larger-domain check. The 800 m dominant
 spacing exceeded the sensitivity flag. History affected the spatial state
 at 1.30 mm/day even after 2,000 days at common forcing.
+
+## 20 December 2026 · Phase 2A.1 and 2C design
+
+[L02](landscape/drought/README.md) extended drought recovery to three years
+on ten landscapes. The [H01 column check](landscape/seasonal/README.md)
+tested two rainfall schedules, three soil profiles and two uptake profiles
+under ordinary and failed seasons. These are separate models.

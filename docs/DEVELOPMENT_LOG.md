@@ -43,3 +43,9 @@ Eleven Python tests, the renderer regression and Chrome smoke test passed.
 Added headless persistence, drought, history, cycle and domain checks plus
 report generation. Completed numerical trials and reviewed maps. Raw runs
 stay local. No changes to the engine or interactive application.
+
+## 20 December 2026 · Seasonal design
+
+Added a resumable paired L02 runner and audited report generation.
+Added standalone H01 equations and 17-year column fixtures. All 16 tests
+passed. The reference engine and live lab remain unchanged.
