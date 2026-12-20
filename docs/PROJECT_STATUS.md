@@ -11,3 +11,5 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [Phase 2C.4b diagnostics](landscape/seasonal/H04b.md) completed on phase-2c/mechanisms. Defaults unchanged. Next proposed step is 2C.4c root investment costs.
 
 [Phase 2C.4b.2](landscape/seasonal/H04b2.md) completed on phase-2c/robustness. Next investigate bounded water uptake and routing scale before changing biological costs.
+
+[H04b.3](landscape/seasonal/H04b3.md) completed on phase-2c/bounded-uptake. The app keeps fixed uptake. Next investigate routing scale in H04b.4.

@@ -121,3 +121,7 @@ peak pond depth while changing total surface export very little.
 ## H04b.2 · 20 December 2026
 
 [Robustness sweep](landscape/seasonal/H04b2.md) found persistent shallow biomass with partial water substitution. Temporal and spatial convergence remain open.
+
+## H04b.3 · Root-limited extraction
+
+[Matched establishment trials](landscape/seasonal/H04b3.md) show that both groups can persist after simultaneous planting while shallow introductions fail against established deep plants.

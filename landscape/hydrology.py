@@ -145,7 +145,7 @@ class Catchment:
                     canopy = plants.cover(next_plants)
                 next_plants, e, t, b, daily = plants.advance(
                     next_plants, u, v, demand/plant_steps, canopy,
-                    rules=rules, dt=1/plant_steps)
+                    rules=rules, dt=1/plant_steps, stores=(cap1, cap2))
                 if rules.plants_first:
                     u -= t
                     u -= e

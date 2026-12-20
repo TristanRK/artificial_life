@@ -13,7 +13,12 @@ class Rules:
     capacity: float = 400.
     entry_feedback: float = .5
 
+    # Maximum extraction in mm/day at full cover. None retains H04.
+    extraction: float | None = None
+
     def __post_init__(self):
+        if self.extraction is not None and not (0 <= self.extraction < np.inf):
+            raise ValueError('Invalid extraction capacity')
         if not (0 <= self.compensation <= 1 and 0 <= self.mortality <= 10
                 and self.capacity > 0 and min(self.efficiency, self.maintenance,
                                               self.entry_feedback) >= 0):
@@ -42,7 +47,7 @@ def allocate(store, requests):
 
 
 def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
-            regrowth_roots=None, observe=None, rules=DEFAULT, dt=1.):
+            regrowth_roots=None, observe=None, rules=DEFAULT, dt=1., stores=None):
     """Optional H04b experiment overrides. Defaults retain the H04 root weights."""
     uptake_roots = ROOTS if uptake_roots is None else uptake_roots
     regrowth_roots = ROOTS if regrowth_roots is None else regrowth_roots
@@ -51,14 +56,29 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     potential = demand * (1 - .8 * canopy)
     evap = np.zeros_like(upper) if rules.plants_first else np.minimum(upper, potential)
     requests = .8 * demand * canopy * shoot / np.maximum(shoot.sum(axis=0), 1e-30)
-    top, shallow = allocate(upper - evap, requests * uptake_roots)
-    bottom, deep = allocate(lower, requests * (1 - uptake_roots))
+    primary_u = requests * uptake_roots
+    primary_v = requests * (1 - uptake_roots)
+    if rules.extraction is not None:
+        if stores is None:
+            raise ValueError('Bounded uptake requires both soil storage capacities')
+        cap_u, cap_v = stores
+        # Canopy share proxies active root abundance. Relative available water
+        # limits conductance linearly below half of each layer's storage.
+        rate = rules.extraction * dt * canopy * shoot / np.maximum(shoot.sum(axis=0), 1e-30)
+        limit_u = rate * uptake_roots * np.minimum(1, 2 * (upper - evap) / cap_u)
+        limit_v = rate * (1 - uptake_roots) * np.minimum(1, 2 * lower / cap_v)
+        primary_u = np.minimum(primary_u, limit_u)
+        primary_v = np.minimum(primary_v, limit_v)
+    top, shallow = allocate(upper - evap, primary_u)
+    bottom, deep = allocate(lower, primary_v)
     if rules.compensation:
-        # Only the unmet request from the opposite layer can be redirected.
-        extra_u, to_upper = allocate(upper - evap - top, rules.compensation *
-                                    np.maximum(0, requests * (1 - uptake_roots) - deep))
-        extra_v, to_lower = allocate(lower - bottom, rules.compensation *
-                                    np.maximum(0, requests * uptake_roots - shallow))
+        ask_u = rules.compensation * np.maximum(0, requests * (1 - uptake_roots) - deep)
+        ask_v = rules.compensation * np.maximum(0, requests * uptake_roots - shallow)
+        if rules.extraction is not None:
+            ask_u = np.minimum(ask_u, np.maximum(0, limit_u - shallow))
+            ask_v = np.minimum(ask_v, np.maximum(0, limit_v - deep))
+        extra_u, to_upper = allocate(upper - evap - top, ask_u)
+        extra_v, to_lower = allocate(lower - bottom, ask_v)
         top = np.minimum(upper - evap, top + extra_u)
         bottom = np.minimum(lower, bottom + extra_v)
         shallow += to_upper
