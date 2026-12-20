@@ -5,3 +5,5 @@ Start Living Landscape.command and open [Water & terrain](http://127.0.0.1:8735/
 Follow the [H04 guide](landscape/seasonal/H04.md) to plant both groups.
 The [earlier vegetation pilot](http://127.0.0.1:8735/) remains available.
 Field calibration and long-term persistence checks remain open. H05 covers nutrients.
+
+[Coexistence investigation](landscape/seasonal/coexistence.md) completed on phase-2c/coexistence. H05 remains on hold pending root and reserve diagnostics.

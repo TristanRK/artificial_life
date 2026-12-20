@@ -109,3 +109,7 @@ peak pond depth while changing total surface export very little.
 ## H04 · 20 December 2026
 
 [Paired seasonal biology](landscape/seasonal/H04.md) compares uniform, mixed and shuffled soils. The year-end shoot difference reverses sign at low mass in all three trials.
+
+## H04 coexistence · 20 December 2026
+
+[Five weather seeds and paired introductions](landscape/seasonal/coexistence.md) show deep-root dominance. Shallow plants also decline alone. Test root-dependent regrowth separately from water uptake before H05.
