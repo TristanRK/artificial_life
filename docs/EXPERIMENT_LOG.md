@@ -105,3 +105,7 @@ peak pond depth while changing total surface export very little.
 
 [Paired rain exclusion](landscape/seasonal/H03.md) removed 190.037 mm in
 60 days. Year-end storage remained 2.037 mm lower in the affected valley.
+
+## H04 · 20 December 2026
+
+[Paired seasonal biology](landscape/seasonal/H04.md) compares uniform, mixed and shuffled soils. The year-end shoot difference reverses sign at low mass in all three trials.

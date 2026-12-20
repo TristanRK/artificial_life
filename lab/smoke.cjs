@@ -14,7 +14,7 @@ const assert = require("node:assert/strict");
     const click = (name) => button(name).click();
     const ready = () =>
       p.waitForFunction(() => !document.querySelector("fieldset")?.disabled);
-    await p.goto("http://127.0.0.1:8734");
+    await p.goto("http://127.0.0.1:8735");
     await p.getByText("Day 365", { exact: true }).first().waitFor();
     await p.screenshot({ path: "/private/tmp/landscape.png", fullPage: true });
     const scale = p.getByLabel("Colour scale");

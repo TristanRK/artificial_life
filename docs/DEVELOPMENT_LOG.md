@@ -60,3 +60,7 @@ workspace on port 8733. All 21 tests and both Chrome workflows passed.
 Added seasonal weather, daily CSV replay, forecasts and timed rain exclusion.
 H03 reads H02 saves. The new build runs on port 8734. Verified 25 Python
 tests, both Chrome checks and the [paired experiment](landscape/seasonal/H03.md).
+
+## Phase 2C.4 · 20 December 2026
+
+Added opt-in plant competition, reserves, dormancy, litter, map comparisons and H04 saves on port 8735. Verified 30 Python tests, both browser checks and the three soil layouts.

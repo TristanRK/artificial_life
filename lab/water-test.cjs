@@ -13,7 +13,7 @@ const assert = require("node:assert/strict");
       p.waitForFunction(
         () => document.querySelector("fieldset")?.disabled === false,
       );
-    await p.goto("http://127.0.0.1:8734/#water");
+    await p.goto("http://127.0.0.1:8735/#water");
     await ready();
     await p.screenshot({ path: "/private/tmp/h02.png", fullPage: true });
     await click("Branch");
@@ -89,9 +89,22 @@ const assert = require("node:assert/strict");
       ),
     });
     await button("Export weather CSV").waitFor();
+    await click("Plant both groups");
+    await ready();
+    assert.equal(await layer.inputValue(), "11");
+    await click("Branch");
+    await ready();
+    await click("Start drought");
+    await ready();
+    await click("+10d");
+    await ready();
+    await click("Compare shoots");
+    assert.equal(await layer.inputValue(), "17");
+    for (let i = 11; i <= 17; i++) await layer.selectOption(String(i));
+    await p.screenshot({ path: "/private/tmp/h04.png", fullPage: true });
     await click("+1 year");
     await p
-      .getByText("Day 365", { exact: true })
+      .getByText("Day 375", { exact: true })
       .first()
       .waitFor({ timeout: 60000 });
     assert.deepEqual(errors, []);

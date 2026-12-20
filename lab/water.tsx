@@ -74,13 +74,17 @@ function Slider({
     </label>
   );
 }
-function Trend({ f }: { f: WaterFrame }) {
-  const a = f.history,
-    max = Math.max(10, ...a.map((x) => x.ponded));
+function Trend({ f, shoots = false }: { f: WaterFrame; shoots?: boolean }) {
+  const key = shoots ? "shoots" : "ponded",
+    a = f.history.filter((r) => r[key] != null),
+    max = Math.max(10, ...a.map((x) => x[key]));
   return (
     <>
-      <h2>Surface history</h2>
-      <svg viewBox="0 0 240 75" aria-label="Daily mean ponded water">
+      <h2>{shoots ? "Live shoot history" : "Surface history"}</h2>
+      <svg
+        viewBox="0 0 240 75"
+        aria-label={shoots ? "Daily mean shoots" : "Daily mean ponded water"}
+      >
         {[5, 37, 69].map((y) => (
           <path
             key={y}
@@ -92,13 +96,13 @@ function Trend({ f }: { f: WaterFrame }) {
         {a.length > 0 && (
           <polyline
             fill="none"
-            stroke="#24748c"
+            stroke={shoots ? "#176633" : "#24748c"}
             strokeWidth="2"
             points={a
               .map((r, i) =>
                 [
                   (240 * i) / Math.max(1, a.length - 1),
-                  69 - (64 * r.ponded) / max,
+                  69 - (64 * r[key]) / max,
                 ].join(","),
               )
               .join(" ")}
@@ -107,12 +111,15 @@ function Trend({ f }: { f: WaterFrame }) {
       </svg>
       <div className="row muted">
         Day {a[0]?.day ?? 0} – {f.day}
-        <span>0–{fmt(max)} mm</span>
+        <span>
+          0–{fmt(max)} {shoots ? "g/m²" : "mm"}
+        </span>
       </div>
     </>
   );
 }
 export function Water() {
+  const plantPending = useRef(false);
   const [remaining, advance] = useState(0);
   const [f, set] = useState<WaterFrame>(),
     [running, play] = useState(false),
@@ -152,11 +159,20 @@ export function Water() {
     s.onmessage = (e) => {
       const b = e.data,
         len = new DataView(b).getUint32(0, true);
+      const planting = plantPending.current;
+      plantPending.current = false;
       const frame = JSON.parse(
         new TextDecoder().decode(new Uint8Array(b, 4, len)),
       ) as WaterFrame;
       frame.fields = new Float32Array(b.slice(4 + len));
-      if (frame.fork === null) choose((i) => (i === 10 ? 0 : i));
+      choose((i) =>
+        (i === 10 && frame.fork === null) ||
+        (i >= 11 && !frame.planted) ||
+        (i === 17 && frame.controlShoots === null)
+          ? 0
+          : i,
+      );
+      if (planting && frame.planted) choose(11);
       if (frame.note) tell(frame.note);
       if (frame.error) stop();
       set(frame);
@@ -226,10 +242,12 @@ export function Water() {
     show(name);
   }
   const j = hover ? hover[1] * N + hover[0] : 0;
-  const row = (name: string, x: number) => (
+  const row = (name: string, x: number, unit = "mm") => (
     <div className="row stat">
       <span>{name}</span>
-      <b>{fmt(x)} mm</b>
+      <b>
+        {fmt(x)} {unit}
+      </b>
     </div>
   );
   const slider = (
@@ -294,7 +312,7 @@ export function Water() {
       <div className="wrap">
         <div className="row title">
           <div>
-            <small>SEASONAL HYDROLOGY &nbsp; / &nbsp; H03</small>
+            <small>SEASONAL ECOLOGY &nbsp; / &nbsp; H04</small>
             <h1>Water & terrain</h1>
           </div>
           <div className="group">
@@ -423,7 +441,7 @@ export function Water() {
               </p>
               {!["seasonal", "csv"].includes(s.weather) &&
                 slider("Demand", "demand", 10, "mm/d", 0, 0.1)}
-              {slider("Shallow share", "share", 1, "", 0, 0.05)}
+              {!f.planted && slider("Shallow share", "share", 1, "", 0, 0.05)}
               <h2>Drainage</h2>
               <select
                 aria-label="Boundary"
@@ -504,7 +522,11 @@ export function Water() {
                     <option
                       key={l}
                       value={i}
-                      disabled={i === 10 && f.fork === null}
+                      disabled={
+                        (i === 10 && f.fork === null) ||
+                        (i >= 11 && !f.planted) ||
+                        (i === 17 && f.controlShoots === null)
+                      }
                     >
                       {l}
                     </option>
@@ -616,9 +638,64 @@ export function Water() {
                 "Inspect any cell to read its soil, elevation and water stores."
               )}
             </div>
+            {r?.shoots != null && <Trend f={f} shoots />}
             <Forecast f={f} />
           </section>
           <aside>
+            <h2>Vegetation</h2>
+            {!f.planted ? (
+              <>
+                <button
+                  disabled={disabled}
+                  className="green"
+                  onClick={() => {
+                    send("plant");
+                    plantPending.current = true;
+                  }}
+                >
+                  Plant both groups
+                </button>
+                <p>
+                  Replaces prescribed uptake with two competing root groups.
+                  Choose seasonal climate for rainfall.
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="metric">
+                  Live shoots
+                  <div>
+                    {fmt(average(plane(f, 10)))} <em>g/m²</em>
+                  </div>
+                </div>
+                {[
+                  "Shallow-rooted",
+                  "Deep-rooted",
+                  "Reserves",
+                  "Dormant tissue",
+                  "Litter",
+                ].map((label, i) => (
+                  <div key={label}>
+                    {row(label, average(plane(f, i + 11)), "g/m²")}
+                  </div>
+                ))}
+                {r?.growth != null && (
+                  <>
+                    {row("New growth", r.growth, "g/m²/d")}
+                    {row("From reserves", r.regrowth, "g/m²/d")}
+                    {row("To litter", r.mortality, "g/m²/d")}
+                  </>
+                )}
+                {f.controlShoots !== null && (
+                  <>
+                    {row("Control shoots", f.controlShoots, "g/m²")}
+                    <button onClick={() => choose(layer === 17 ? 11 : 17)}>
+                      {layer === 17 ? "Show shoots" : "Compare shoots"}
+                    </button>
+                  </>
+                )}
+              </>
+            )}
             <h2>
               <Droplets />
               Water stores
@@ -667,8 +744,8 @@ export function Water() {
           </aside>
         </div>
         <footer>
-          H03 · 4 m cells · Synthetic profiles and prescribed uptake · No
-          vegetation growth · Save before refreshing.
+          H04 · 4 m cells · Synthetic soils and plant traits · Save before
+          refreshing.
         </footer>
       </div>
       {note && <div role="status">{note}</div>}

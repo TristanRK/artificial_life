@@ -2,6 +2,7 @@
 import ctypes as ct
 from pathlib import Path
 import numpy as np
+from . import plants
 from .weather import DEFAULTS, LIMITS, forcing
 
 GRID = np.ctypeslib.ndpointer(np.float64, ndim=2, flags=('C_CONTIGUOUS','ALIGNED'))
@@ -68,6 +69,7 @@ class Catchment:
         self.entry = self.flow.copy()
         self.recharge = self.flow.copy()
         self.drain = self.flow.copy()
+        self.plants = None
         self.day = 0
         self.settings = dict(boundary='south',stage=0.,rain=0.,demand=3.,share=.8,
                              weather='manual', **DEFAULTS)
@@ -115,6 +117,9 @@ class Catchment:
         old = self.storage()
         cap1,cap2,limit = np.moveaxis(PROFILES[self.soil],-1,0)
         wet = self.surface+rain
+        if self.plants is not None:
+            canopy = plants.cover(self.plants)
+            limit = limit * (1 + .5 * canopy)
         entry = np.minimum(wet,limit)
         u = self.upper+entry
         recharge = np.maximum(0,u-cap1)
@@ -122,10 +127,16 @@ class Catchment:
         v = self.lower+recharge
         drain = np.maximum(0,v-cap2)
         v = np.minimum(v,cap2)
-        evap = np.minimum(u,.3*demand)
+        metrics = {}
+        next_plants = None
+        if self.plants is None:
+            evap = np.minimum(u,.3*demand)
+            top = np.minimum(u-evap,.7*demand*s['share'])
+            bottom = np.minimum(v,.7*demand*(1-s['share']))
+        else:
+            next_plants, evap, top, bottom, metrics = plants.advance(
+                self.plants, u, v, demand, canopy)
         u -= evap
-        top = np.minimum(u,.7*demand*s['share'])
-        bottom = np.minimum(v,.7*demand*(1-s['share']))
         u -= top
         v -= bottom
         surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps)
@@ -135,12 +146,13 @@ class Catchment:
         residual = change-rain+export+flux['drainage']+flux['evaporation']+flux['uptake']
         if not abs(residual)<1e-9 or min(surface.min(),u.min(),v.min())<0:
             raise ArithmeticError('Water budget failed')
+        self.plants = next_plants
         self.surface,self.upper,self.lower = surface,u,v
         self.entry,self.flow,self.recharge,self.drain = entry,flow,recharge,drain
         for key,value in flux.items():
             self.ledger[key] += value
         self.day += 1
-        self.history.append(dict(day=self.day,**flux,entry=entry.mean(),
+        self.history.append(dict(day=self.day,**metrics,**flux,entry=entry.mean(),
                                  temperature=temp,demand=demand,scheduled=scheduled,
                                  withheld=scheduled-effective,pulse=pulse,
                                  shallow=u.mean(),deep=v.mean(),
