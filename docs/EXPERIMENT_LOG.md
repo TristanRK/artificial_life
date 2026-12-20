@@ -79,3 +79,11 @@ and 8.0e−13 g/m². All step residuals were under 2e−17 in respective units.
 One paired seed demonstrates amplification under the specified rules.
 Persistence, sensitivity to discretisation in nonlinear runs, regional
 validity and generality across seeds remain open.
+
+## Phase 2A · 20 December 2026
+
+[Persistence, drought and rainfall histories](landscape/results/README.md)
+includes all 40 L01 runs, 12 refinement runs, paired drought branches,
+two rainfall cycle speeds, and a larger-domain check. The 800 m dominant
+spacing exceeded the sensitivity flag. History affected the spatial state
+at 1.30 mm/day even after 2,000 days at common forcing.

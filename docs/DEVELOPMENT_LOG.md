@@ -37,3 +37,9 @@ water limitation and flux diagnostics. Added optional seeded patch mortality,
 spatially variable rainfall and timed drought. Legacy checkpoints remain
 readable. The launcher uses port 8732 to preserve the previous running lab.
 Eleven Python tests, the renderer regression and Chrome smoke test passed.
+
+## Phase 2A · 20 December 2026
+
+Added headless persistence, drought, history, cycle and domain checks plus
+report generation. Completed numerical trials and reviewed maps. Raw runs
+stay local. No changes to the engine or interactive application.
