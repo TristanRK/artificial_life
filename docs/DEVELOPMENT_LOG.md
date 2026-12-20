@@ -72,3 +72,7 @@ Added reusable scenarios, root compensation, evaporation priority, numerical che
 ## Phase 2C.4b.4 · Spatial routing
 
 Added the C++ sheet solver and matched-area benchmarks. All 49 tests pass. Strict integration is the experimental default. See the [limits of relaxed stepping](landscape/seasonal/H04b4.md).
+
+## Phase 2C.4b.5 · Timed storms
+
+Added timed rain, interval infiltration and hydrographs. Optimised sparse routing. All 56 tests passed. Results and limitations are in the [storm guide](landscape/seasonal/H04b5.md).

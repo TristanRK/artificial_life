@@ -141,7 +141,11 @@ class Catchment:
     def rainfall(self):
         return forcing(self,self.day)[0]
 
-    def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1, sheet=None):
+    def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1, sheet=None, storm=None, record=None):
+        if record is not None and storm is None:
+            raise ValueError("A hydrograph requires a timed storm")
+        if storm is not None and sheet is None:
+            raise ValueError("Specify physical grid settings for timed storms")
         if sheet is not None and routes != 1:
             raise ValueError("Use sheet duration instead of repeated routing")
         if plant_steps not in (1, 2, 4, 8) or routes not in (1, 2, 4):
@@ -157,7 +161,12 @@ class Catchment:
         if self.plants is not None:
             canopy = plants.cover(self.plants)
             limit = limit * (1 + rules.entry_feedback * canopy)
-        entry = np.minimum(wet,limit)
+        if storm is None:
+            entry = np.minimum(wet,limit)
+        else:
+            from .storm import infiltrate
+            surface, entry, flow, export, peak = infiltrate(
+                self.z, self.surface, rain, limit, s['boundary'], s['stage'], sheet, storm, record)
         u = self.upper+entry
         recharge = np.maximum(0,u-cap1)
         u = np.minimum(u,cap1)
@@ -201,7 +210,11 @@ class Catchment:
                             metrics[key] = max(metrics[key], value)
                         else:
                             metrics[key] += value
-        surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps,sheet=sheet)
+        if storm is None:
+            surface,flow,export = route(self.z,wet-entry,s['boundary'],s['stage'],steps,sheet=sheet)
+        else:
+            metrics.update(peak_mm_h=peak, storm_seconds=storm.duration,
+                           intensity_mm_h=rain*3600/storm.duration)
         for _ in range(routes-1):
             surface, more, extra = route(self.z,surface,s['boundary'],s['stage'],steps)
             flow += more

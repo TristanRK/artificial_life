@@ -129,3 +129,7 @@ peak pond depth while changing total surface export very little.
 ## H04b.4 · Spatial hydrology
 
 [Matched valley and ponding tests](landscape/seasonal/H04b4.md) show improved agreement across grids in a smooth valley. Strict stepping remains expensive on irregular pools.
+
+## H04b.5 · Timed storms
+
+[Equal rainfall experiments](landscape/seasonal/H04b5.md) found strong sensitivity to duration and assumed soil entry rate. Downstream infiltration and next-day ponding verified.

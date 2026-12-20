@@ -14,13 +14,26 @@ extern "C" double sheet(int n, int outlet, double stage, double dx, double rough
     const int offset[] = {-1,1,-n,n};
     double exported = 0;
     const double duration = seconds;
-    for (int i=0; i<count; ++i) water[i] *= .001;
+    // A donor retains at least half its water per update. Track newly wet
+    // cells, preserving row-major traversal so sums remain reproducible.
+    std::vector<int> active;
+    for (int i=0; i<count; ++i) {
+        water[i] *= .001;
+        if (water[i]>0) active.push_back(i);
+    }
+    bool sparse = active.size()*3 < static_cast<size_t>(count);
+    if (active.empty()) return 0.;
     for (int iteration=0; seconds>0; ++iteration) {
         if (iteration >= 200000) return -1;
         edges.clear();
-        std::fill(conductance.begin(),conductance.end(),0.);
+        double largest = 0;
+        if (sparse) {
+            for (int i : active) conductance[i] = 0.;
+        } else std::fill(conductance.begin(),conductance.end(),0.);
         double dt = std::min(seconds,max_dt);
-        for (int i=0; i<count; ++i) {
+        const int length = sparse ? static_cast<int>(active.size()) : count;
+        for (int index=0; index<length; ++index) {
+            const int i = sparse ? active[index] : index;
             if (water[i] == 0) continue;
             const bool inside[] = {i%n!=0,i%n!=n-1,i>=n,i<count-n};
             const double head = z[i]+water[i];
@@ -48,13 +61,17 @@ extern "C" double sheet(int n, int outlet, double stage, double dx, double rough
                 edges.push_back({i,j,rate,k/(inside[d] ? dx : .5*dx)});
                 out += rate;
                 conductance[i] += k/(inside[d] ? dx : .5*dx);
-                if (inside[d]) conductance[j] += k/dx;
+                largest = std::max(largest,conductance[i]);
+                if (inside[d]) {
+                    conductance[j] += k/dx;
+                    largest = std::max(largest,conductance[j]);
+                }
             }
             if (out>0) dt = std::min(dt,safety*water[i]/out);
         }
         if (edges.empty()) break;
         // Limit the sum of coefficients incident on each free surface.
-        const double largest = *std::max_element(conductance.begin(),conductance.end());
+
         // Nearly level pools can demand tiny steps for a full day. Allow
         // slower equilibration locally while retaining the donor water bound.
         const double floor_dt = relaxation*(duration-seconds);
@@ -72,7 +89,14 @@ extern "C" double sheet(int n, int outlet, double stage, double dx, double rough
             water[edge.from] -= amount;
             flow[edge.from] += amount*1000;
             if (edge.to<0) exported += amount;
-            else water[edge.to] += amount;
+            else {
+                if (sparse && water[edge.to]==0 && amount>0) active.push_back(edge.to);
+                water[edge.to] += amount;
+            }
+        }
+        if (sparse && active.size()!=static_cast<size_t>(length)) {
+            sparse = active.size()*3 < static_cast<size_t>(count);
+            if (sparse) std::sort(active.begin(),active.end());
         }
         seconds -= dt;
     }
