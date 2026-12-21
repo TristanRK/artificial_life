@@ -173,3 +173,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5e
 
 [Niche and introduction trials](landscape/seasonal/Niches.md) covered 900 simulated years. With residents kept, deep newcomers exceeded their dose in 254/292 eligible cells and shallow newcomers in 0/2093.
+
+## 21 December 2026 · Phase 2C.5f
+
+[Canopy and water replay](landscape/seasonal/Facilitation.md) required both effects for shallow occupancy through year five at the original starting masses. The original 31 shared cells all lost above-threshold shallow occupancy by year eleven.

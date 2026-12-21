@@ -116,3 +116,7 @@ Added optional group and cell strategy overrides, biomass flux collection and bu
 ## 21 December 2026 · Phase 2C.5e
 
 Added matched resident-removal branches, texture contrasts and a year-ten figure. All 91 tests passed and 60 archived annual comparisons matched. Lab defaults unchanged.
+
+## 21 December 2026 · Phase 2C.5f
+
+Added optional deep shade and uptake switches, layer-specific water observation, fixed shoot replay and a 25-year comparison. All 94 tests passed. The prior 360 mixed and solo texture records matched. Lab defaults unchanged.

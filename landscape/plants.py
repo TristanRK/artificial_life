@@ -63,15 +63,19 @@ def allocate(store, requests):
 
 def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
             regrowth_roots=None, observe=None, rules=DEFAULT, dt=1., stores=None,
-            strategy=None, budget=None):
+            strategy=None, budget=None, deep_shade=True, deep_uptake=True,
+            water_observer=None):
     """Optional H04b experiment overrides. Defaults retain the H04 root weights."""
     uptake_roots = ROOTS if uptake_roots is None else uptake_roots
     regrowth_roots = ROOTS if regrowth_roots is None else regrowth_roots
     shoot, reserve, dormant, litter = plants
     before = plants.sum(axis=(0, 1))
-    potential = demand * (1 - .8 * canopy)
+    shade = canopy if deep_shade else 1 - np.exp(-shoot[0] / 100)
+    potential = demand * (1 - .8 * shade)
     evap = np.zeros_like(upper) if rules.plants_first else np.minimum(upper, potential)
     requests = .8 * demand * canopy * shoot / np.maximum(shoot.sum(axis=0), 1e-30)
+    if not deep_uptake:
+        requests[1] = 0
     primary_u = requests * uptake_roots
     primary_v = requests * (1 - uptake_roots)
     if rules.extraction is not None:
@@ -101,6 +105,8 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
         deep += to_lower
     if rules.plants_first:
         evap = np.minimum(upper - top, potential)
+    if water_observer is not None:
+        water_observer(evap, shallow, deep)
     uptake = shallow + deep
     stress = np.clip(1 - uptake / np.maximum(requests, 1e-30), 0, 1)
     storage, restart, upkeep, moisture = .2, .12, rules.maintenance, 2.

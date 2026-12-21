@@ -142,7 +142,8 @@ class Catchment:
         return forcing(self,self.day)[0]
 
     def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1, sheet=None, storm=None, record=None,
-             physics=None, strategy=None, budget=None):
+             physics=None, strategy=None, budget=None, deep_shade=True,
+             deep_uptake=True, water_observer=None):
         columns = None
         if physics is not None:
             if storm is None:
@@ -202,7 +203,8 @@ class Catchment:
                 next_plants, e, t, b, daily = plants.advance(
                     next_plants, u, v, demand/plant_steps, canopy,
                     rules=rules, dt=1/plant_steps, stores=(cap1, cap2),
-                    strategy=strategy, budget=budget)
+                    strategy=strategy, budget=budget, deep_shade=deep_shade,
+                    deep_uptake=deep_uptake, water_observer=water_observer)
                 if rules.plants_first:
                     u -= t
                     u -= e

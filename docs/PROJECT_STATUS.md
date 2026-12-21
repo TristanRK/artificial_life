@@ -51,3 +51,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5e
 
 [Niche trials](landscape/seasonal/Niches.md) found no reciprocal growth from low abundance. Next investigate why mixed planting can prolong shallow occupancy under standard rainfall.
+
+## 21 December 2026 · Phase 2C.5f
+
+[Facilitation trials](landscape/seasonal/Facilitation.md) found temporary overlap through year ten. Next trace how deep water use changes shallow regrowth timing under matched canopy trajectories.
