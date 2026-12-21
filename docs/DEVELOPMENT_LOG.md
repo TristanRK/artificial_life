@@ -84,3 +84,7 @@ Added opt-in soil columns, drainage, texture scenarios and a held-out ponded inf
 ## 21 December 2026 · H04b.7
 
 Added curve validation, SWIG extraction, ponded model fitting, repeated-storm checks and plots. 67 tests passed.
+
+## 21 December 2026 · H04b.8
+
+Added grouped SWIG endpoint extraction, duplicate checks, location and country holdouts and a California unit audit. All 70 tests passed.

@@ -21,3 +21,5 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [H04b.6](landscape/seasonal/H04b6.md) on phase-2c/soil-physics remains experimental. Next investigate transient infiltration before adopting application defaults.
 
 [H04b.7](landscape/seasonal/H04b7.md) completed on phase-2c/transient-validation. Check source units and site transfer before adopting any new infiltration default.
+
+[H04b.8](landscape/seasonal/H04b8.md) on phase-2c/soil-heterogeneity is exploratory. No changes to application parameters. Next evaluate uncertainty in paired storm simulations.
