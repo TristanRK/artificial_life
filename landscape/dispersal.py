@@ -5,11 +5,10 @@ from .plants import DEFAULT
 GAP = np.s_[4:8,4:8]
 
 
-def clear(plants):
+def clear(plants, gap=GAP):
     """Transfer all living mass in the central 4 × 4 cells to litter."""
-    patch = plants[...,4:8,4:8]
-    patch[3] += patch[:3].sum(axis=0)
-    patch[:3] = 0
+    plants[3][..., *gap] += plants[:3][..., *gap].sum(axis=0)
+    plants[:3][..., *gap] = 0
 
 
 def spread(seed):
@@ -25,13 +24,19 @@ def spread(seed):
     return arrivals
 
 
-def pulse(plants, upper, mobile):
+def pulse(plants, upper, mobile, *, isolated=None):
     """Debit shoots, then establish both groups simultaneously or lose to litter."""
     shoot, reserve, buds, litter = plants
     before = plants.sum(axis=(0,2,3))
     seed = .05*np.maximum(shoot-15,0)
     shoot -= seed
     incoming = spread(seed) if mobile else seed
+    if mobile and isolated is not None:
+        # Outside seeds crossing into the gap die there. Internal dispersal
+        # and outward movement continue, including the usual donor costs.
+        blocked = spread(np.where(isolated, 0, seed))
+        litter[:, isolated] += blocked[:, isolated]
+        incoming[:, isolated] = spread(np.where(isolated, seed, 0))[:, isolated]
     # One shared limit on new living mass per cell, in g/m².
     space = np.maximum(0,1-shoot.sum(axis=0)/DEFAULT.capacity)
     limit = 2*space*np.clip(upper/10,0,1)

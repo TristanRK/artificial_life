@@ -100,3 +100,7 @@ Added paired valley sessions, linked maps and annual records. Moved the launcher
 ## 21 December 2026 · Phase 2C.5
 
 Added optional seed production, dispersal, establishment and clearance in the paired valley. Verified 80 Python tests, frontend build and the paired Chrome test.
+
+## 21 December 2026 · Phase 2C.5b
+
+Added variable clearing masks, selective exclusion of external seeds and paired recruitment diagnostics. All 82 tests passed. The original 4 × 4 experiment matched across 81 year ends.

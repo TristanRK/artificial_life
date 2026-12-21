@@ -35,3 +35,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5
 
 [Gap recovery](landscape/seasonal/Recovery.md) is available in Soil & plants. Next test persistence after immigration stops.
+
+## 21 December 2026 · Phase 2C.5b
+
+[Recruit persistence](landscape/seasonal/Recruitment.md) complete. Next distinguish below-threshold survival from local extinction during the following wet season. Lab defaults unchanged.

@@ -79,3 +79,6 @@ It leaves open whether recruitment timing, the initial split between
 shoots and reserves, or later resource competition limits shallow
 persistence. Next, stop immigration after recovery and follow recruits
 through the dry season before changing the biological rules.
+
+[Phase 2C.5b](Recruitment.md) follows recovery after blocking immigration
+and distinguishes new recruitment from remaining tissue below threshold.

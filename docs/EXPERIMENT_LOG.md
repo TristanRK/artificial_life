@@ -157,3 +157,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5
 
 [Gap recovery](landscape/seasonal/Recovery.md) compared 27 decade runs. With movement the deep group occupied every cleared cell by year four across all nine combinations. Shallow recruitment was transient.
+
+## 21 December 2026 · Phase 2C.5b
+
+[Persistence experiments](landscape/seasonal/Recruitment.md) compared three gap sizes across nine paired settings. Only combined extra rain and deep-group removal kept any newly occupied shallow cells above threshold at year end (13/37).
