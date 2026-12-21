@@ -197,3 +197,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · External grassland comparison
 
 [Hatfield](landscape/seasonal/FieldRealism.md) compared 768 synthetic histories with 16 published grass harvest means. Mean absolute error was 58.9 g/m² for the current rule and 56.8 for access.
+
+## 2026-12-21 · Phase 2C.5k
+
+[Environmental reconstruction](landscape/seasonal/Environment.md) adds daily weather preparation, paired Hatfield harvest runs and a separate Stillwater soil moisture replay. Daily reference demand increased errors over fixed demand at both sites. Check soil storage and drainage before calibrating plants.

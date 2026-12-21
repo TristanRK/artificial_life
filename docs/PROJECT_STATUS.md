@@ -75,3 +75,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Quantitative realism
 
 [Hatfield benchmark](landscape/seasonal/FieldRealism.md) shows low ambient grass harvests and weak severe-drought response under both model rules. Site weather, soil and harvest mapping are unresolved. No change to defaults.
+
+## 2026-12-21 · Phase 2C.5k
+
+[Environmental reconstruction](landscape/seasonal/Environment.md) adds daily weather preparation, paired Hatfield harvest runs and a separate Stillwater soil moisture replay. Daily reference demand increased errors over fixed demand at both sites. Check soil storage and drainage before calibrating plants.

@@ -37,11 +37,19 @@ def clip(w,retain):
     return float(harvested.sum())
 
 
-def simulate(job):
+def simulate(job, daily=None):
     year,seed,events,soil,retain,rule,rest,cut = job
-    rain = rainfall(year,seed,events)*(1-cut/100)
+    if daily is None:
+        rain = rainfall(year,seed,events)*(1-cut/100)
+    else:
+        if len(daily)!=365:
+            raise ValueError('Expected 365 daily weather observations')
+        rain = np.array([float(r['rain_mm']) for r in daily])*(1-cut/100)
     w = Catchment(n=1,kind='flat',soil=soil)
     w.configure(dict(boundary='column',weather='manual',demand=3.))
+    if daily is not None:
+        w.imported = [(p,float(r['demand_mm']),float(r['temp_c'])) for p,r in zip(rain,daily)]
+        w.configure(dict(weather='csv'))
     w.plants = establish(w.soil.shape)
     clip(w,retain)
     mask = np.zeros_like(w.plants[0],dtype=bool)
@@ -53,7 +61,7 @@ def simulate(job):
     for season in ('spring','summer'):
         start = w.day
         for _ in range(rest):
-            w.step(pulse=float(rain[w.day]),**settings)
+            w.step(pulse=float(rain[w.day]) if daily is None else 0.,**settings)
         if not abs(w.residual())<1e-7:
             raise ArithmeticError('Water budget failed')
         rows.append(dict(year=year,seed=seed,events=events,soil=soil,retain=retain,

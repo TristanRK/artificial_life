@@ -137,3 +137,7 @@ with buds and reserves available. Only cream indicates zero living mass.
 The [survival study](../docs/landscape/seasonal/Dormancy.md) explains how
 these maps differ from Root groups. The experimental pulse exclusions
 and reserve treatments run offline.
+
+### Hatfield weather replay
+
+In Water & terrain, import [hatfield_lab.csv](../docs/landscape/seasonal/hatfield_lab.csv) as the weather CSV. The lab repeats October 2016 through September 2017. This explores gridded weather. The [harvest experiment](../docs/landscape/seasonal/Environment.md) uses separate September starts and clipping treatments.

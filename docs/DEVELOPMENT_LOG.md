@@ -140,3 +140,7 @@ Added matched cell histories, deep-only controls, disturbance branches, maps and
 ## 21 December 2026 · Field comparison
 
 Added a paired rainfall and clipping benchmark with published treatment means, explicit forcing assumptions and scenario ranges. All 112 tests passed.
+
+## 2026-12-21 · Phase 2C.5k
+
+[Environmental reconstruction](landscape/seasonal/Environment.md) adds daily weather preparation, paired Hatfield harvest runs and a separate Stillwater soil moisture replay. Daily reference demand increased errors over fixed demand at both sites. Check soil storage and drainage before calibrating plants.
