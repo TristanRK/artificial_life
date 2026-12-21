@@ -9,7 +9,7 @@ DEPTH = np.array([200,800])
 FLUX = ('rain','export','entry','recharge','drainage','evaporation','shallow_uptake','deep_uptake')
 
 
-def audit(data,soil,sd):
+def audit(data,soil,sd,*,physics=None):
     wp,fc,sat,k,_,sigma = TEXTURES[soil]
     observed = np.array([layers(r) for r in data])
     key = dict(year=data[0]['date'][:4],soil=soil,conductivity_sd=sd)
@@ -24,7 +24,7 @@ def audit(data,soil,sd):
         days.append(dict(**key,date=r['date'],**{name:f[name] for name in FLUX},
                          upper_change=delta[0],lower_change=delta[1]))
 
-    rows = list(station(soil,'weather',data=data,physics=SoilPhysics(conductivity_sd=sd),
+    rows = list(station(soil,'weather',data=data,physics=physics or SoilPhysics(conductivity_sd=sd),
                         audit=record))
     sim = np.array([r['simulated'] for r in rows]).reshape(-1,2)
     totals = {name:sum(d[name] for d in days) for name in FLUX}

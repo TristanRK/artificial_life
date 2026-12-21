@@ -31,6 +31,9 @@ class SoilMap:
 
 @dataclass(frozen=True)
 class SoilPhysics:
+    def columns(self, world):
+        return Columns(world, self)
+
     conductivity_sd: float = 0.
     canopy_gain: float = 0.
     litter_gain: float = 0.

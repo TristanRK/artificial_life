@@ -148,8 +148,7 @@ class Catchment:
         if physics is not None:
             if storm is None:
                 raise ValueError('Soil physics requires timed surface routing')
-            from .soil import Columns
-            columns = Columns(self, physics)
+            columns = physics.columns(self)
         if record is not None and storm is None:
             raise ValueError("A hydrograph requires a timed storm")
         if storm is not None and sheet is None:

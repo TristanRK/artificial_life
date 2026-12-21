@@ -205,3 +205,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-21 · Phase 2C.5l
 
 [Stillwater water partition](landscape/seasonal/Partition.md) traces two seasons of layer balances. Rapid initial drainage precedes large deep storage errors. Lowering shared conductivity also reduces infiltration. Isolate drainage before changing biology.
+
+## 2026-12-21 · Phase 2C.5m
+
+[Retention trials](landscape/seasonal/Retention.md) compare four single-column alternatives against the existing control. Bidirectional flow improves shallow estimates but worsens deep silt error. Keep application defaults unchanged and reserve Stillwater 2024 for evaluation.
