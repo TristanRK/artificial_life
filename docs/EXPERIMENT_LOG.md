@@ -145,3 +145,7 @@ peak pond depth while changing total surface export very little.
 ## H04b.8 · 21 December 2026
 
 [Location transfer](landscape/seasonal/H04b8.md) compared 516 one-hour double-ring tests. Density and carbon together improved predictions on 278 matched tests. Sensitivity to sample coverage limits generalisation.
+
+## 21 December 2026 · H04b.9
+
+[Matched soil scenarios](landscape/seasonal/H04b9.md) covered 57 ten-year runs. Moderate patchiness expanded deep coverage in all nine year-ten comparisons. Shared area increased in none. Imposed compaction raised annual outlet export by 30–42 mm across three climates.

@@ -11,12 +11,31 @@ TEXTURES = np.array([
 ])
 
 
+@dataclass(frozen=True, eq=False)
+class SoilMap:
+    """Fixed cell properties. Supply at initialisation and on every step."""
+    conductivity_ratio: np.ndarray
+    porosity_loss: np.ndarray
+
+    def __post_init__(self):
+        for name in ('conductivity_ratio', 'porosity_loss'):
+            a = np.array(getattr(self, name), dtype=float, copy=True)
+            if a.ndim != 2 or not np.isfinite(a).all():
+                raise ValueError('Expected a finite soil grid')
+            a.flags.writeable = False
+            object.__setattr__(self, name, a)
+        if (self.conductivity_ratio.shape != self.porosity_loss.shape
+                or np.any(self.conductivity_ratio <= 0) or np.any(self.porosity_loss < 0)):
+            raise ValueError('Invalid soil map')
+
+
 @dataclass(frozen=True)
 class SoilPhysics:
     conductivity_sd: float = 0.
     canopy_gain: float = 0.
     litter_gain: float = 0.
     capillary: bool = True
+    grid: SoilMap | None = None
 
     def __post_init__(self):
         if not (-2 <= self.conductivity_sd <= 2 and 0 <= self.canopy_gain <= 2
@@ -31,9 +50,20 @@ class Columns:
         self.upper = world.upper.copy()
         self.lower = world.lower.copy()
         self.fc = (fc-wp)*200
+        if physics.grid is not None:
+            if physics.grid.porosity_loss.shape != world.soil.shape:
+                raise ValueError('Soil map does not match the catchment')
+            sat = sat - physics.grid.porosity_loss
+            if np.any(sat <= fc):
+                raise ValueError('Saturation must exceed field capacity')
         self.max_u = (sat-wp)*200
         self.max_v = (sat-wp)*800
         self.ks = 10 * 10**(log_k + sd*physics.conductivity_sd)
+        if physics.grid is not None:
+            if (np.any(self.upper > self.max_u + 1e-9)
+                    or np.any(self.lower > self.max_v + 1e-9)):
+                raise ValueError('Initial water exceeds mapped pore space')
+            self.ks *= physics.grid.conductivity_ratio
         self.length = 10 / 10**log_alpha if physics.capillary else 0.
         self.recharge = np.zeros_like(self.upper)
         self.drain = np.zeros_like(self.lower)

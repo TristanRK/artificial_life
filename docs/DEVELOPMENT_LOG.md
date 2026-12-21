@@ -88,3 +88,7 @@ Added curve validation, SWIG extraction, ponded model fitting, repeated-storm ch
 ## 21 December 2026 · H04b.8
 
 Added grouped SWIG endpoint extraction, duplicate checks, location and country holdouts and a California unit audit. All 70 tests passed.
+
+## 21 December 2026 · Phase 2C.4b.9
+
+Added optional fixed soil maps, paired scenario runs, occupancy maps and baseline checks. All 75 tests passed. The ten-year sweep reproduced all 285 earlier annual records through year five.

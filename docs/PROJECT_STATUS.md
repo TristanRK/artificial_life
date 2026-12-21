@@ -23,3 +23,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [H04b.7](landscape/seasonal/H04b7.md) completed on phase-2c/transient-validation. Check source units and site transfer before adopting any new infiltration default.
 
 [H04b.8](landscape/seasonal/H04b8.md) on phase-2c/soil-heterogeneity is exploratory. No changes to application parameters. Next evaluate uncertainty in paired storm simulations.
+
+## 21 December 2026 · Phase 2C.4b.9
+
+[Environmental variability](landscape/seasonal/H04b9.md) completed. Soil maps remain optional. Next benchmark small grids and verify hydrology before interactive integration in 2C.4b.10.
