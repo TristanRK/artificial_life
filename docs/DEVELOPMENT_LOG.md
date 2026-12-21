@@ -152,3 +152,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-21 · Phase 2C.5m
 
 [Retention trials](landscape/seasonal/Retention.md) compare four single-column alternatives against the existing control. Bidirectional flow improves shallow estimates but worsens deep silt error. Keep application defaults unchanged and reserve Stillwater 2024 for evaluation.
+
+## 2026-12-21 · Phase 2C.5n
+
+[Stillwater boundary experiments](landscape/seasonal/Boundaries.md) compare warm-up, subsoil, resolution and groundwater assumptions. Restricted drainage reduced deep error in every matched pair. Verify site properties before adoption. Application defaults and the 2024 reserve remain untouched.
