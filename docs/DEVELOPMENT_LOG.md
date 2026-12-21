@@ -76,3 +76,7 @@ Added the C++ sheet solver and matched-area benchmarks. All 49 tests pass. Stric
 ## Phase 2C.4b.5 · Timed storms
 
 Added timed rain, interval infiltration and hydrographs. Optimised sparse routing. All 56 tests passed. Results and limitations are in the [storm guide](landscape/seasonal/H04b5.md).
+
+## 21 December 2026 · H04b.6
+
+Added opt-in soil columns, drainage, texture scenarios and a held-out ponded infiltration check. All 62 tests passed. See [H04b.6](landscape/seasonal/H04b6.md).

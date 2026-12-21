@@ -141,7 +141,14 @@ class Catchment:
     def rainfall(self):
         return forcing(self,self.day)[0]
 
-    def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1, sheet=None, storm=None, record=None):
+    def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1, sheet=None, storm=None, record=None,
+             physics=None):
+        columns = None
+        if physics is not None:
+            if storm is None:
+                raise ValueError('Soil physics requires timed surface routing')
+            from .soil import Columns
+            columns = Columns(self, physics)
         if record is not None and storm is None:
             raise ValueError("A hydrograph requires a timed storm")
         if storm is not None and sheet is None:
@@ -166,13 +173,18 @@ class Catchment:
         else:
             from .storm import infiltrate
             surface, entry, flow, export, peak = infiltrate(
-                self.z, self.surface, rain, limit, s['boundary'], s['stage'], sheet, storm, record)
-        u = self.upper+entry
-        recharge = np.maximum(0,u-cap1)
-        u = np.minimum(u,cap1)
-        v = self.lower+recharge
-        drain = np.maximum(0,v-cap2)
-        v = np.minimum(v,cap2)
+                self.z, self.surface, rain, limit, s['boundary'], s['stage'], sheet, storm, record,
+                columns=columns)
+        if columns is None:
+            u = self.upper+entry
+            recharge = np.maximum(0,u-cap1)
+            u = np.minimum(u,cap1)
+            v = self.lower+recharge
+            drain = np.maximum(0,v-cap2)
+            v = np.minimum(v,cap2)
+        else:
+            u, v = columns.upper, columns.lower
+            recharge, drain = columns.recharge, columns.drain
         metrics = {}
         next_plants = None
         if self.plants is None:

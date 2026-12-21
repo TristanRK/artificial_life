@@ -133,3 +133,7 @@ peak pond depth while changing total surface export very little.
 ## H04b.5 · Timed storms
 
 [Equal rainfall experiments](landscape/seasonal/H04b5.md) found strong sensitivity to duration and assumed soil entry rate. Downstream infiltration and next-day ponding verified.
+
+## H04b.6 · 21 December 2026
+
+[Texture-based soil storage and field comparison](landscape/seasonal/H04b6.md) found strong sensitivity to the soil entry equation. One fitted field curve shows substantial early-time error.

@@ -28,7 +28,7 @@ class Storm:
         return mm_per_hour * self.duration / 3600
 
 
-def infiltrate(z, initial, rain, limit, boundary, stage, sheet, storm, record=None):
+def infiltrate(z, initial, rain, limit, boundary, stage, sheet, storm, record=None, *, columns=None):
     """Return end surface, infiltration, outgoing flow and mean export in mm.
 
     Rain may be a spatial field for isolated run-on tests. The daily model
@@ -46,7 +46,10 @@ def infiltrate(z, initial, rain, limit, boundary, stage, sheet, storm, record=No
     export = peak = 0.
     end = storm.start + storm.duration
     rain_rate = np.asarray(rain)/storm.duration
-    can_absorb = np.all(rain_rate <= limit/DAY)
+    if columns is not None and storm.entry_scale != 1:
+        raise ValueError('Choose soil conductivity instead of a daily entry multiplier')
+    can_absorb = columns is None and np.all(rain_rate <= limit/DAY)
+    dry = not np.any(rain_rate)
     t = 0
     while t < DAY:
         raining = storm.start <= t < end
@@ -54,11 +57,17 @@ def infiltrate(z, initial, rain, limit, boundary, stage, sheet, storm, record=No
         dt = min(stop-t, storm.interval)
         # With no standing water, rain at or below local entry capacity
         # can be integrated exactly until the next forcing change.
-        if not surface.any() and (not raining or can_absorb or not np.any(rain_rate)):
+        if not surface.any() and (not raining or can_absorb or dry):
             dt = stop-t
+            if columns is not None and columns.mobile():
+                dt = min(dt, 900)
         supply = rain_rate*dt if raining else 0.
         wet = surface + supply
-        budget = limit*(dt/DAY)
+        if columns is None:
+            budget = limit*(dt/DAY)
+        else:
+            columns.redistribute(dt/DAY)
+            budget = columns.budget(dt/DAY)
         absorbed = np.minimum(wet, budget)
         surface = wet-absorbed
         out = 0.
@@ -70,6 +79,8 @@ def infiltrate(z, initial, rain, limit, boundary, stage, sheet, storm, record=No
             runon = np.minimum(surface, budget-absorbed)
             surface -= runon
             absorbed += runon
+        if columns is not None:
+            columns.upper += absorbed
         entry += absorbed
         export += out
         peak = max(peak, out*3600/dt)

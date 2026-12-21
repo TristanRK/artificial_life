@@ -1,4 +1,4 @@
-# Project status · 20 December 2026
+# Project status · 21 December 2026
 
 Phase 2C.4 synthetic model implemented on phase-2c/seasonal-biology.
 Start Living Landscape.command and open [Water & terrain](http://127.0.0.1:8735/#water).
@@ -17,3 +17,5 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [H04b.4](landscape/seasonal/H04b4.md) added opt-in sheet routing on phase-2c/spatial-routing. Keep H02 in the app pending storm-scale infiltration and ponding checks.
 
 [H04b.5](landscape/seasonal/H04b5.md) completed on phase-2c/storm-infiltration. Timed storms remain opt-in in Python. Investigate soil entry assumptions before changing application defaults.
+
+[H04b.6](landscape/seasonal/H04b6.md) on phase-2c/soil-physics remains experimental. Next investigate transient infiltration before adopting application defaults.
