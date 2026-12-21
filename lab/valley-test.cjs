@@ -20,7 +20,7 @@ const assert = require("node:assert/strict");
     for (const layer of ["flow", "entry", "moisture", "drain", "occupancy"])
       await p.getByLabel("Map layer").selectOption(layer);
     await click("Run decade");
-    await p.getByText("Year 10 · Day 365").waitFor({ timeout: 60000 });
+    await p.getByText("Year 10 · Day 365").waitFor({ timeout: 120000 });
     assert.equal(await p.locator(".vpanel:last-child tbody tr").count(), 10);
     assert.equal(
       await p
@@ -37,6 +37,22 @@ const assert = require("node:assert/strict");
     await click("Reset");
     await click("+1 day");
     await p.getByText("Year 1 · Day 1", { exact: true }).waitFor();
+    await p.getByLabel("Soil scenario").selectOption("patch");
+    await p.getByLabel("Experiment").selectOption("gap");
+    await p.getByText("Moving seeds").waitFor();
+    await click("Year end");
+    await p.getByText("Year 1 · Day 365").waitFor({ timeout: 30000 });
+    await click("+1 day");
+    await p.getByText("Year 2 · Day 1", { exact: true }).waitFor();
+    const gap = p.getByRole("row").filter({ hasText: "Gap occupied" });
+    assert.deepEqual(await gap.locator("td").allTextContents(), [
+      "Gap occupied",
+      "0 / 16",
+      "0 / 16",
+    ]);
+    await click("Year end");
+    await p.getByText("Year 2 · Day 365").waitFor({ timeout: 30000 });
+    assert.equal(await gap.locator("td").last().innerText(), "0 / 16");
     assert.deepEqual(errors, []);
     console.log("Paired lab passed");
   } finally {

@@ -96,3 +96,7 @@ Added optional fixed soil maps, paired scenario runs, occupancy maps and baselin
 ## 21 December 2026 · Phase 2C.4b.10
 
 Added paired valley sessions, linked maps and annual records. Moved the launcher to port 8740 to avoid older running servers. All 77 Python tests, TypeScript build and three Chrome workspace checks passed.
+
+## 21 December 2026 · Phase 2C.5
+
+Added optional seed production, dispersal, establishment and clearance in the paired valley. Verified 80 Python tests, frontend build and the paired Chrome test.

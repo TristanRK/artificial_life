@@ -8,6 +8,7 @@ type Plot = {
   annual: Metrics[];
 };
 type Frame = {
+  recovery: boolean;
   mode: string;
   weather: number;
   pattern: number;
@@ -97,10 +98,10 @@ export function Valley() {
   }, [f, busy, error, goal]);
   if (error || !f)
     return <p className="valley">{error || "Preparing matched valleys…"}</p>;
-  const { day, plots, mode, weather, pattern } = f;
+  const { day, plots, mode, weather, pattern, recovery } = f;
   const year = Math.max(1, Math.ceil(day / 365));
   const reset = (change: object) =>
-    send({ action: "reset", mode, weather, pattern, ...change });
+    send({ action: "reset", mode, weather, pattern, recovery, ...change });
   const cat = layer === "occupancy";
   const biomass = ["shallow", "deep", "shoots"].includes(layer);
   const unit = layer === "conductivity" ? "×" : biomass ? " g/m²" : " mm";
@@ -127,6 +128,21 @@ export function Valley() {
         </div>
       </div>
       <div className="vcontrols">
+        <label>
+          Experiment
+          <select
+            disabled={locked}
+            value={recovery ? "gap" : "soil"}
+            onChange={(e) => {
+              const gap = e.target.value === "gap";
+              show(gap ? "occupancy" : "conductivity");
+              reset({ recovery: gap });
+            }}
+          >
+            <option value="soil">Soil comparison</option>
+            <option value="gap">Gap recovery</option>
+          </select>
+        </label>
         <label>
           Soil scenario
           <select
@@ -182,9 +198,15 @@ export function Valley() {
         </button>
       </div>
       <p>
-        Changing soil or seeds restarts both valleys. Each receives the same 35
-        storms per year. Compaction halves conductivity and reduces pore space
-        by five percentage points.
+        {recovery ? (
+          "Both valleys use identical soil and weather. The central 16 cells are cleared on day 1 of year 2. From then on, seeds move one cell or stay local on day 120 each year. Changing settings restarts both valleys."
+        ) : (
+          <>
+            Changing soil or seeds restarts both valleys. Each receives the same
+            35 storms per year. Compaction halves conductivity and reduces pore
+            space by five percentage points.
+          </>
+        )}
       </p>
       <div className="vpanel">
         <div className="vcontrols">
@@ -222,7 +244,15 @@ export function Valley() {
         <div className="vgrid">
           {plots.map((p, i) => (
             <div key={i}>
-              <h3>{i ? "Texture reference" : modes[mode]}</h3>
+              <h3>
+                {recovery
+                  ? i
+                    ? "Local seeds"
+                    : "Moving seeds"
+                  : i
+                    ? "Texture reference"
+                    : modes[mode]}
+              </h3>
               <div className="vmap">
                 {p.layers[layer].map((v, j) => (
                   <div
@@ -231,6 +261,14 @@ export function Valley() {
                     onClick={() => inspect(j)}
                     className={cell === j ? "selected" : ""}
                     style={{
+                      boxShadow:
+                        recovery &&
+                        j % 12 >= 4 &&
+                        j % 12 < 8 &&
+                        j >= 48 &&
+                        j < 96
+                          ? "inset 0 0 0 1px #36273f"
+                          : undefined,
                       background: cat
                         ? colors[v]
                         : "color-mix(in srgb," +
@@ -254,11 +292,19 @@ export function Valley() {
               <thead>
                 <tr>
                   <th>Metric</th>
-                  <th>Scenario</th>
-                  <th>Reference</th>
+                  <th>{recovery ? "Moving" : "Scenario"}</th>
+                  <th>{recovery ? "Local" : "Reference"}</th>
                 </tr>
               </thead>
               <tbody>
+                {recovery && (
+                  <tr>
+                    <td>Gap occupied</td>
+                    {plots.map((p, i) => (
+                      <td key={i}>{p.metrics.gap} / 16</td>
+                    ))}
+                  </tr>
+                )}
                 {metrics.map(([k, label]) => (
                   <tr key={k}>
                     <td>{label}</td>
@@ -270,8 +316,9 @@ export function Valley() {
               </tbody>
             </table>
             <p>
-              Area counts cells above 0.01 g/m² of shoots, reserves and buds per
-              group. Peak and water totals cover the current year to date.
+              {recovery && "Gap counts use combined living mass. "}Area counts
+              cells above 0.01 g/m² of shoots, reserves and buds per group. Peak
+              and water totals cover the current year to date.
             </p>
           </div>
         </div>
@@ -286,12 +333,16 @@ export function Valley() {
         </small>
       </div>
       <div className="vpanel">
-        <h3>Year-end record · scenario / reference</h3>
+        <h3>
+          Year-end record ·{" "}
+          {recovery ? "moving / local" : "scenario / reference"}
+        </h3>
         {plots[0].annual.length ? (
           <table>
             <thead>
               <tr>
                 <th>Year</th>
+                {recovery && <th>Gap cells</th>}
                 {metrics.slice(0, 4).map(([k, l]) => (
                   <th key={k}>{l}</th>
                 ))}
@@ -301,6 +352,9 @@ export function Valley() {
               {plots[0].annual.map((_, i) => (
                 <tr key={i}>
                   <td>{i + 1}</td>
+                  {recovery && (
+                    <td>{plots.map((p) => p.annual[i].gap).join(" / ")}</td>
+                  )}
                   {metrics.slice(0, 4).map(([k]) => (
                     <td key={k}>
                       {plots.map((p) => format(k, p.annual[i][k])).join(" / ")}

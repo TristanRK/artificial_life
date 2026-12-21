@@ -31,3 +31,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.4b.10
 
 [Interactive paired valleys](landscape/seasonal/H04b10.md) verified. Launch [Soil & plants](http://127.0.0.1:8740/#valley) to compare soil scenarios. Proposed next investigation is dispersal and recolonisation against this baseline.
+
+## 21 December 2026 · Phase 2C.5
+
+[Gap recovery](landscape/seasonal/Recovery.md) is available in Soil & plants. Next test persistence after immigration stops.

@@ -120,3 +120,11 @@ Changing a scenario or seed clears the comparison. Pause finishes the
 current batch of at most 30 days. Year end advances to the next annual
 record. Each tab owns a temporary comparison and stops after ten years.
 Reloading starts again. See [experiment notes](../docs/landscape/seasonal/H04b10.md).
+
+## Gap recovery
+
+In Soil & plants, choose **Gap recovery**. Both panels now use the selected
+soil map. Advance to year end and one more day to clear the outlined
+4 × 4 patch. Run the decade to compare seeds moving to neighbouring cells
+with seeds retained locally. The annual table records how many cleared
+cells contain living plants. See [recovery methods](../docs/landscape/seasonal/Recovery.md).

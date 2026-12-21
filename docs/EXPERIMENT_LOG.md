@@ -153,3 +153,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · H04b.10
 
 [Interactive verification](landscape/seasonal/H04b10.md) reproduced ten annual records for each seed-zero patch and reference world. The 12 × 12 paired benchmark took 1.189 seconds per year including frame encoding.
+
+## 21 December 2026 · Phase 2C.5
+
+[Gap recovery](landscape/seasonal/Recovery.md) compared 27 decade runs. With movement the deep group occupied every cleared cell by year four across all nine combinations. Shallow recruitment was transient.
