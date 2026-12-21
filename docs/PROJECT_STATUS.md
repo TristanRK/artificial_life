@@ -43,3 +43,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5c
 
 [Survival maps and seed exclusion](landscape/seasonal/Dormancy.md) complete. Next trace maintenance, regrowth and reserve replenishment before adjusting rates.
+
+## 21 December 2026 · Phase 2C.5d
+
+[Plant budgets](landscape/seasonal/PlantBudget.md) completed. Storage improved short-term persistence. No strategy maintained active shoots beyond year five in the focal cells without new recruits. Defaults unchanged.

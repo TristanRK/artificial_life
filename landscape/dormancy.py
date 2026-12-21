@@ -38,7 +38,7 @@ def trace(w, settings, cohort, meta, block):
     return rows
 
 
-def run(job):
+def recruit_start(job):
     weather, pattern = job
     w, settings = scenario('patch',weather,pattern,association(field_groups()))
     for _ in range(2*365+119):
@@ -51,6 +51,12 @@ def run(job):
     _, accepted = pulse(w.plants,w.upper,True)
     mask = gap_mask(4)
     cohort = mask & empty & (accepted[0]>0)
+    return w, settings, cohort, accepted
+
+
+def run(job):
+    weather, pattern = job
+    w, settings, cohort, accepted = recruit_start(job)
     initial, follow = [], []
     for treatment in ('base','remove','rain','both','reserve'):
         v = deepcopy(w)

@@ -165,3 +165,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5c
 
 [Shallow tissue survival](landscape/seasonal/Dormancy.md) tracked 37 cells. Six recovered locally before the next pulse. By year-four end 20 exceeded threshold with normal recruitment and zero with recruitment blocked.
+
+## 21 December 2026 · Phase 2C.5d
+
+[Seasonal biomass accounting](landscape/seasonal/PlantBudget.md) compared six strategies across 37 shallow recruit cells. Storing 40% of production retained ten occupied cells at year four and zero at year five.

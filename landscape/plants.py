@@ -25,6 +25,21 @@ class Rules:
             raise ValueError('Invalid experimental rates')
 
 
+@dataclass(frozen=True)
+class Strategy:
+    """Opt-in rates at selected group/cell locations."""
+    mask: np.ndarray
+    storage: float = .2
+    restart: float = .12
+    upkeep: float = .012
+    moisture: float = 2.
+
+    def __post_init__(self):
+        if not (0 <= self.storage <= .95 and 0 <= self.restart <= 1
+                and 0 <= self.upkeep <= 1 and 0 <= self.moisture < np.inf):
+            raise ValueError("Invalid plant strategy")
+
+
 DEFAULT = Rules()
 
 ROOTS = np.array([.85, .35])[:, None, None]
@@ -47,7 +62,8 @@ def allocate(store, requests):
 
 
 def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
-            regrowth_roots=None, observe=None, rules=DEFAULT, dt=1., stores=None):
+            regrowth_roots=None, observe=None, rules=DEFAULT, dt=1., stores=None,
+            strategy=None, budget=None):
     """Optional H04b experiment overrides. Defaults retain the H04 root weights."""
     uptake_roots = ROOTS if uptake_roots is None else uptake_roots
     regrowth_roots = ROOTS if regrowth_roots is None else regrowth_roots
@@ -87,14 +103,22 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
         evap = np.minimum(upper - top, potential)
     uptake = shallow + deep
     stress = np.clip(1 - uptake / np.maximum(requests, 1e-30), 0, 1)
+    storage, restart, upkeep, moisture = .2, .12, rules.maintenance, 2.
+    if strategy is not None:
+        if strategy.mask.shape != shoot.shape or strategy.mask.dtype != bool:
+            raise ValueError("Expected boolean group and cell mask")
+        storage = np.where(strategy.mask, strategy.storage, storage)
+        restart = np.where(strategy.mask, strategy.restart, restart)
+        upkeep = np.where(strategy.mask, strategy.upkeep, upkeep)
+        moisture = np.where(strategy.mask, strategy.moisture, moisture)
     # Buds can restart from stored mass even when all shoots have senesced.
-    wet = ((upper - evap - top) * regrowth_roots + (lower - bottom) * (1 - regrowth_roots)) > 2
-    regrowth = np.minimum(reserve, .12 * dt * dormant) * wet * (shoot < 15)
+    wet = ((upper - evap - top) * regrowth_roots + (lower - bottom) * (1 - regrowth_roots)) > moisture
+    regrowth = np.minimum(reserve, restart * dt * dormant) * wet * (shoot < 15)
     growth = rules.efficiency * uptake * np.maximum(0, 1 - shoot.sum(axis=0) / rules.capacity)
-    bank = np.minimum(.2 * growth, np.maximum(0, 50 - reserve))
+    bank = np.minimum(storage * growth, np.maximum(0, 50 - reserve))
     buds = np.minimum(.05 * growth, np.maximum(0, 5 - dormant))
     loss = shoot * (.008 + .045 * stress) * rules.mortality * dt
-    respiration = np.minimum(reserve - regrowth, rules.maintenance * dt * dormant)
+    respiration = np.minimum(reserve - regrowth, upkeep * dt * dormant)
     death = np.where(reserve <= regrowth + respiration, dormant, 0)
     shoot = shoot - loss + regrowth + growth - bank - buds
     reserve = reserve - regrowth - respiration + bank
@@ -106,6 +130,8 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     residual = result.sum(axis=(0, 1)) - before - (growth - respiration).sum(axis=0)
     if not (result.min() >= 0 and np.abs(residual).max() < 1e-8):
         raise ArithmeticError('Plant mass budget failed')
+    if budget is not None:
+        budget(growth, bank, regrowth, respiration, np.where(extinct, reserve, 0), loss)
     if observe is not None:
         observe(shallow, deep, regrowth, bank, respiration, death)
     metrics = dict(shoots=result[0].sum(axis=0).mean(), growth=growth.sum()/upper.size,
