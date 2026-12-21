@@ -136,3 +136,7 @@ Parameterised the non-consuming water probe and added matched upper-layer contro
 ## 21 December 2026 · Phase 2C.5j
 
 Added matched cell histories, deep-only controls, disturbance branches, maps and replay checks. All 109 tests passed and 60 archived valley years matched.
+
+## 21 December 2026 · Field comparison
+
+Added a paired rainfall and clipping benchmark with published treatment means, explicit forcing assumptions and scenario ranges. All 112 tests passed.

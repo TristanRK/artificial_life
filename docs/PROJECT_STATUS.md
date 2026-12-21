@@ -71,3 +71,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5j
 
 [Spatial refuges](landscape/seasonal/Refuges.md) tracked 21 cells across 12 valleys. Twenty sustained occupancy through year 40 under both normal weather branches. Two years of half rainfall led to delayed collapse. Ready for the plant physiology review. Defaults unchanged.
+
+## 21 December 2026 · Quantitative realism
+
+[Hatfield benchmark](landscape/seasonal/FieldRealism.md) shows low ambient grass harvests and weak severe-drought response under both model rules. Site weather, soil and harvest mapping are unresolved. No change to defaults.

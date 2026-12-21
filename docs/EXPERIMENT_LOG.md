@@ -193,3 +193,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5j
 
 [Refuge tracking](landscape/seasonal/Refuges.md) reproduced the seven original cells and found 14 more observations. All were on silt. Deep plants persisted alone at 18 of 20 shallow-only sites. The year-20 water differences followed deep decline at the original seven.
+
+## 21 December 2026 · External grassland comparison
+
+[Hatfield](landscape/seasonal/FieldRealism.md) compared 768 synthetic histories with 16 published grass harvest means. Mean absolute error was 58.9 g/m² for the current rule and 56.8 for access.
