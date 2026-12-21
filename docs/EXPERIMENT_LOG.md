@@ -137,3 +137,7 @@ peak pond depth while changing total surface export very little.
 ## H04b.6 · 21 December 2026
 
 [Texture-based soil storage and field comparison](landscape/seasonal/H04b6.md) found strong sensitivity to the soil entry equation. One fitted field curve shows substantial early-time error.
+
+## H04b.7 · 21 December 2026
+
+[Transient comparison](landscape/seasonal/H04b7.md) used ten SWIG tests and 54 synthetic storm pairs. Location transfer remains poor for all three models.

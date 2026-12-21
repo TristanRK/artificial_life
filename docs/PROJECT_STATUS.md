@@ -19,3 +19,5 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [H04b.5](landscape/seasonal/H04b5.md) completed on phase-2c/storm-infiltration. Timed storms remain opt-in in Python. Investigate soil entry assumptions before changing application defaults.
 
 [H04b.6](landscape/seasonal/H04b6.md) on phase-2c/soil-physics remains experimental. Next investigate transient infiltration before adopting application defaults.
+
+[H04b.7](landscape/seasonal/H04b7.md) completed on phase-2c/transient-validation. Check source units and site transfer before adopting any new infiltration default.

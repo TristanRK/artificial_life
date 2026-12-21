@@ -80,3 +80,7 @@ Added timed rain, interval infiltration and hydrographs. Optimised sparse routin
 ## 21 December 2026 · H04b.6
 
 Added opt-in soil columns, drainage, texture scenarios and a held-out ponded infiltration check. All 62 tests passed. See [H04b.6](landscape/seasonal/H04b6.md).
+
+## 21 December 2026 · H04b.7
+
+Added curve validation, SWIG extraction, ponded model fitting, repeated-storm checks and plots. 67 tests passed.
