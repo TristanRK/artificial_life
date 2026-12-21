@@ -1,9 +1,9 @@
 # Project status · 21 December 2026
 
 Phase 2C.4 synthetic model implemented on phase-2c/seasonal-biology.
-Start Living Landscape.command and open [Water & terrain](http://127.0.0.1:8735/#water).
+Start Living Landscape.command and open [Water & terrain](http://127.0.0.1:8740/#water).
 Follow the [H04 guide](landscape/seasonal/H04.md) to plant both groups.
-The [earlier vegetation pilot](http://127.0.0.1:8735/) remains available.
+The [earlier vegetation pilot](http://127.0.0.1:8740/) remains available.
 Field calibration and long-term persistence checks remain open. H05 covers nutrients.
 
 [Coexistence investigation](landscape/seasonal/coexistence.md) completed on phase-2c/coexistence. H05 remains on hold pending root and reserve diagnostics.
@@ -27,3 +27,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.4b.9
 
 [Environmental variability](landscape/seasonal/H04b9.md) completed. Soil maps remain optional. Next benchmark small grids and verify hydrology before interactive integration in 2C.4b.10.
+
+## 21 December 2026 · Phase 2C.4b.10
+
+[Interactive paired valleys](landscape/seasonal/H04b10.md) verified. Launch [Soil & plants](http://127.0.0.1:8740/#valley) to compare soil scenarios. Proposed next investigation is dispersal and recolonisation against this baseline.

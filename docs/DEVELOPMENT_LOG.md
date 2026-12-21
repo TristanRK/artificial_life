@@ -92,3 +92,7 @@ Added grouped SWIG endpoint extraction, duplicate checks, location and country h
 ## 21 December 2026 · Phase 2C.4b.9
 
 Added optional fixed soil maps, paired scenario runs, occupancy maps and baseline checks. All 75 tests passed. The ten-year sweep reproduced all 285 earlier annual records through year five.
+
+## 21 December 2026 · Phase 2C.4b.10
+
+Added paired valley sessions, linked maps and annual records. Moved the launcher to port 8740 to avoid older running servers. All 77 Python tests, TypeScript build and three Chrome workspace checks passed.

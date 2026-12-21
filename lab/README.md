@@ -1,7 +1,7 @@
 # Living Landscape
 
 On the development Mac double-click **Living Landscape.command** in the
-repository root. The app runs at http://127.0.0.1:8735. Keep the server
+repository root. The app runs at http://127.0.0.1:8740. Keep the server
 running while experimenting. Stop a launcher-started server with Ctrl+C.
 
 ## First experiment
@@ -79,7 +79,7 @@ make -C landscape
 (cd lab && npm ci && npm run build)
 python -m unittest discover -s tests
 node lab/scale-test.cjs
-python -m uvicorn lab.server:app --host 127.0.0.1 --port 8735
+python -m uvicorn lab.server:app --host 127.0.0.1 --port 8740
 ~~~
 
 Use a local single-user machine. Keep the server on loopback. The browser
@@ -90,7 +90,7 @@ full-365.npz output of the [pilot](../landscape/README.md).
 ## Water and terrain
 
 [H02 guide and reproducible ridge experiment](../docs/landscape/seasonal/H02.md).
-Open http://127.0.0.1:8735/#water for the independent catchment workspace.
+Open http://127.0.0.1:8740/#water for the independent catchment workspace.
 Build both native libraries with make -C landscape and rebuild the client
 after switching branches. Run node lab/water-test.cjs with the local server
 running and Chrome installed. This writes a catchment test save.
@@ -98,3 +98,25 @@ running and Chrome installed. This writes a catchment test save.
 [H03 seasonal weather, CSV format and paired drought](../docs/landscape/seasonal/H03.md)
 
 [H04 seasonal vegetation and water](../docs/landscape/seasonal/H04.md)
+
+## Paired soil experiment
+
+Open [Soil & plants](http://127.0.0.1:8740/#valley) from the pilot.
+Start with moderate patches and both seeds at zero. Choose Run decade,
+then switch from relative conductivity to Root groups. Both groups start
+in every cell. Watch the year-end record as the initially green maps
+separate. Green means both groups exceed the mass threshold, even if
+shoots are dormant. Use Live shoots to see current aboveground biomass.
+
+The reference retains all three textures. Conductivity ratios are local
+multipliers within each texture. Continuous layers use a common scale
+across the pair that updates each frame. Compare numbers across dates.
+Soil water is stored water in both layers. Infiltration, deep drainage
+and outgoing flow accumulate during the current year. Water can leave
+several cells before leaving the valley. Only outlet export measures
+surface water lost from the valley.
+
+Changing a scenario or seed clears the comparison. Pause finishes the
+current batch of at most 30 days. Year end advances to the next annual
+record. Each tab owns a temporary comparison and stops after ten years.
+Reloading starts again. See [experiment notes](../docs/landscape/seasonal/H04b10.md).

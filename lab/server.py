@@ -205,4 +205,24 @@ async def live(ws:WebSocket):
         pass
 
 
+@app.websocket('/valley')
+async def valley(ws:WebSocket):
+    from .valley import ValleyLab
+    if ws.headers.get('origin') != 'http://'+ws.headers.get('host',''):
+        return await ws.close()
+    await ws.accept()
+    try:
+        model = await asyncio.to_thread(ValleyLab)
+        await ws.send_json(model.frame())
+        while True:
+            msg = await ws.receive_json()
+            try:
+                await ws.send_json(await asyncio.to_thread(model.handle, msg))
+            except (ValueError, KeyError, ArithmeticError) as exc:
+                await ws.send_json(dict(error=str(exc)))
+                return
+    except WebSocketDisconnect:
+        pass
+
+
 app.mount('/',StaticFiles(directory=ROOT/'biology',html=True,check_dir=False))

@@ -60,16 +60,20 @@ def make_map(soil, mode, seed, stats):
     return SoilMap(ratio,loss)
 
 
-def run(job):
-    mode, weather, pattern, stats = job
-    w = valley(12,weather)
+def scenario(mode, weather, pattern, stats, n=12):
+    w = valley(n,weather)
     grid = make_map(w.soil,mode,pattern,stats)
     physics = SoilPhysics(grid=grid)
-    sheet, storm = Sheet(cell_m=8), Storm(3600)
+    return w, dict(sheet=Sheet(cell_m=96/n), storm=Storm(3600), physics=physics)
+
+
+def run(job):
+    mode, weather, pattern, stats = job
+    w, settings = scenario(*job)
     rows = []
     for year in range(1,11):
         for day in range(365):
-            w.step(sheet=sheet,storm=storm,physics=physics)
+            w.step(**settings)
             if not abs(w.residual())<1e-7:
                 raise ArithmeticError('Water balance failed')
             if day==179:

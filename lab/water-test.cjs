@@ -13,7 +13,7 @@ const assert = require("node:assert/strict");
       p.waitForFunction(
         () => document.querySelector("fieldset")?.disabled === false,
       );
-    await p.goto("http://127.0.0.1:8735/#water");
+    await p.goto("http://127.0.0.1:8740/#water");
     await ready();
     await p.screenshot({ path: "/private/tmp/h02.png", fullPage: true });
     await click("Branch");
