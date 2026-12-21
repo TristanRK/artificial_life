@@ -128,3 +128,7 @@ Added masked moisture overrides, shoot removal sensitivity, seasonal reserve che
 ## 21 December 2026 · Phase 2C.5h
 
 Added optional daily regrowth conditions, calendar experiments and paired decade validation. All 102 tests passed. The default replay matched 90 archived annual records.
+
+## 21 December 2026 · Phase 2C.5i
+
+Parameterised the non-consuming water probe and added matched upper-layer controls, annual budgets and replay checks. All 106 tests passed. Archived default and reference counts matched across 360 valley years.

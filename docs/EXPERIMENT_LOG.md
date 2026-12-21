@@ -185,3 +185,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5h
 
 [Timing and water access](landscape/seasonal/RegrowthRules.md) compared 96 five-year histories and extended 18 access histories. Standard year-ten occupancy was 77 cells under access and 31 under default. The longer season retained none under either rule.
+
+## 21 December 2026 · Phase 2C.5i
+
+[Water-access sensitivity](landscape/seasonal/AccessRobustness.md) covered 120 histories and 1,440 simulated years. Seven shallow cells remained at year 20 under the two-layer reference, all in patchy valleys and none shared with the deep group.

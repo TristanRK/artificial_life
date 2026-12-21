@@ -10,10 +10,12 @@ WINDOWS = dict(early=range(181,211), middle=range(261,291),
 RULES = ('native','sustained','access','access5')
 
 
-def accessible(upper,lower):
-    # Non-consuming 2 mm probe, split like uncompensated shallow uptake.
+def accessible(upper, lower, request=2., fraction=.8):
+    """Probe remaining storage without withdrawing water."""
+    if not (0 < request < np.inf and 0 < fraction <= 1):
+        raise ValueError('Expected positive finite request and fraction in (0, 1]')
     weight = ROOTS[0,0,0]
-    return np.minimum(upper,2*weight)+np.minimum(lower,2*(1-weight)) >= 1.6
+    return np.minimum(upper,request*weight)+np.minimum(lower,request*(1-weight)) >= request*fraction
 
 
 class Permission:
