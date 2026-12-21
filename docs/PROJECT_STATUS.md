@@ -55,3 +55,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5f
 
 [Facilitation trials](landscape/seasonal/Facilitation.md) found temporary overlap through year ten. Next trace how deep water use changes shallow regrowth timing under matched canopy trajectories.
+
+## 21 December 2026 · Phase 2C.5g
+
+[Regrowth timing](landscape/seasonal/RegrowthTiming.md) linked the temporary shallow advantage to the water condition for spending reserves. Next separate timing from frequency with equal-duration schedules.

@@ -33,11 +33,17 @@ class Strategy:
     restart: float = .12
     upkeep: float = .012
     moisture: float = 2.
+    extinction: float = .01
+    wet_override: np.ndarray | None = None
 
     def __post_init__(self):
         if not (0 <= self.storage <= .95 and 0 <= self.restart <= 1
-                and 0 <= self.upkeep <= 1 and 0 <= self.moisture < np.inf):
+                and 0 <= self.upkeep <= 1 and 0 <= self.moisture < np.inf
+                and 0 <= self.extinction < np.inf):
             raise ValueError("Invalid plant strategy")
+        if self.wet_override is not None and (self.wet_override.shape != self.mask.shape
+                                               or self.wet_override.dtype != bool):
+            raise ValueError("Expected boolean regrowth permission per group and cell")
 
 
 DEFAULT = Rules()
@@ -119,6 +125,8 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
         moisture = np.where(strategy.mask, strategy.moisture, moisture)
     # Buds can restart from stored mass even when all shoots have senesced.
     wet = ((upper - evap - top) * regrowth_roots + (lower - bottom) * (1 - regrowth_roots)) > moisture
+    if strategy is not None and strategy.wet_override is not None:
+        wet = np.where(strategy.mask, strategy.wet_override, wet)
     regrowth = np.minimum(reserve, restart * dt * dormant) * wet * (shoot < 15)
     growth = rules.efficiency * uptake * np.maximum(0, 1 - shoot.sum(axis=0) / rules.capacity)
     bank = np.minimum(storage * growth, np.maximum(0, 50 - reserve))
@@ -129,7 +137,8 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     shoot = shoot - loss + regrowth + growth - bank - buds
     reserve = reserve - regrowth - respiration + bank
     dormant = dormant - death + buds
-    extinct = (shoot < .01) & (dormant == 0)
+    cutoff = .01 if strategy is None else np.where(strategy.mask, strategy.extinction, .01)
+    extinct = (shoot < cutoff) & (dormant == 0)
     loss = loss + death + np.where(extinct, shoot + reserve, 0)
     result = np.stack([np.where(extinct, 0, shoot), np.where(extinct, 0, reserve),
                        dormant, litter + loss])

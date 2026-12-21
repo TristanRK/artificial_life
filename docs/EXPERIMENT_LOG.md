@@ -177,3 +177,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5f
 
 [Canopy and water replay](landscape/seasonal/Facilitation.md) required both effects for shallow occupancy through year five at the original starting masses. The original 31 shared cells all lost above-threshold shallow occupancy by year eleven.
+
+## 21 December 2026 · Phase 2C.5g
+
+[Moisture schedule swaps](landscape/seasonal/RegrowthTiming.md) reversed year-five occupancy in all six valleys. Under deep uptake the permissive replay reduced occupancy from 185 to zero. Without uptake the restrictive replay increased occupancy from zero to 333.

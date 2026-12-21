@@ -120,3 +120,7 @@ Added matched resident-removal branches, texture contrasts and a year-ten figure
 ## 21 December 2026 · Phase 2C.5f
 
 Added optional deep shade and uptake switches, layer-specific water observation, fixed shoot replay and a 25-year comparison. All 94 tests passed. The prior 360 mixed and solo texture records matched. Lab defaults unchanged.
+
+## 21 December 2026 · Phase 2C.5g
+
+Added masked moisture overrides, shoot removal sensitivity, seasonal reserve checks and replay validation. All 98 tests passed. Interactive defaults unchanged.
