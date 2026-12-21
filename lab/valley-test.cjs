@@ -44,6 +44,12 @@ const assert = require("node:assert/strict");
     await p.getByText("Year 1 · Day 365").waitFor({ timeout: 30000 });
     await click("+1 day");
     await p.getByText("Year 2 · Day 1", { exact: true }).waitFor();
+    for (const layer of ["shallowState", "deepState"]) {
+      await p.getByLabel("Map layer").selectOption(layer);
+      await p.locator(".vmap").first().locator("div").nth(65).hover();
+      assert.equal(await p.getByText("Absent", { exact: true }).count(), 3);
+      assert.equal(await p.getByText(/Shoot 0 Reserve 0 Buds 0/).count(), 2);
+    }
     const gap = p.getByRole("row").filter({ hasText: "Gap occupied" });
     assert.deepEqual(await gap.locator("td").allTextContents(), [
       "Gap occupied",

@@ -2,6 +2,7 @@
 from functools import lru_cache
 import numpy as np
 from landscape import dispersal
+from landscape.dormancy import states
 from landscape.variability import association, field_groups, scenario
 
 MODES = ('flat', 'proxy', 'mild', 'patch', 'shuffle', 'wide', 'pore', 'slow', 'compact')
@@ -52,6 +53,10 @@ class Plot:
                       conductivity=self.settings['physics'].grid.conductivity_ratio,
                       shoots=w.plants[0].sum(axis=0), shallow=a, deep=b,
                       occupancy=(a>.01).astype(int)+2*(b>.01))
+        for i,group in enumerate(('shallow','deep')):
+            layers[group+'State'] = states(w.plants[:,i])
+            for pool,values in zip(('Shoot','Reserve','Buds'),w.plants[:3,i]):
+                layers[group+pool] = values
         return dict(metrics=self.metrics(), annual=self.annual,
                     layers={k:v.ravel().tolist() for k,v in layers.items()})
 

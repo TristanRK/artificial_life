@@ -161,3 +161,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5b
 
 [Persistence experiments](landscape/seasonal/Recruitment.md) compared three gap sizes across nine paired settings. Only combined extra rain and deep-group removal kept any newly occupied shallow cells above threshold at year end (13/37).
+
+## 21 December 2026 · Phase 2C.5c
+
+[Shallow tissue survival](landscape/seasonal/Dormancy.md) tracked 37 cells. Six recovered locally before the next pulse. By year-four end 20 exceeded threshold with normal recruitment and zero with recruitment blocked.

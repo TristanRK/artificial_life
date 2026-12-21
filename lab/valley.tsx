@@ -28,6 +28,8 @@ const modes: Record<string, string> = {
 };
 const layers: Record<string, string> = {
   occupancy: "Root groups",
+  shallowState: "Shallow · survival",
+  deepState: "Deep · survival",
   shoots: "Live shoots",
   shallow: "Shallow group mass",
   deep: "Deep group mass",
@@ -37,8 +39,8 @@ const layers: Record<string, string> = {
   drain: "Deep drainage · year to date",
   flow: "Outgoing surface flow · year to date",
 };
-const groups = ["Neither", "Shallow only", "Deep only", "Both"];
-const colors = ["#efe9d9", "#e99a48", "#427ca8", "#348254"];
+const occupancyLabels = ["Neither", "Shallow only", "Deep only", "Both"];
+const occupancyColors = ["#efe9d9", "#e99a48", "#427ca8", "#348254"];
 const metrics = [
   ["shallow_area", "Shallow area"],
   ["deep_area", "Deep area"],
@@ -102,7 +104,15 @@ export function Valley() {
   const year = Math.max(1, Math.ceil(day / 365));
   const reset = (change: object) =>
     send({ action: "reset", mode, weather, pattern, recovery, ...change });
-  const cat = layer === "occupancy";
+  const survival = layer.endsWith("State");
+  const group = layer.replace("State", "");
+  const groups = survival
+    ? ["Absent", "Residual tissue", "Dormant proxy", "Active shoots"]
+    : occupancyLabels;
+  const colors = survival
+    ? ["#ece7d8", "#bb8a65", "#7763ab", "#198252"]
+    : occupancyColors;
+  const cat = survival || layer === "occupancy";
   const biomass = ["shallow", "deep", "shoots"].includes(layer);
   const unit = layer === "conductivity" ? "×" : biomass ? " g/m²" : " mm";
   const max = Math.max(0.01, ...plots.flatMap((p) => p.layers[layer]));
@@ -284,6 +294,17 @@ export function Valley() {
                 Row {1 + Math.floor(cell / 12)} · Col {1 + (cell % 12)} ·{" "}
                 <b>{value(p.layers[layer][cell])}</b>
               </p>
+              {survival && (
+                <p>
+                  {["Shoot", "Reserve", "Buds"].map((pool) => (
+                    <span key={pool}>
+                      {pool}{" "}
+                      {Number(p.layers[group + pool][cell].toPrecision(3))}{" "}
+                    </span>
+                  ))}
+                  g/m²
+                </p>
+              )}
             </div>
           ))}
           <div>
@@ -325,11 +346,13 @@ export function Valley() {
         <small>
           96 × 96 m · 8 m cells · South outlet ↓ · Hover or tap a cell to
           compare.{" "}
-          {layer === "flow"
-            ? "Flow sums water leaving each cell, including water that enters another cell."
-            : layer === "conductivity"
-              ? "Conductivity is relative to each underlying texture."
-              : "Soil properties remain fixed throughout the decade."}
+          {survival
+            ? "Active means at least 0.01 g/m² of shoots. Below that, purple marks cells with both buds and reserves. Brown marks other living traces. Absent means zero living mass in this group."
+            : layer === "flow"
+              ? "Flow sums water leaving each cell, including water that enters another cell."
+              : layer === "conductivity"
+                ? "Conductivity is relative to each underlying texture."
+                : "Soil properties remain fixed throughout the decade."}
         </small>
       </div>
       <div className="vpanel">

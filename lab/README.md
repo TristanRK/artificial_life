@@ -128,3 +128,12 @@ soil map. Advance to year end and one more day to clear the outlined
 4 × 4 patch. Run the decade to compare seeds moving to neighbouring cells
 with seeds retained locally. The annual table records how many cleared
 cells contain living plants. See [recovery methods](../docs/landscape/seasonal/Recovery.md).
+
+## Survival maps
+
+Select **Shallow · survival** or **Deep · survival** under Map layer.
+Inspect a cell for shoot, reserve and bud mass. Purple means low shoots
+with buds and reserves available. Only cream indicates zero living mass.
+The [survival study](../docs/landscape/seasonal/Dormancy.md) explains how
+these maps differ from Root groups. The experimental pulse exclusions
+and reserve treatments run offline.

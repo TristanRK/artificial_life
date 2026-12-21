@@ -39,3 +39,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5b
 
 [Recruit persistence](landscape/seasonal/Recruitment.md) complete. Next distinguish below-threshold survival from local extinction during the following wet season. Lab defaults unchanged.
+
+## 21 December 2026 · Phase 2C.5c
+
+[Survival maps and seed exclusion](landscape/seasonal/Dormancy.md) complete. Next trace maintenance, regrowth and reserve replenishment before adjusting rates.

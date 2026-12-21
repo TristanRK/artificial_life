@@ -104,3 +104,7 @@ Added optional seed production, dispersal, establishment and clearance in the pa
 ## 21 December 2026 · Phase 2C.5b
 
 Added variable clearing masks, selective exclusion of external seeds and paired recruitment diagnostics. All 82 tests passed. The original 4 × 4 experiment matched across 81 year ends.
+
+## 21 December 2026 · Phase 2C.5c
+
+Added two survival maps, linked pool inspection and paired seed exclusion. The build, Chrome valley checks, cohort replay and all 85 Python tests passed.

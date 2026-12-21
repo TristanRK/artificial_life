@@ -24,7 +24,7 @@ def spread(seed):
     return arrivals
 
 
-def pulse(plants, upper, mobile, *, isolated=None):
+def pulse(plants, upper, mobile, *, isolated=None, reject=None):
     """Debit shoots, then establish both groups simultaneously or lose to litter."""
     shoot, reserve, buds, litter = plants
     before = plants.sum(axis=(0,2,3))
@@ -42,6 +42,8 @@ def pulse(plants, upper, mobile, *, isolated=None):
     limit = 2*space*np.clip(upper/10,0,1)
     accepted = incoming*np.minimum(1,limit/np.maximum(incoming.sum(axis=0),1e-30))
     accepted = np.where(accepted >= .02,accepted,0)
+    if reject is not None:
+        accepted[reject] = 0  # failed recruits become litter, no redistribution
     shoot += .6*accepted
     reserve += .3*accepted
     buds += .1*accepted
