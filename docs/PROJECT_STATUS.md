@@ -79,3 +79,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-21 · Phase 2C.5k
 
 [Environmental reconstruction](landscape/seasonal/Environment.md) adds daily weather preparation, paired Hatfield harvest runs and a separate Stillwater soil moisture replay. Daily reference demand increased errors over fixed demand at both sites. Check soil storage and drainage before calibrating plants.
+
+## 2026-12-21 · Phase 2C.5l
+
+[Stillwater water partition](landscape/seasonal/Partition.md) traces two seasons of layer balances. Rapid initial drainage precedes large deep storage errors. Lowering shared conductivity also reduces infiltration. Isolate drainage before changing biology.

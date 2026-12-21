@@ -56,7 +56,7 @@ def hatfield(path):
         yield weather(day,-25.75,1372,*(params[k][day.strftime('%Y%m%d')] for k in POWER))
 
 
-def stillwater(daily,sub):
+def stillwater(daily,sub,year=2022):
     wind = defaultdict(dict)
     with open(sub) as f:
         for line in f:
@@ -70,11 +70,11 @@ def stillwater(daily,sub):
     with open(daily) as f:
         index = {r[1]:r for r in map(str.split,f)}
     for i in range(153):
-        day = date(2022,5,1)+timedelta(days=i)
+        day = date(year,5,1)+timedelta(days=i)
         r = index[day.strftime('%Y%m%d')]
         if r[0]!='53926' or len(wind[day])!=288:
             raise ValueError(f'Incomplete station day {day}')
-        row = weather(day,36.12,890*.3048,float(r[9]),float(r[8]),float(r[6]),float(r[5]),
+        row = weather(day,36.12,890*.3048,float(r[9]),float(r[7] if float(r[8])==-9999 else r[8]),float(r[6]),float(r[5]),
                       float(r[17]),wind2(mean(wind[day].values()),1.5),float(r[10]))
         for depth,value in zip(DEPTHS,r[18:23]):
             if float(value)!=-99 and not 0<=float(value)<=1:

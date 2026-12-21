@@ -53,8 +53,9 @@ def layers(r):
                      weighted((20,50,100),(.1875,.5,.3125))])
 
 
-def station(soil,mode):
-    data = read('stillwater.csv')
+def station(soil,mode,*,data=None,physics=SoilPhysics(),audit=None):
+    if data is None:
+        data = read('stillwater.csv')
     w = Catchment(n=1,kind='flat',soil=soil)
     w.configure(dict(boundary='column'))
     w.plants = establish((1,1))
@@ -67,8 +68,10 @@ def station(soil,mode):
     previous = initial/thickness+wp
     for r in data[1:]:
         w.configure(dict(demand=float(r['demand_mm']) if mode=='weather' else 3.))
-        w.step(pulse=float(r['rain_mm']),sheet=Sheet(cell_m=8),storm=Storm(3600),physics=SoilPhysics())
+        w.step(pulse=float(r['rain_mm']),sheet=Sheet(cell_m=8),storm=Storm(3600),physics=physics)
         current = np.array([w.upper.item(),w.lower.item()])/thickness+wp
+        if audit is not None:
+            audit(r,previous,current,w.history[-1])
         predicted = (previous+current)/2
         previous = current
         if not abs(w.residual())<1e-7:
