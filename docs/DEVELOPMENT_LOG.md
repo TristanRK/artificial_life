@@ -112,3 +112,7 @@ Added two survival maps, linked pool inspection and paired seed exclusion. The b
 ## 21 December 2026 · Phase 2C.5d
 
 Added optional group and cell strategy overrides, biomass flux collection and budget verification. All 89 tests passed. Baseline pools matched archived observations at five dates.
+
+## 21 December 2026 · Phase 2C.5e
+
+Added matched resident-removal branches, texture contrasts and a year-ten figure. All 91 tests passed and 60 archived annual comparisons matched. Lab defaults unchanged.

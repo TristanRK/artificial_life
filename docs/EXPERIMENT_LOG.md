@@ -169,3 +169,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5d
 
 [Seasonal biomass accounting](landscape/seasonal/PlantBudget.md) compared six strategies across 37 shallow recruit cells. Storing 40% of production retained ten occupied cells at year four and zero at year five.
+
+## 21 December 2026 · Phase 2C.5e
+
+[Niche and introduction trials](landscape/seasonal/Niches.md) covered 900 simulated years. With residents kept, deep newcomers exceeded their dose in 254/292 eligible cells and shallow newcomers in 0/2093.

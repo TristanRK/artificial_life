@@ -47,3 +47,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5d
 
 [Plant budgets](landscape/seasonal/PlantBudget.md) completed. Storage improved short-term persistence. No strategy maintained active shoots beyond year five in the focal cells without new recruits. Defaults unchanged.
+
+## 21 December 2026 · Phase 2C.5e
+
+[Niche trials](landscape/seasonal/Niches.md) found no reciprocal growth from low abundance. Next investigate why mixed planting can prolong shallow occupancy under standard rainfall.
