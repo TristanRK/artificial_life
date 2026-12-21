@@ -124,3 +124,7 @@ Added optional deep shade and uptake switches, layer-specific water observation,
 ## 21 December 2026 · Phase 2C.5g
 
 Added masked moisture overrides, shoot removal sensitivity, seasonal reserve checks and replay validation. All 98 tests passed. Interactive defaults unchanged.
+
+## 21 December 2026 · Phase 2C.5h
+
+Added optional daily regrowth conditions, calendar experiments and paired decade validation. All 102 tests passed. The default replay matched 90 archived annual records.

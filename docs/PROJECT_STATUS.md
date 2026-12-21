@@ -59,3 +59,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5g
 
 [Regrowth timing](landscape/seasonal/RegrowthTiming.md) linked the temporary shallow advantage to the water condition for spending reserves. Next separate timing from frequency with equal-duration schedules.
+
+## 21 December 2026 · Phase 2C.5h
+
+[Regrowth rules](landscape/seasonal/RegrowthRules.md) compared timing, frequency and moisture signals. Immediate access delayed losses under two climates. Defaults unchanged pending threshold and upper-layer controls.

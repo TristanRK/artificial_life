@@ -181,3 +181,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5g
 
 [Moisture schedule swaps](landscape/seasonal/RegrowthTiming.md) reversed year-five occupancy in all six valleys. Under deep uptake the permissive replay reduced occupancy from 185 to zero. Without uptake the restrictive replay increased occupancy from zero to 333.
+
+## 21 December 2026 · Phase 2C.5h
+
+[Timing and water access](landscape/seasonal/RegrowthRules.md) compared 96 five-year histories and extended 18 access histories. Standard year-ten occupancy was 77 cells under access and 31 under default. The longer season retained none under either rule.

@@ -1,5 +1,6 @@
 """H04 two functional groups. Axes are pool, group, row, column."""
 from dataclasses import dataclass
+from typing import Callable
 import numpy as np
 
 
@@ -35,12 +36,15 @@ class Strategy:
     moisture: float = 2.
     extinction: float = .01
     wet_override: np.ndarray | None = None
+    wet_rule: Callable[[np.ndarray, np.ndarray, np.ndarray], np.ndarray] | None = None
 
     def __post_init__(self):
         if not (0 <= self.storage <= .95 and 0 <= self.restart <= 1
                 and 0 <= self.upkeep <= 1 and 0 <= self.moisture < np.inf
                 and 0 <= self.extinction < np.inf):
             raise ValueError("Invalid plant strategy")
+        if self.wet_rule is not None and (not callable(self.wet_rule) or self.wet_override is not None):
+            raise ValueError("Choose one regrowth permission source")
         if self.wet_override is not None and (self.wet_override.shape != self.mask.shape
                                                or self.wet_override.dtype != bool):
             raise ValueError("Expected boolean regrowth permission per group and cell")
@@ -127,6 +131,13 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     wet = ((upper - evap - top) * regrowth_roots + (lower - bottom) * (1 - regrowth_roots)) > moisture
     if strategy is not None and strategy.wet_override is not None:
         wet = np.where(strategy.mask, strategy.wet_override, wet)
+    if strategy is not None and strategy.wet_rule is not None:
+        if dt != 1.:
+            raise ValueError("Daily regrowth rules require one plant step per day")
+        permission = strategy.wet_rule(upper - evap - top, lower - bottom, wet)
+        if permission.shape != wet.shape or permission.dtype != bool:
+            raise ValueError("Invalid daily regrowth permission")
+        wet = np.where(strategy.mask, permission, wet)
     regrowth = np.minimum(reserve, restart * dt * dormant) * wet * (shoot < 15)
     growth = rules.efficiency * uptake * np.maximum(0, 1 - shoot.sum(axis=0) / rules.capacity)
     bank = np.minimum(storage * growth, np.maximum(0, 50 - reserve))
