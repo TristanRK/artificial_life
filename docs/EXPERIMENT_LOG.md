@@ -189,3 +189,7 @@ peak pond depth while changing total surface export very little.
 ## 21 December 2026 · Phase 2C.5i
 
 [Water-access sensitivity](landscape/seasonal/AccessRobustness.md) covered 120 histories and 1,440 simulated years. Seven shallow cells remained at year 20 under the two-layer reference, all in patchy valleys and none shared with the deep group.
+
+## 21 December 2026 · Phase 2C.5j
+
+[Refuge tracking](landscape/seasonal/Refuges.md) reproduced the seven original cells and found 14 more observations. All were on silt. Deep plants persisted alone at 18 of 20 shallow-only sites. The year-20 water differences followed deep decline at the original seven.

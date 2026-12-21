@@ -132,3 +132,7 @@ Added optional daily regrowth conditions, calendar experiments and paired decade
 ## 21 December 2026 · Phase 2C.5i
 
 Parameterised the non-consuming water probe and added matched upper-layer controls, annual budgets and replay checks. All 106 tests passed. Archived default and reference counts matched across 360 valley years.
+
+## 21 December 2026 · Phase 2C.5j
+
+Added matched cell histories, deep-only controls, disturbance branches, maps and replay checks. All 109 tests passed and 60 archived valley years matched.

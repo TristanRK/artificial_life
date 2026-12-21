@@ -67,3 +67,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 21 December 2026 · Phase 2C.5i
 
 [Water-access robustness](landscape/seasonal/AccessRobustness.md) found similar long-run counts under the two-layer and 1.6 mm upper-layer rules. Next locate survivors and test repeatability across soil maps. Defaults unchanged.
+
+## 21 December 2026 · Phase 2C.5j
+
+[Spatial refuges](landscape/seasonal/Refuges.md) tracked 21 cells across 12 valleys. Twenty sustained occupancy through year 40 under both normal weather branches. Two years of half rainfall led to delayed collapse. Ready for the plant physiology review. Defaults unchanged.
