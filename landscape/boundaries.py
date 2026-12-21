@@ -76,16 +76,17 @@ class Stack(Retention):
         self.lower.fill(sum(p.water))
 
 
-def replay(job):
+def replay(job, *, data=None, trace=None, spring=False):
     year,deep,count,boundary,warm,seconds = job
-    data = read('stillwater.csv' if year==2022 else 'stillwater_2023.csv')
+    if data is None:
+        data = read('stillwater.csv' if year==2022 else f'stillwater_{year}.csv')
     p = Profile(deep,count,boundary,seconds)
     w = Catchment(n=1,kind='flat',soil=1)
     w.configure(dict(boundary='column'))
     w.plants = establish((1,1))
     wp,fc,sat = TEXTURES[[1,deep],:3].T
     depth = np.array([200,800])
-    initial = fc if warm else np.clip(layers(data[0]),wp,sat)
+    initial = fc if warm or spring else np.clip(layers(data[0]),wp,sat)
     w.upper.fill((initial[0]-wp[0])*200)
     w.lower.fill((initial[1]-wp[1])*800)
     w.ledger['initial'] = w.storage()
@@ -111,10 +112,14 @@ def replay(job):
         return wp+np.array([w.upper.item(),w.lower.item()])/depth
     previous = start = moisture()
     errors = []
-    for r in data[1:]:
+    for r in (data if spring else data[1:]):
         step(r)
         current = moisture()
-        errors.append((previous+current)/2-layers(r))
+        predicted = (previous+current)/2
+        observed = layers(r)
+        errors.append(predicted-observed)
+        if trace is not None:
+            trace(r,observed,predicted,w.history[-1])
         previous = current
     mae = 100*np.nanmean(np.abs(errors),axis=0)
     bias = 100*np.nanmean(errors,axis=0)
