@@ -19,6 +19,8 @@ class Rules:
     # Experimental fractions of allocated shallow and deep water actually taken.
     uptake_scale: tuple[float, float] = (1., 1.)
 
+    stress_loss: float = .045
+
     def water_demand(self, upper, demand, shade, canopy):
         return demand * (1 - .8 * shade), .8 * demand * canopy
 
@@ -27,7 +29,7 @@ class Rules:
             raise ValueError('Invalid uptake fractions')
         if self.extraction is not None and not (0 <= self.extraction < np.inf):
             raise ValueError('Invalid extraction capacity')
-        if not (0 <= self.compensation <= 1 and 0 <= self.mortality <= 10
+        if not (0 <= self.stress_loss <= 1 and 0 <= self.compensation <= 1 and 0 <= self.mortality <= 10
                 and self.capacity > 0 and min(self.efficiency, self.maintenance,
                                               self.entry_feedback) >= 0):
             raise ValueError('Invalid experimental rates')
@@ -153,7 +155,7 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     growth = rules.efficiency * uptake * np.maximum(0, 1 - shoot.sum(axis=0) / rules.capacity)
     bank = np.minimum(storage * growth, np.maximum(0, 50 - reserve))
     buds = np.minimum(.05 * growth, np.maximum(0, 5 - dormant))
-    loss = shoot * (.008 + .045 * stress) * rules.mortality * dt
+    loss = shoot * (.008 + rules.stress_loss * stress) * rules.mortality * dt
     respiration = np.minimum(reserve - regrowth, upkeep * dt * dormant)
     death = np.where(reserve <= regrowth + respiration, dormant, 0)
     shoot = shoot - loss + regrowth + growth - bank - buds

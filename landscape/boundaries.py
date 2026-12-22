@@ -104,7 +104,7 @@ def replay(job, *, data=None, trace=None, spring=False, experiment=None):
         w.configure(dict(demand=float(r['demand_mm'])))
         if experiment is not None:
             experiment.begin(r,w)
-        options = {} if experiment is None else dict(rules=experiment.rules(u,v))
+        options = {} if experiment is None else experiment.options(u,v)
         w.step(pulse=float(r['rain_mm']),sheet=Sheet(cell_m=8),storm=Storm(3600),physics=p,**options)
         f = w.history[-1]
         if experiment is not None:

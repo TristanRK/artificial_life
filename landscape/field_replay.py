@@ -11,23 +11,23 @@ from .soil import TEXTURES, SoilPhysics
 from .storm import Storm
 
 
-def harvest(job):
+def harvest(job, *, plant_rules=None):
     year,soil,retain,rule,rest,cut,mode = job
     daily = [r for r in read('hatfield_weather.csv')
              if f'{year}-09-01'<=r['date']<f'{year+1}-09-01']
     if mode=='rain':
         for r in daily:
             r['demand_mm'] = 3.
-    results = simulate((year,0,0,soil,retain,rule,rest,cut),daily)
+    results = simulate((year,0,0,soil,retain,rule,rest,cut),daily,plant_rules=plant_rules)
     for r in results:
         del r['seed'],r['events']
         r['mode'] = mode
     return results
 
 
-def score_harvest(rows):
+def score_harvest(rows, *, rules=('native','access'), modes=('rain','weather')):
     for (year,season),field in YIELDS.items():
-        for rule,mode in product(('native','access'),('rain','weather')):
+        for rule,mode in product(rules,modes):
             part = [r for r in rows if r['year']==year and r['season']==season
                     and r['rule']==rule and r['mode']==mode]
             assert len(part)==32

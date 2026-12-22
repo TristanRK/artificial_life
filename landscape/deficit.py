@@ -23,6 +23,9 @@ class Audit:
     def begin(self,r,w):
         """Optional intervention before daily canopy and weather calculations."""
 
+    def options(self,u,v):
+        return dict(rules=self.rules(u,v))
+
     def rules(self,u,v):
         # Diagnostic stress ramp over the last half of available capacity.
         scale = (1.,min(1.,v/(400*(FC-WP)))) if self.mode=='taper' else SCALES[self.mode]

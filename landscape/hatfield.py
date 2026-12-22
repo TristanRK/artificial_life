@@ -37,7 +37,7 @@ def clip(w,retain):
     return float(harvested.sum())
 
 
-def simulate(job, daily=None):
+def simulate(job, daily=None, *, plant_rules=None):
     year,seed,events,soil,retain,rule,rest,cut = job
     if daily is None:
         rain = rainfall(year,seed,events)*(1-cut/100)
@@ -57,6 +57,8 @@ def simulate(job, daily=None):
     strategy = None if rule=='native' else Strategy(mask,wet_rule=Gate(REFERENCE))
     settings = dict(sheet=Sheet(cell_m=7),storm=Storm(3600),physics=SoilPhysics(),
                     strategy=strategy)
+    if plant_rules is not None:
+        settings["rules"] = plant_rules
     rows = []
     for season in ('spring','summer'):
         start = w.day

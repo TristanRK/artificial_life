@@ -172,3 +172,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.5r
 
 [Plant demand and feedback](landscape/seasonal/PlantDemand.md) show most additional uptake persists under prescribed vegetation. Combined stress controls improve moisture but reduce peak biomass. Keep defaults and audit biomass allocation with matched water windows.
+
+## 2026-12-22 · Phase 2C.5s
+
+[Biomass turnover](landscape/seasonal/Turnover.md) links peak biomass to capacity and late losses to water stress. Reduced stress loss improves summer harvest estimates but worsens spring. Keep defaults and test stress duration next.
