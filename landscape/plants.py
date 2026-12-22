@@ -19,6 +19,9 @@ class Rules:
     # Experimental fractions of allocated shallow and deep water actually taken.
     uptake_scale: tuple[float, float] = (1., 1.)
 
+    def water_demand(self, upper, demand, shade, canopy):
+        return demand * (1 - .8 * shade), .8 * demand * canopy
+
     def __post_init__(self):
         if len(self.uptake_scale)!=2 or not all(0 <= x <= 1 for x in self.uptake_scale):
             raise ValueError('Invalid uptake fractions')
@@ -85,9 +88,9 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     shoot, reserve, dormant, litter = plants
     before = plants.sum(axis=(0, 1))
     shade = canopy if deep_shade else 1 - np.exp(-shoot[0] / 100)
-    potential = demand * (1 - .8 * shade)
+    potential, transpiration = rules.water_demand(upper, demand, shade, canopy)
     evap = np.zeros_like(upper) if rules.plants_first else np.minimum(upper, potential)
-    requests = .8 * demand * canopy * shoot / np.maximum(shoot.sum(axis=0), 1e-30)
+    requests = transpiration * shoot / np.maximum(shoot.sum(axis=0), 1e-30)
     if not deep_uptake:
         requests[1] = 0
     primary_u = requests * uptake_roots

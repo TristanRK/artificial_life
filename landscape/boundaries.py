@@ -18,6 +18,7 @@ class Profile:
         self.water = None
         self.inflow = self.outflow = 0.
         self.up = self.down = 0.
+        self.upward_scale = 1.
 
     def columns(self,world):
         return Stack(world,self)
@@ -66,6 +67,8 @@ class Stack(Retention):
                 hv,kv = state[i+1]
                 a,b = self.width[i]/2,self.width[i+1]/2
                 q = dt*(a+b+hv-hu)/(a/ku+b/kv)
+                if i==0 and q<0:
+                    q *= p.upward_scale
                 q = max(-x[i+1],x[i]-self.capacity[i],
                         min(q,x[i],self.capacity[i+1]-x[i+1]))
                 x[i] -= q
@@ -84,6 +87,8 @@ def replay(job, *, data=None, trace=None, spring=False, experiment=None):
     if data is None:
         data = read('stillwater.csv' if year==2022 else f'stillwater_{year}.csv')
     p = Profile(deep,count,boundary,seconds)
+    if experiment is not None:
+        experiment.configure(p)
     w = Catchment(n=1,kind='flat',soil=1)
     w.configure(dict(boundary='column'))
     w.plants = establish((1,1))

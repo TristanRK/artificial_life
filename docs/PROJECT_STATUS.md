@@ -99,3 +99,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.5p
 
 [Deep water deficit audit](landscape/seasonal/Deficit.md) attributes most baseline loss to uptake. Even with all roots disabled, net upward transfer and drainage remove 100.61 mm. Examine evaporation and surface drying next. Defaults unchanged.
+
+## 2026-12-22 · Phase 2C.5q
+
+[Surface drying experiments](landscape/seasonal/Drying.md) show increased plant uptake offsets most evaporation savings. Keep defaults unchanged. Separate immediate water competition from changing canopy in the next experiment.

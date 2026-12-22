@@ -17,6 +17,9 @@ class Audit:
         self.last = None
         self.up = self.down = 0.
 
+    def configure(self,profile):
+        self.profile = profile
+
     def rules(self,u,v):
         # Diagnostic stress ramp over the last half of available capacity.
         scale = (1.,min(1.,v/(400*(FC-WP)))) if self.mode=='taper' else SCALES[self.mode]
