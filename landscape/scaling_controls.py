@@ -12,10 +12,10 @@ from .spatial_check import write
 THRESHOLDS = (None, 75., 150., 300.)
 
 
-def recovery(threshold, repeats=6):
+def recovery(threshold, repeats=6, **traits):
     count = len(FRACTIONS)*repeats
     roots, _ = network(count)
-    cfg = replace(FAST, support_density=threshold)
+    cfg = replace(FAST, support_density=threshold, **traits)
     share = np.repeat(FRACTIONS, repeats*N)
     plants = []
     for i, fraction in enumerate((share, 1-share)):

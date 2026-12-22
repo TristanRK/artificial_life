@@ -19,6 +19,8 @@ class Config:
 
     support_density: float | None = None  # g shoots/m² for full storage targets
 
+    maintain_developing: bool = False
+
     def __post_init__(self):
         if self.support_density is not None and not 0 < self.support_density < np.inf:
             raise ValueError('Invalid storage support density')
@@ -97,6 +99,14 @@ class Patches:
                     np.floor(self.reserve/upkeep+1e-12).astype(np.int64))
         respiration = supported*upkeep
         self.reserve = np.maximum(0.,self.reserve-respiration)
+        if c.maintain_developing and rule.maintenance > 0:
+            # Completed buds have priority. Unsupported tissue becomes litter.
+            kept = np.minimum(self.developing, self.reserve / rule.maintenance)
+            cost = kept * rule.maintenance
+            self.litter += self.developing - kept
+            self.developing = kept
+            self.reserve = np.maximum(0., self.reserve - cost)
+            respiration += cost
         dead = self.buds-supported+self.rng.binomial(supported,c.hazard)
         self.buds -= dead
         willing = self.rng.binomial(self.buds,c.recruit)*((density<15)&wet)

@@ -216,3 +216,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.6b
 
 [Storage scaling](landscape/seasonal/Scaling.md) · Added optional shoot-supported investment targets, drought and subdivision controls, and reciprocal introductions. All 185 tests passed.
+
+## 2026-12-22 · Phase 2C.6c
+
+[Bud resolution](landscape/seasonal/BudResolution.md) · Added opt-in developing-tissue upkeep, demographic sensitivity trials and five tests. All 190 tests passed.

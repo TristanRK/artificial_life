@@ -16,8 +16,8 @@ MODES = dict(reference=FAST, no_activation=replace(FAST, recruit=0),
 FRACTIONS = (0., .05, .5, .95)
 
 
-def run(mode, cycles=10, repeats=6, support_density=None):
-    cfg = replace(MODES[mode], support_density=support_density)
+def run(mode, cycles=10, repeats=6, support_density=None, **traits):
+    cfg = replace(MODES[mode], support_density=support_density, **traits)
     count = repeats*len(FRACTIONS)
     roots, _ = network(count)
     fraction = np.repeat(FRACTIONS, repeats*N)

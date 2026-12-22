@@ -273,3 +273,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.6b
 
 [Storage scaling](landscape/seasonal/Scaling.md) · Equal subdivision retained 50 g/m² reserves with scaling. The mosaic reached about 55% fast shoot share from either arrival order.
+
+## 2026-12-22 · Phase 2C.6c
+
+[Bud resolution](landscape/seasonal/BudResolution.md) · Both strategies persisted in all 108 mosaic trials. Maintaining all bud tissue reduced label bias. Long drought recovery depended strongly on bud size.
