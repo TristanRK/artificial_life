@@ -301,3 +301,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2D.4
 
 [Ecosystem lab](landscape/seasonal/EcosystemLab.md) · The interactive view can reproduce the 12 × 12 clearance protocol and matched two-season rain exclusion. Larger grids change movement range relative to the domain.
+
+## 2026-12-22 · Phase 2D.5
+
+[Integrated readiness](landscape/seasonal/Readiness.md) · All nine paired replays and 120 archived censuses matched. Median conservative cover inside the disturbed square at year-six wet end was 100%, 96.88% and 79.69% across ascending resolutions.

@@ -1,5 +1,7 @@
 """Two synchronized integrated catchments per local browser session."""
 from datetime import datetime
+import json
+import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
@@ -8,6 +10,23 @@ from landscape.integrated import Integrated
 from landscape.weather import calendar
 
 SAVES = Path(__file__).parent/'saves'/'ecosystem'
+
+
+def pack_frame(frame):
+    """Little-endian float64 maps and histories following an aligned JSON header."""
+    header = frame.copy()
+    chunks = []
+    for side in ('active','control'):
+        plot = header[side] = frame[side].copy()
+        layers = plot.pop('layers')
+        series = plot.pop('series')
+        plot['keys'] = list(layers)
+        plot['samples'] = len(series)
+        chunks.append(np.asarray(list(layers.values()),dtype='<f8').tobytes())
+        chunks.append(np.asarray(series,dtype='<f8').tobytes())
+    raw = json.dumps(header,allow_nan=False,separators=(',',':')).encode()
+    pad = b' '*(-(4+len(raw))%8)
+    return b''.join([struct.pack('<I',len(raw)+len(pad)),raw,pad,*chunks])
 
 
 def snapshot(w):

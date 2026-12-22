@@ -179,3 +179,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2D.4
 
 [Ecosystem lab](landscape/seasonal/EcosystemLab.md) · Open the paired ecosystem view at /#ecosystem. Next benchmark integrated performance and validate replay across grid sizes in 2D.5.
+
+## 2026-12-22 · Phase 2D.5
+
+[Integrated readiness](landscape/seasonal/Readiness.md) · Phase 2D complete for controlled experiments. Begin with a single grazer bite on the 12 × 12 reference. Cross-grid recovery remains sensitive to spatial scale.

@@ -38,6 +38,30 @@ type Frame = {
   active: Plot;
   control: Plot;
 };
+function decodeFrame(message: string | ArrayBuffer) {
+  if (typeof message === "string") return JSON.parse(message);
+  const offset = 4 + new DataView(message).getUint32(0, true);
+  const frame = JSON.parse(
+    new TextDecoder().decode(new Uint8Array(message, 4, offset - 4)),
+  );
+  const values = new Float64Array(message, offset);
+  let cursor = 0;
+  function take(count: number) {
+    const result = Array.from(values.subarray(cursor, cursor + count));
+    cursor += count;
+    return result;
+  }
+  for (const plot of [frame.active, frame.control]) {
+    plot.layers = Object.fromEntries(
+      plot.keys.map((key: string) => [key, take(frame.n * frame.n)]),
+    );
+    plot.series = Array.from({ length: plot.samples }, () => take(5));
+  }
+  if (cursor !== values.length)
+    throw new Error("Unexpected ecosystem frame length");
+  return frame;
+}
+
 type Send = (op: string, params?: Record<string, unknown>) => void;
 const green = ["#f1e5cd", "#b8d687", "#559758", "#15543c"],
   blue = ["#f3ead7", "#97cbd0", "#3879a2", "#163656"];
@@ -366,10 +390,11 @@ export function Ecosystem() {
     [day, setDay] = useState(120),
     [duration, setDuration] = useState(730);
   useEffect(() => {
-    const ws = new WebSocket("ws://" + location.host + "/ecosystem");
+    const ws = new WebSocket("ws://" + location.host + "/ecosystem?format=f64");
+    ws.binaryType = "arraybuffer";
     socket.current = ws;
     ws.onmessage = (e) => {
-      const data = JSON.parse(e.data);
+      const data = decodeFrame(e.data);
       pending.current = false;
       setBusy(false);
       if (data.error) {

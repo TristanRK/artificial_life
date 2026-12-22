@@ -7,6 +7,12 @@ const assert = require("node:assert/strict");
       viewport: { width: 1360, height: 1000 },
     });
     const errors = [];
+    let binary = false;
+    page.on("websocket", (socket) =>
+      socket.on("framereceived", (frame) => {
+        if (Buffer.isBuffer(frame.payload)) binary = true;
+      }),
+    );
     page.setDefaultTimeout(10000);
     page.on("pageerror", (err) => errors.push(err.message));
     const button = (name) => page.getByRole("button", { name, exact: true });
@@ -28,7 +34,9 @@ const assert = require("node:assert/strict");
         .first()
         .locator("td")
         .allTextContents();
-    await page.goto("http://127.0.0.1:8740/#ecosystem");
+    await page.goto(
+      (process.env.LAB_URL || "http://127.0.0.1:8740") + "/#ecosystem",
+    );
     await ready();
     await page.screenshot({ path: "/private/tmp/ecolab.png", fullPage: true });
     const initial = await totals();
@@ -129,6 +137,17 @@ const assert = require("node:assert/strict");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    await click("New world");
+    await page.getByLabel("Grid", { exact: true }).selectOption("48");
+    await hit("Create pair");
+    await page
+      .getByText(/48 × 48/)
+      .first()
+      .waitFor();
+    await hit("+365d");
+    await hit("+365d");
+    assert.equal((await totals())[1], (await totals())[2]);
+    assert(binary, "Expected a binary ecosystem frame");
     assert.deepEqual(errors, []);
     console.log("Ecosystem browser checks passed", initial, cleared, later);
   } finally {

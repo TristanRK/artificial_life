@@ -244,3 +244,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2D.4
 
 [Ecosystem lab](landscape/seasonal/EcosystemLab.md) · Added paired ecosystem sessions, map brushes, seasonal controls, checkpoint pairs and graphs. All 221 Python tests, production build, ecosystem and pilot browser tests passed.
+
+## 2026-12-22 · Phase 2D.5
+
+[Integrated readiness](landscape/seasonal/Readiness.md) · Lossless packed frames, matched backend timings and paired replay across three grids. Production build, Chrome and 223 Python tests passed.
