@@ -156,3 +156,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-21 · Phase 2C.5n
 
 [Stillwater boundary experiments](landscape/seasonal/Boundaries.md) compare warm-up, subsoil, resolution and groundwater assumptions. Restricted drainage reduced deep error in every matched pair. Verify site properties before adoption. Application defaults and the 2024 reserve remain untouched.
+
+## 2026-12-22 · Phase 2C.5o
+
+[Stillwater validation](landscape/seasonal/SiteValidation.md) failed the deep persistence criterion in 2020. Missing May 1 measurements limited 2024 to an exploratory replay. Keep application defaults unchanged.

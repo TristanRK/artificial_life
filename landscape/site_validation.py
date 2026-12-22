@@ -24,10 +24,13 @@ def spring_data(path,year):
     return rows
 
 
-def compare(year,data,spring=False):
+def compare(year,data,spring=False,*,short=False):
     start = date(year,3,2) if spring else date(year,5,1)
+    if short:
+        start = date(2024,6,3)
+    end = date(year,4,30) if spring else date(year,9,30)
     if [r['date'] for r in data]!=[(start+timedelta(days=i)).isoformat()
-                                  for i in range(60 if spring else 153)]:
+                                  for i in range((end-start).days+1)]:
         raise ValueError('Incomplete dates')
     if not spring and not np.isfinite(layers(data[0])).all():
         raise ValueError('Missing initial observation')
@@ -59,6 +62,11 @@ if __name__=='__main__':
     write('spring_trace.csv',runs[0][0]+runs[1][0])
     write('spring_scores.csv',runs[0][1]+runs[1][1])
     if len(sys.argv)==1:
-        days,scores = compare(2024,read('stillwater_2024.csv'))
+        data = read('stillwater_2024.csv')
+        first = next(i for i,r in enumerate(data) if np.isfinite(layers(r)).all())
+        days,scores = compare(2024,data[first:],short=True)
+        write('short_trace.csv',days)
+        write('short_scores.csv',scores)
+        days,scores = compare(2020,read('stillwater_2020.csv'))
         write('validation_trace.csv',days)
         write('validation_scores.csv',scores)
