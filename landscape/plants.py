@@ -41,7 +41,7 @@ class Rules:
 class Strategy:
     """Opt-in rates at selected group/cell locations."""
     mask: np.ndarray
-    storage: float = .2
+    storage: float | np.ndarray = .2
     restart: float = .12
     upkeep: float = .012
     moisture: float = 2.
@@ -50,7 +50,10 @@ class Strategy:
     wet_rule: Callable[[np.ndarray, np.ndarray, np.ndarray], np.ndarray] | None = None
 
     def __post_init__(self):
-        if not (0 <= self.storage <= .95 and 0 <= self.restart <= 1
+        storage = np.asarray(self.storage)
+        if storage.ndim and storage.shape != self.mask.shape:
+            raise ValueError('Storage allocation must match the strategy mask')
+        if not (np.all((storage>=0)&(storage<=.95)) and 0 <= self.restart <= 1
                 and 0 <= self.upkeep <= 1 and 0 <= self.moisture < np.inf
                 and 0 <= self.extinction < np.inf):
             raise ValueError("Invalid plant strategy")

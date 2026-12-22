@@ -237,3 +237,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.5t
 
 [Drought stress and recovery](landscape/seasonal/Drought.md) compares seven treatments under prescribed water supply and historical weather. Delayed loss improves summer harvests but worsens spring. Keep defaults and test repeated drought and reserve exhaustion next.
+
+## 2026-12-22 · Phase 2C.5u
+
+[Repeated drought](landscape/seasonal/RepeatedStress.md) reveals recurring reserve depletion and sensitivity of rare-entry results to resident viability. Keep defaults. Investigate tiny dormant pools and extinction before drawing coexistence conclusions.
