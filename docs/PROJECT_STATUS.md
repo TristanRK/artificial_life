@@ -147,3 +147,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.6a
 
 [Rarity and resident history](landscape/seasonal/Rarity.md) · Test storage limits tied to physical plant size before interpreting diversity effects.
+
+## 2026-12-22 · Phase 2C.6b
+
+[Storage scaling](landscape/seasonal/Scaling.md) · Keep biomass-supported storage experimental. Investigate whole-bud maintenance and remaining frequency dependence.

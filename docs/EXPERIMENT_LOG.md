@@ -269,3 +269,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.6a
 
 [Rarity and resident history](landscape/seasonal/Rarity.md) · Both arrivals persisted for 30 cycles in the mosaic. Uniform watering favoured fast plants. Splitting identical plants doubled stored reserves at equal shares.
+
+## 2026-12-22 · Phase 2C.6b
+
+[Storage scaling](landscape/seasonal/Scaling.md) · Equal subdivision retained 50 g/m² reserves with scaling. The mosaic reached about 55% fast shoot share from either arrival order.

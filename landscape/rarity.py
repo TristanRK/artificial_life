@@ -1,4 +1,5 @@
 """Reciprocal introductions into established hybrid populations."""
+from dataclasses import replace
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 import numpy as np
@@ -38,10 +39,10 @@ def introduce(p):
     p.buds, p.developing = p.units(np.full(p.area.size, .25*AREA))
 
 
-def run(job, cycles=30, count=6, burn=5):
+def run(job, cycles=30, count=6, burn=5, support_density=None):
     habitat, invader = job
     roots, edges = network(count)
-    plants = [Patches(count*N, 710+i, cfg, area=AREA, shoot=150*AREA,
+    plants = [Patches(count*N, 710+i, replace(cfg, support_density=support_density), area=AREA, shoot=150*AREA,
                       reserve=50*AREA, bud_mass=5*AREA) for i, cfg in enumerate((FAST, SAVER))]
     plants[invader] = Patches(count*N, 810+invader, plants[invader].cfg,
                              area=AREA, shoot=0, reserve=0, bud_mass=0)

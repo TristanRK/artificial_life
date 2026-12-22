@@ -212,3 +212,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.6a
 
 [Rarity and resident history](landscape/seasonal/Rarity.md) · Added disconnected replicate networks, reciprocal introductions and configurable bud allocation. All 181 tests passed.
+
+## 2026-12-22 · Phase 2C.6b
+
+[Storage scaling](landscape/seasonal/Scaling.md) · Added optional shoot-supported investment targets, drought and subdivision controls, and reciprocal introductions. All 185 tests passed.

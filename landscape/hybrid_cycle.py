@@ -17,7 +17,11 @@ class Config:
     storage: float = .2
     bud_fraction: float = .05
 
+    support_density: float | None = None  # g shoots/m² for full storage targets
+
     def __post_init__(self):
+        if self.support_density is not None and not 0 < self.support_density < np.inf:
+            raise ValueError('Invalid storage support density')
         if not (0<self.minimum<=self.unit+self.activation and self.unit>0
                 and self.activation>0 and 0<=self.hazard<=1 and 0<=self.recruit<=1
                 and 0<=self.storage<=.95 and 0<=self.bud_fraction
@@ -99,8 +103,12 @@ class Patches:
         recruits = np.minimum(willing,np.floor(self.reserve/c.activation+1e-12).astype(np.int64))
         self.reserve = np.maximum(0.,self.reserve-recruits*c.activation)
         self.buds -= recruits
-        bank = np.minimum(c.storage*growth,np.maximum(0.,50*self.area-self.reserve))
-        investment = np.minimum(c.bud_fraction*growth,np.maximum(0.,5*self.area-self.buds*c.unit-self.developing))
+        # Only new investment depends on current support. Dormant pools survive.
+        support = self.area
+        if c.support_density is not None:
+            support = self.shoot / np.maximum(c.support_density, canopy)
+        bank = np.minimum(c.storage*growth,np.maximum(0.,50*support-self.reserve))
+        investment = np.minimum(c.bud_fraction*growth,np.maximum(0.,5*support-self.buds*c.unit-self.developing))
         formed,self.developing = self.units(self.developing+investment)
         self.buds += formed
         self.reserve += bank
