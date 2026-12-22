@@ -202,7 +202,8 @@ class Catchment:
             v -= bottom
         elif self.density_model:
             from .density import advance
-            next_plants, evap, top, bottom, metrics = advance(self.plants, u, v, demand, canopy)
+            next_plants, evap, top, bottom, metrics = advance(
+                self.plants, u, v, demand, canopy, self.strategies)
             u -= evap
             u -= top
             v -= bottom

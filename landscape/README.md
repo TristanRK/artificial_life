@@ -58,3 +58,6 @@ and hardware for exact replay. Only the flat periodic model is implemented.
 
 See [Phase 2D.1](../docs/landscape/seasonal/Integrated.md) for the opt-in
 continuous plant model, checkpoint example and paired rain exclusion results.
+
+[Phase 2D.2](../docs/landscape/seasonal/SeasonalCompetition.md) adds an
+opt-in mixed stand, per-strategy water and mass records and recovery controls.

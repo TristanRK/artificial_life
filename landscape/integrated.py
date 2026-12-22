@@ -1,4 +1,4 @@
-"""Headless 2D.1 seasonal catchment with continuous vegetation."""
+"""Headless 2D.2 seasonal catchment with continuous vegetation."""
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -6,17 +6,19 @@ import numpy as np
 from .hydrology import Catchment, PROFILES
 from . import density
 
-REVISION = 'density-catchment-1'
+REVISION = 'density-catchment-2'
 FIELDS = ('z','soil','surface','upper','lower','flow','entry','recharge','drain','plants')
 
 
 class Integrated(Catchment):
     density_model = True
+    strategies = ()
 
-    def __init__(self, *args, planted=True, **kwargs):
+    def __init__(self, *args, planted=True, strategies=('fast',), **kwargs):
         super().__init__(*args, **kwargs)
         if planted:
-            self.plants = density.establish(self.z.shape)
+            self.strategies = tuple(strategies)
+            self.plants = density.establish(self.z.shape, self.strategies)
 
     def branch(self):
         return deepcopy(self)
@@ -36,11 +38,16 @@ class Integrated(Catchment):
     @classmethod
     def load(cls, path):
         with np.load(path,allow_pickle=False) as data:
-            if str(data['revision']) != REVISION:
+            if str(data['revision']) not in (REVISION, 'density-catchment-1'):
                 raise ValueError('Unsupported catchment checkpoint')
             meta = json.loads(str(data['metadata']))
             n = len(data['z'])
-            w = cls(n=n,planted='plants' in data)
+            planted = 'plants' in data
+            if planted:
+                if str(data['revision']) == 'density-catchment-1':
+                    meta['strategies'] = ['fast']
+                meta['strategies'] = tuple(meta['strategies'])
+            w = cls(n=n,planted=planted,strategies=meta.get('strategies', ()))
             if set(meta) != set(vars(w))-set(FIELDS):
                 raise ValueError('Incomplete catchment state')
             for key in FIELDS:

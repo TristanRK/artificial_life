@@ -167,3 +167,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2D.1
 
 [Plant and water exchange](landscape/seasonal/Integrated.md) · Headless continuous vegetation consumes actual soil water. H04 remains the lab reference. Keep the weak seasonal control visible in Phase 2D.2.
+
+## 2026-12-22 · Phase 2D.2
+
+[Seasonal competition](landscape/seasonal/SeasonalCompetition.md) · Mixed catchments are available headlessly. Next distinguish local dormant recovery from recolonisation in 2D.3. Preserve the fast-only control.

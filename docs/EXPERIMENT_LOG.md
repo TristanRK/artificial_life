@@ -289,3 +289,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2D.1
 
 [Plant and water exchange](landscape/seasonal/Integrated.md) · Median peak shoots declined from 175.2 to 8.13 g/m² in the seasonal control. Equal wet-season doses gave 0.0152 g/m² in year two. Daily surplus gave 248.2 g/m².
+
+## 2026-12-22 · Phase 2D.2
+
+[Seasonal competition](landscape/seasonal/SeasonalCompetition.md) · Saver dominated the mixed seasonal valley. With matched year-one states, deeper uptake raised median fast peak shoots from 7.95 to 65.15 g/m². The activation cue alone gave 8.03.

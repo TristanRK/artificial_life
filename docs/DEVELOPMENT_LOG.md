@@ -232,3 +232,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2D.1
 
 [Plant and water exchange](landscape/seasonal/Integrated.md) · Added continuous plant exchange, versioned checkpoints and paired rain experiments. All 206 tests passed including legacy, bare and resumed runs.
+
+## 2026-12-22 · Phase 2D.2
+
+[Seasonal competition](landscape/seasonal/SeasonalCompetition.md) · Added simultaneous two-layer competition, strategy-aware checkpoints and matched root controls. All 212 tests passed and 132 fast-only season ends reproduced exactly.
