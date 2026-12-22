@@ -18,7 +18,7 @@ The control recovered from 1e−8 g/m² shoots alone in 319 wet days. Wet growth
 
 ## Maintenance and external arrival
 
-The [maintenance sweep](dormancy.csv) starts with 1 g/m² buds and 0–2 g/m² reserves. At one unit of reserves the days to reach 1 g/m² shoots within 90 wet days are
+The [maintenance sweep](viability_maintenance.csv) starts with 1 g/m² buds and 0–2 g/m² reserves. At one unit of reserves the days to reach 1 g/m² shoots within 90 wet days are
 
 | Maintenance per unit buds per day | No drought | 28 dry days | 56 dry days | 112 dry days |
 |---|---:|---:|---:|---:|
@@ -40,4 +40,4 @@ Next relate biomass density to occupied area and discrete viable buds, test spat
 
 ## Reproduction
 
-Run `python3 -m landscape.viability_grid`, `python3 -m landscape.dormancy`, `python3 -m landscape.viability`, `python3 -m landscape.viability_plot` and `python3 -m unittest discover -s tests` from the repository root.
+Run `python3 -m landscape.viability_grid`, `python3 -m landscape.viability_maintenance`, `python3 -m landscape.viability`, `python3 -m landscape.viability_plot` and `python3 -m unittest discover -s tests` from the repository root.
