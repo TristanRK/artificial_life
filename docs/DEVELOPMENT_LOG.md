@@ -160,3 +160,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.5o
 
 [Stillwater validation](landscape/seasonal/SiteValidation.md) failed the deep persistence criterion in 2020. Missing May 1 measurements limited 2024 to an exploratory replay. Keep application defaults unchanged.
+
+## 2026-12-22 · Phase 2C.5p
+
+[Deep water deficit audit](landscape/seasonal/Deficit.md) attributes most baseline loss to uptake. Even with all roots disabled, net upward transfer and drainage remove 100.61 mm. Examine evaporation and surface drying next. Defaults unchanged.

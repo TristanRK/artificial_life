@@ -16,8 +16,12 @@ class Rules:
 
     # Maximum extraction in mm/day at full cover. None retains H04.
     extraction: float | None = None
+    # Experimental fractions of allocated shallow and deep water actually taken.
+    uptake_scale: tuple[float, float] = (1., 1.)
 
     def __post_init__(self):
+        if len(self.uptake_scale)!=2 or not all(0 <= x <= 1 for x in self.uptake_scale):
+            raise ValueError('Invalid uptake fractions')
         if self.extraction is not None and not (0 <= self.extraction < np.inf):
             raise ValueError('Invalid extraction capacity')
         if not (0 <= self.compensation <= 1 and 0 <= self.mortality <= 10
@@ -113,6 +117,10 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
         bottom = np.minimum(lower, bottom + extra_v)
         shallow += to_upper
         deep += to_lower
+    if rules.uptake_scale != (1., 1.):
+        a,b = rules.uptake_scale
+        top,shallow = top*a,shallow*a
+        bottom,deep = bottom*b,deep*b
     if rules.plants_first:
         evap = np.minimum(upper - top, potential)
     if water_observer is not None:

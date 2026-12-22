@@ -17,6 +17,7 @@ class Profile:
         self.seconds = seconds
         self.water = None
         self.inflow = self.outflow = 0.
+        self.up = self.down = 0.
 
     def columns(self,world):
         return Stack(world,self)
@@ -70,13 +71,15 @@ class Stack(Retention):
                 x[i] -= q
                 x[i+1] += q
                 if i==0:
+                    p.up += max(0,-q)
+                    p.down += max(0,q)
                     self.recharge[0,0] += q
         p.water = x[1:]
         self.upper.fill(x[0])
         self.lower.fill(sum(p.water))
 
 
-def replay(job, *, data=None, trace=None, spring=False):
+def replay(job, *, data=None, trace=None, spring=False, experiment=None):
     year,deep,count,boundary,warm,seconds = job
     if data is None:
         data = read('stillwater.csv' if year==2022 else f'stillwater_{year}.csv')
@@ -94,8 +97,11 @@ def replay(job, *, data=None, trace=None, spring=False):
     def step(r):
         u,v = w.upper.item(),w.lower.item()
         w.configure(dict(demand=float(r['demand_mm'])))
-        w.step(pulse=float(r['rain_mm']),sheet=Sheet(cell_m=8),storm=Storm(3600),physics=p)
+        options = {} if experiment is None else dict(rules=experiment.rules(u,v))
+        w.step(pulse=float(r['rain_mm']),sheet=Sheet(cell_m=8),storm=Storm(3600),physics=p,**options)
         f = w.history[-1]
+        if experiment is not None:
+            experiment.record(r,w,p,u,v,f)
         du = f['entry']-f['recharge']-f['evaporation']-f['shallow_uptake']
         dv = f['recharge']-f['drainage']-f['deep_uptake']
         if max(abs(w.residual()),abs(w.upper.item()-u-du),abs(w.lower.item()-v-dv))>1e-7:
