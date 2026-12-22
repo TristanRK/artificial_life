@@ -228,3 +228,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.6e
 
 [Spatial representation](landscape/seasonal/SpatialRepresentation.md) · Added the spatial comparison, overlap mapping, deterministic control, figure and five tests. All 199 tests passed. Application defaults unchanged.
+
+## 2026-12-22 · Phase 2D.1
+
+[Plant and water exchange](landscape/seasonal/Integrated.md) · Added continuous plant exchange, versioned checkpoints and paired rain experiments. All 206 tests passed including legacy, bare and resumed runs.

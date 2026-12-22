@@ -87,6 +87,8 @@ def terrain(n, kind, seed):
 
 
 class Catchment:
+    density_model = False
+
     def __init__(self, kind='valley', seed=0, n=128, soil='mixed'):
         if type(seed) is not int or not 0<=seed<=999999:
             raise ValueError('Seed must be an integer from 0 to 999999')
@@ -144,6 +146,10 @@ class Catchment:
     def step(self, pulse=0., steps=96, *, rules=plants.DEFAULT, plant_steps=1, routes=1, sheet=None, storm=None, record=None,
              physics=None, strategy=None, budget=None, deep_shade=True,
              deep_uptake=True, water_observer=None):
+        if self.density_model and self.plants is not None and (
+                plant_steps != 1 or rules is not plants.DEFAULT or strategy is not None
+                or budget is not None or not deep_shade or not deep_uptake or water_observer is not None):
+            raise ValueError('H04 plant overrides do not apply to the daily density model')
         columns = None
         if physics is not None:
             if storm is None:
@@ -191,6 +197,12 @@ class Catchment:
             evap = np.minimum(u,.3*demand)
             top = np.minimum(u-evap,.7*demand*s['share'])
             bottom = np.minimum(v,.7*demand*(1-s['share']))
+            u -= evap
+            u -= top
+            v -= bottom
+        elif self.density_model:
+            from .density import advance
+            next_plants, evap, top, bottom, metrics = advance(self.plants, u, v, demand, canopy)
             u -= evap
             u -= top
             v -= bottom

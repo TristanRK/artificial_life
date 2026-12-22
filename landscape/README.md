@@ -53,3 +53,8 @@ means, extrema, biomass spatial SD, accepted substeps, integrated fluxes
 per unit area, maximum absolute step residuals and signed cumulative
 residuals. Save files include the algorithm revision. Use the same build
 and hardware for exact replay. Only the flat periodic model is implemented.
+
+## Headless seasonal plant and water exchange
+
+See [Phase 2D.1](../docs/landscape/seasonal/Integrated.md) for the opt-in
+continuous plant model, checkpoint example and paired rain exclusion results.
