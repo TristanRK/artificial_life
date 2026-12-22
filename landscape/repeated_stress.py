@@ -40,9 +40,11 @@ def designs():
         yield a,b,roots,start
 
 
-def simulate(job, *, burn=BURN, cycles=CYCLES):
+def simulate(job, *, burn=BURN, cycles=CYCLES, audit=None):
     regime,recovery,supply = job
     configs = list(designs())
+    if audit is not None:
+        configs = audit.design(configs)
     n = len(configs)
     types = np.array([[a,b] for a,b,_,_ in configs]).T[:,:,None]
     roots = np.array([ROOTS[k] for _,_,k,_ in configs]).T[:,:,None]
@@ -69,6 +71,8 @@ def simulate(job, *, burn=BURN, cycles=CYCLES):
         if (np.any(e+t>upper+1e-9) or np.any(b>lower+1e-9) or
                 np.any(e+t+b>4+1e-9) or not np.isfinite(before).all()):
             raise ArithmeticError('Invalid column')
+        if audit is not None:
+            audit.filter(plants)
         spend[:] += response.cost
         exhausted[:] |= response.empty
         low[:] |= plants[1]<1e-9
@@ -77,11 +81,13 @@ def simulate(job, *, burn=BURN, cycles=CYCLES):
     for _ in range(14):
         step(SUPPLY['full'])
     for cycle in range(-burn,cycles):
+        if audit is not None:
+            audit.observe(cycle,plants)
         if cycle==0:
             # Replace a fraction of the resident with an equal mass of the
             # entrant in the resident's pool proportions and stress state.
             for j,s in enumerate(share):
-                if s in (.5,1.):
+                if s in (.5,1.) or (audit is not None and not audit.allowed[j]):
                     continue
                 stock = plants[:3,:,j,0].sum(axis=1)
                 plants[:3,:,j,0] = stock[:,None]*np.array([s,1-s])
@@ -102,6 +108,8 @@ def simulate(job, *, burn=BURN, cycles=CYCLES):
             step(SUPPLY[supply])
             recovered[(plants[0]>=old)&(recovered<0)] = i
 
+        if audit is not None:
+            continue
         for j,(a,b,k,s) in enumerate(configs):
             if cycle<0 and s!=1:
                 continue
@@ -112,6 +120,8 @@ def simulate(job, *, burn=BURN, cycles=CYCLES):
                     shoots=plants[0,g,j,0],reserve=plants[1,g,j,0],buds=plants[2,g,j,0],
                     spent=spend[g,j,0],depleted=int(exhausted[g,j,0]),empty_close=int(low[g,j,0]),bud_loss=int(empty_buds[g,j,0]),
                     recovered=int(recovered[g,j,0]) if old[g,j,0]>0 else -1))
+    if audit is not None:
+        audit.observe(cycles,plants)
     return history
 
 

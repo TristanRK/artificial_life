@@ -184,3 +184,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.5u
 
 [Repeated drought](landscape/seasonal/RepeatedStress.md) reveals recurring reserve depletion and sensitivity of rare-entry results to resident viability. Keep defaults. Investigate tiny dormant pools and extinction before drawing coexistence conclusions.
+
+## 2026-12-22 · Phase 2C.5v
+
+[Viability and dormancy](landscape/seasonal/Viability.md) shows tiny living pools can recover under the existing rule. None of 234 eligible reciprocal checks per policy passed. Keep defaults while investigating viable bud counts and occupied area.
