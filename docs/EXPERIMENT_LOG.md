@@ -257,3 +257,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.5y
 
 [Spatial patch network](landscape/seasonal/PatchNetwork.md) separates dormant recovery from recolonisation after forced retreat. Both coarse supply maps lose the corridor. Keep application defaults unchanged.
+
+## 2026-12-22 · Phase 2C.5z
+
+[Corridor resilience](landscape/seasonal/CorridorResilience.md) · Only the continuous strip reconnected during partial watering under either root treatment. At 50 cm strip and water grid width, two offsets succeeded for all seeds and two failed for all seeds.

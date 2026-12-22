@@ -200,3 +200,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.5y
 
 [Spatial patch network](landscape/seasonal/PatchNetwork.md) separates dormant recovery from recolonisation after forced retreat. Both coarse supply maps lose the corridor. Keep application defaults unchanged.
+
+## 2026-12-22 · Phase 2C.5z
+
+[Corridor resilience](landscape/seasonal/CorridorResilience.md) · Added paired arrival controls, repeated droughts, root allocation treatments, equal-budget restoration layouts and grid shifts. All 172 tests passed.
