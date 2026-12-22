@@ -127,3 +127,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.5w
 
 [Population scale](landscape/seasonal/PopulationScale.md) compares fractional, individual and counted bud survival and shows sensitivity to occupied area. Keep defaults and test a complete bud cycle next. Restored the original Valley dormancy module and data, separating the 2C.5v maintenance sweep.
+
+## 2026-12-22 · Phase 2C.5x
+
+[Hybrid plant cycle](landscape/seasonal/HybridCycle.md) connects bud construction, dormancy, activation, extinction and physical expansion. Coarse environmental grids can hide wet refuges. Keep application defaults and investigate spatial access and contraction.
