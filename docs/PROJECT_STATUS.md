@@ -131,3 +131,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.5x
 
 [Hybrid plant cycle](landscape/seasonal/HybridCycle.md) connects bud construction, dormancy, activation, extinction and physical expansion. Coarse environmental grids can hide wet refuges. Keep application defaults and investigate spatial access and contraction.
+
+## 2026-12-22 · Phase 2C.5y
+
+[Spatial patch network](landscape/seasonal/PatchNetwork.md) separates dormant recovery from recolonisation after forced retreat. Both coarse supply maps lose the corridor. Keep application defaults unchanged.

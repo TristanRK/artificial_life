@@ -53,7 +53,7 @@ class Patches:
         self.litter[empty] += self.reserve[empty]+self.developing[empty]
         self.reserve[empty] = self.developing[empty] = self.area[empty] = 0.
 
-    def step(self,upper,lower,demand=4.):
+    def step(self,upper,lower,demand=4.,*,root_allocator=None):
         """Daily accessible water depths (mm). No carryover of unused supply."""
         c = self.cfg
         rule = c.rules
@@ -62,11 +62,17 @@ class Patches:
         density = np.divide(self.shoot,self.area,out=np.zeros_like(self.area),where=self.area>0)
         request = .8*demand*(1-np.exp(-density/100))
         evap = np.minimum(upper,demand-request)
-        top = np.minimum(upper-evap,.85*request)
-        bottom = np.minimum(lower,.15*request)
+        if root_allocator is None:
+            top = np.minimum(upper-evap,.85*request)
+            bottom = np.minimum(lower,.15*request)
+        else:
+            top,bottom = root_allocator(upper-evap,lower,request)
         uptake = top+bottom
         stress = np.clip(1-uptake/np.maximum(request,1e-30),0,1)
-        wet = .85*(upper-evap-top)+.15*(lower-bottom)>2
+        if root_allocator is None:
+            wet = .85*(upper-evap-top)+.15*(lower-bottom)>2
+        else:
+            wet = .85*root_allocator.upper+.15*root_allocator.lower>2
         growth = rule.efficiency*uptake*self.area*np.maximum(0,1-density/rule.capacity)
         loss = self.shoot*(.008+rule.stress_loss*stress)*rule.mortality
 
