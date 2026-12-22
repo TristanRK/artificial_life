@@ -1,0 +1,140 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+(async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1360, height: 1000 },
+    });
+    const errors = [];
+    page.setDefaultTimeout(10000);
+    page.on("pageerror", (err) => errors.push(err.message));
+    const button = (name) => page.getByRole("button", { name, exact: true });
+    const click = (name) => button(name).click();
+    const ready = () =>
+      page.waitForFunction(
+        () =>
+          !document.querySelector(".eco-actions fieldset")?.disabled &&
+          document.querySelector(".eco-actions fieldset"),
+      );
+    const hit = async (name) => {
+      await click(name);
+      await ready();
+    };
+    const maps = page.locator(".eco-map canvas");
+    const totals = () =>
+      page
+        .locator(".eco-stats tbody tr")
+        .first()
+        .locator("td")
+        .allTextContents();
+    await page.goto("http://127.0.0.1:8740/#ecosystem");
+    await ready();
+    await page.screenshot({ path: "/private/tmp/ecolab.png", fullPage: true });
+    const initial = await totals();
+    assert.equal(initial[1], initial[2]);
+    const rect = await maps.first().boundingBox();
+    const drag = async () => {
+      await page.mouse.move(
+        rect.x + rect.width * 0.36,
+        rect.y + rect.height * 0.36,
+      );
+      await page.mouse.down();
+      await page.mouse.move(
+        rect.x + rect.width * 0.62,
+        rect.y + rect.height * 0.62,
+        { steps: 8 },
+      );
+      await page.mouse.up();
+      await ready();
+    };
+    await click("Barrier");
+    await drag();
+    await button("Remove barrier").waitFor();
+    await click("Clear");
+    await drag();
+    await page.getByText(/Cleared .* cells/).waitFor();
+    const cleared = await totals();
+    assert(+cleared[1] < +initial[1]);
+    assert.equal(cleared[2], initial[2]);
+    await hit("Start drought");
+    await page.getByText("730 dry days left").waitFor();
+    await page.getByLabel("Dispersal", { exact: true }).selectOption("seeds");
+    await ready();
+    await hit("Save pair");
+    await page.getByText(/^Saved Day/).waitFor();
+    await hit("+30d");
+    const later = await totals();
+    await page.getByText("700 dry days left").waitFor();
+    await hit("Remove barrier");
+    await hit("Resume rain");
+    await hit("Restore");
+    await page.getByText("Restored both landscapes").waitFor();
+    assert.deepEqual(await totals(), cleared);
+    await button("Remove barrier").waitFor();
+    assert.equal(
+      await page.getByLabel("Dispersal", { exact: true }).inputValue(),
+      "seeds",
+    );
+    await hit("+30d");
+    assert.deepEqual(await totals(), later);
+    for (const k of [
+      "composition",
+      "reserve",
+      "buds",
+      "litter",
+      "elevation",
+      "soil",
+      "upper",
+      "lower",
+      "water",
+      "fast",
+      "saver",
+      "total",
+    ])
+      await page.getByLabel("Map layer").selectOption(k);
+    await page.getByLabel("History metric").selectOption("Uptake");
+    await click("Play");
+    await page.waitForTimeout(550);
+    await hit("Pause");
+    await click("New world");
+    await page.getByLabel("Grid", { exact: true }).selectOption("24");
+    await page.getByLabel("Start", { exact: true }).selectOption("0");
+    await hit("Create pair");
+    await page.getByText(/Day 0 · Paired/).waitFor();
+    await hit("+365d");
+    await page.getByText(/Day 365 · Paired/).waitFor();
+    page.once("dialog", (d) => d.accept());
+    await hit("Replace control");
+    await page.getByText(/Paired at day 365/).waitFor();
+    await hit("Clear central 4 × 4");
+    assert.equal(
+      await page
+        .locator(".eco-centre tbody tr")
+        .first()
+        .locator("td")
+        .nth(1)
+        .innerText(),
+      "0",
+    );
+    await hit("Wet end");
+    await page.getByText(/Day 545 · Paired/).waitFor();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({
+      path: "/private/tmp/ecophone.png",
+      fullPage: true,
+    });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    assert.deepEqual(errors, []);
+    console.log("Ecosystem browser checks passed", initial, cleared, later);
+  } finally {
+    await browser.close();
+  }
+})().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

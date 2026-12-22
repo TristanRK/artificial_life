@@ -8,7 +8,7 @@ if curl -fs "$url/" | grep -q 'Living Landscape'; then
     exit 0
 fi
 make -C landscape
-if [[ ! -f lab/biology/index.html || lab/valley.tsx -nt lab/biology/index.html || lab/main.tsx -nt lab/biology/index.html || lab/valley.css -nt lab/biology/index.html ]]; then
+if [[ lab/ecosystem.tsx -nt lab/biology/index.html || lab/ecosystem.css -nt lab/biology/index.html || ! -f lab/biology/index.html || lab/valley.tsx -nt lab/biology/index.html || lab/main.tsx -nt lab/biology/index.html || lab/valley.css -nt lab/biology/index.html ]]; then
     (cd lab && npm ci && npm run build)
 fi
 (

@@ -435,3 +435,7 @@ section p {
     font-size: 11px;
   }
 }
+
+header .brand {
+  flex-wrap: wrap;
+}

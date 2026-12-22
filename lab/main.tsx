@@ -1,3 +1,4 @@
+import { Ecosystem } from "./ecosystem";
 import { Valley } from "./valley";
 import { Water } from "./water";
 import { useMemo, useEffect, useRef, useState } from "react";
@@ -257,6 +258,7 @@ function App() {
             <Mountain size={23} />
           </span>
           Artificial Life
+          <a href="/#ecosystem" target="_blank" rel="noopener">Ecosystem ↗</a>
           <a href="/#valley" target="_blank" rel="noopener">Soil &amp; plants ↗</a>
           <a href="/#water" target="_blank" rel="noopener">
             Water &amp; terrain ↗
@@ -694,5 +696,5 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  location.hash === "#valley" ? <Valley /> : location.hash === "#water" ? <Water /> : <App />,
+  location.hash === "#ecosystem" ? <Ecosystem /> : location.hash === "#valley" ? <Valley /> : location.hash === "#water" ? <Water /> : <App />,
 );

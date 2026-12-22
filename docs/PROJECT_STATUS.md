@@ -175,3 +175,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2D.3
 
 [Spatial recovery](landscape/seasonal/Recolonisation.md) · Headless recovery experiments complete. Next expose paired clearance and drought branches, active coverage and shoot biomass in the interactive lab.
+
+## 2026-12-22 · Phase 2D.4
+
+[Ecosystem lab](landscape/seasonal/EcosystemLab.md) · Open the paired ecosystem view at /#ecosystem. Next benchmark integrated performance and validate replay across grid sizes in 2D.5.

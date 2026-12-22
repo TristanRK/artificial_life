@@ -4,6 +4,12 @@ On the development Mac double-click **Living Landscape.command** in the
 repository root. The app runs at http://127.0.0.1:8740. Keep the server
 running while experimenting. Stop a launcher-started server with Ctrl+C.
 
+## Ecosystem lab
+
+[Open paired seasonal landscapes](http://127.0.0.1:8740/#ecosystem) or choose
+**Ecosystem** from the pilot. See the [interactive guide](../docs/landscape/seasonal/EcosystemLab.md)
+to reproduce the cleared plot and two failed wet seasons.
+
 ## First experiment
 
 1. The initial world is the seed 0 full-feedback pilot at day 365.

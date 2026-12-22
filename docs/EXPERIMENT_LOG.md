@@ -297,3 +297,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2D.3
 
 [Spatial recovery](landscape/seasonal/Recolonisation.md) · Across six weather sequences, both routes restored saver shoots to all 96 cleared cells in year six. Fast shoots exceeded the threshold in only one. The paid barrier prevented all return after clearance.
+
+## 2026-12-22 · Phase 2D.4
+
+[Ecosystem lab](landscape/seasonal/EcosystemLab.md) · The interactive view can reproduce the 12 × 12 clearance protocol and matched two-season rain exclusion. Larger grids change movement range relative to the domain.

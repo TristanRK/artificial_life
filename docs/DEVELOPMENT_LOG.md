@@ -240,3 +240,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2D.3
 
 [Spatial recovery](landscape/seasonal/Recolonisation.md) · Added opt-in runners, seed dispersal, arrival barriers, costs and version 3 checkpoints. All 218 tests passed. Existing movement defaults remain off.
+
+## 2026-12-22 · Phase 2D.4
+
+[Ecosystem lab](landscape/seasonal/EcosystemLab.md) · Added paired ecosystem sessions, map brushes, seasonal controls, checkpoint pairs and graphs. All 221 Python tests, production build, ecosystem and pilot browser tests passed.

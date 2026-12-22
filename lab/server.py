@@ -205,22 +205,25 @@ async def live(ws:WebSocket):
         pass
 
 
+@app.websocket('/ecosystem')
 @app.websocket('/valley')
 async def valley(ws:WebSocket):
     from .valley import ValleyLab
+    from .ecosystem import EcosystemLab
     if ws.headers.get('origin') != 'http://'+ws.headers.get('host',''):
         return await ws.close()
     await ws.accept()
     try:
-        model = await asyncio.to_thread(ValleyLab)
+        model = await asyncio.to_thread(EcosystemLab if ws.url.path=='/ecosystem' else ValleyLab)
         await ws.send_json(model.frame())
         while True:
             msg = await ws.receive_json()
             try:
                 await ws.send_json(await asyncio.to_thread(model.handle, msg))
-            except (ValueError, KeyError, ArithmeticError) as exc:
+            except (ValueError, KeyError, ArithmeticError, TypeError, OSError) as exc:
                 await ws.send_json(dict(error=str(exc)))
-                return
+                if ws.url.path=='/valley':
+                    return
     except WebSocketDisconnect:
         pass
 
