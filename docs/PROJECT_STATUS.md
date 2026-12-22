@@ -139,3 +139,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.5z
 
 [Corridor resilience](landscape/seasonal/CorridorResilience.md) · Dormant buds restored short drought gaps. Long droughts required arrivals. Grid alignment changed apparent width thresholds. Application defaults remain unchanged.
+
+## 2026-12-22 · Phase 2C.6
+
+[Two-species competition](landscape/seasonal/Competition.md) · Both strategies gained from distributed rarity in the mosaic. Investigate the identical-trait rarity effect before claiming coexistence.

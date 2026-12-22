@@ -261,3 +261,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.5z
 
 [Corridor resilience](landscape/seasonal/CorridorResilience.md) · Only the continuous strip reconnected during partial watering under either root treatment. At 50 cm strip and water grid width, two offsets succeeded for all seeds and two failed for all seeds.
+
+## 2026-12-22 · Phase 2C.6
+
+[Two-species competition](landscape/seasonal/Competition.md) · Across 168 trials, wet mixtures favoured fast growth. Mosaic outcomes depended on founder distribution. Identical traits still showed a rarity disadvantage.

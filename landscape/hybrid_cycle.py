@@ -14,11 +14,12 @@ class Config:
     extent: float = 4.     # m, enclosing square
     minimum: float = .01   # g, minimum active shoot
     rules: Rules = Rules()
+    storage: float = .2
 
     def __post_init__(self):
         if not (0<self.minimum<=self.unit+self.activation and self.unit>0
                 and self.activation>0 and 0<=self.hazard<=1 and 0<=self.recruit<=1
-                and self.speed>=0 and self.extent>0):
+                and 0<=self.storage<=.95 and self.speed>=0 and self.extent>0):
             raise ValueError('Invalid patch parameters')
 
 
@@ -53,27 +54,35 @@ class Patches:
         self.litter[empty] += self.reserve[empty]+self.developing[empty]
         self.reserve[empty] = self.developing[empty] = self.area[empty] = 0.
 
-    def step(self,upper,lower,demand=4.,*,root_allocator=None):
+    def step(self,upper,lower,demand=4.,*,root_allocator=None, community=None):
         """Daily accessible water depths (mm). No carryover of unused supply."""
         c = self.cfg
         rule = c.rules
         old = self.mass()
         old_area = self.area.copy()
         density = np.divide(self.shoot,self.area,out=np.zeros_like(self.area),where=self.area>0)
-        request = .8*demand*(1-np.exp(-density/100))
-        evap = np.minimum(upper,demand-request)
-        if root_allocator is None:
-            top = np.minimum(upper-evap,.85*request)
-            bottom = np.minimum(lower,.15*request)
+        if community is not None:
+            if root_allocator is not None:
+                raise ValueError('Community has already allocated water')
+            request, uptake, evap, wet, canopy = community
+            if np.any(uptake>request+1e-10) or np.any(uptake<0):
+                raise ArithmeticError('Invalid community uptake')
         else:
-            top,bottom = root_allocator(upper-evap,lower,request)
-        uptake = top+bottom
+            canopy = density
+            request = .8*demand*(1-np.exp(-density/100))
+            evap = np.minimum(upper,demand-request)
+            if root_allocator is None:
+                top = np.minimum(upper-evap,.85*request)
+                bottom = np.minimum(lower,.15*request)
+            else:
+                top,bottom = root_allocator(upper-evap,lower,request)
+            uptake = top+bottom
+            if root_allocator is None:
+                wet = .85*(upper-evap-top)+.15*(lower-bottom)>2
+            else:
+                wet = .85*root_allocator.upper+.15*root_allocator.lower>2
         stress = np.clip(1-uptake/np.maximum(request,1e-30),0,1)
-        if root_allocator is None:
-            wet = .85*(upper-evap-top)+.15*(lower-bottom)>2
-        else:
-            wet = .85*root_allocator.upper+.15*root_allocator.lower>2
-        growth = rule.efficiency*uptake*self.area*np.maximum(0,1-density/rule.capacity)
+        growth = rule.efficiency*uptake*self.area*np.maximum(0,1-canopy/rule.capacity)
         loss = self.shoot*(.008+rule.stress_loss*stress)*rule.mortality
 
         # Old buds must pay upkeep before new growth is credited.
@@ -88,7 +97,7 @@ class Patches:
         recruits = np.minimum(willing,np.floor(self.reserve/c.activation+1e-12).astype(np.int64))
         self.reserve = np.maximum(0.,self.reserve-recruits*c.activation)
         self.buds -= recruits
-        bank = np.minimum(.2*growth,np.maximum(0.,50*self.area-self.reserve))
+        bank = np.minimum(c.storage*growth,np.maximum(0.,50*self.area-self.reserve))
         investment = np.minimum(.05*growth,np.maximum(0.,5*self.area-self.buds*c.unit-self.developing))
         formed,self.developing = self.units(self.developing+investment)
         self.buds += formed

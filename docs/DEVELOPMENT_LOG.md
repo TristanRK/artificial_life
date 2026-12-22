@@ -204,3 +204,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.5z
 
 [Corridor resilience](landscape/seasonal/CorridorResilience.md) · Added paired arrival controls, repeated droughts, root allocation treatments, equal-budget restoration layouts and grid shifts. All 172 tests passed.
+
+## 2026-12-22 · Phase 2C.6
+
+[Two-species competition](landscape/seasonal/Competition.md) · Added optional shared canopy and water inputs to hybrid patches, two strategy experiments and four regression tests. Application defaults remain unchanged.
