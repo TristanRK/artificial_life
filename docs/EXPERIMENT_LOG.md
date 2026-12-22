@@ -277,3 +277,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.6c
 
 [Bud resolution](landscape/seasonal/BudResolution.md) · Both strategies persisted in all 108 mosaic trials. Maintaining all bud tissue reduced label bias. Long drought recovery depended strongly on bud size.
+
+## 2026-12-22 · Phase 2C.6d
+
+[Population identity](landscape/seasonal/PopulationIdentity.md) · Separate rare plants lost all completed 20 mg buds before drought despite retaining shoots. Passive labels preserved the underlying trajectory.

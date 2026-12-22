@@ -220,3 +220,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.6c
 
 [Bud resolution](landscape/seasonal/BudResolution.md) · Added opt-in developing-tissue upkeep, demographic sensitivity trials and five tests. All 190 tests passed.
+
+## 2026-12-22 · Phase 2C.6d
+
+[Population identity](landscape/seasonal/PopulationIdentity.md) · Added matched starting bud partitions and daily checks of pooled versus unlabelled state. All 194 tests passed.

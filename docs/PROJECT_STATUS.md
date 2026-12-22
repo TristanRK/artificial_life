@@ -155,3 +155,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.6c
 
 [Bud resolution](landscape/seasonal/BudResolution.md) · Retain current defaults. Test a pooled bud bank with passive labels before adopting new demographic rules.
+
+## 2026-12-22 · Phase 2C.6d
+
+[Population identity](landscape/seasonal/PopulationIdentity.md) · Use passive labels for within-population tracking. Test site area sensitivity before adopting demographic defaults.
