@@ -20,6 +20,8 @@ class Rules:
     uptake_scale: tuple[float, float] = (1., 1.)
 
     stress_loss: float = .045
+    # Optional single-history response, owned by the experiment.
+    drought: object | None = None
 
     def water_demand(self, upper, demand, shade, canopy):
         return demand * (1 - .8 * shade), .8 * demand * canopy
@@ -95,6 +97,8 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     requests = transpiration * shoot / np.maximum(shoot.sum(axis=0), 1e-30)
     if not deep_uptake:
         requests[1] = 0
+    if rules.drought is not None:
+        requests = rules.drought.regulate(requests, dt)
     primary_u = requests * uptake_roots
     primary_v = requests * (1 - uptake_roots)
     if rules.extraction is not None:
@@ -155,8 +159,12 @@ def advance(plants, upper, lower, demand, canopy, *, uptake_roots=None,
     growth = rules.efficiency * uptake * np.maximum(0, 1 - shoot.sum(axis=0) / rules.capacity)
     bank = np.minimum(storage * growth, np.maximum(0, 50 - reserve))
     buds = np.minimum(.05 * growth, np.maximum(0, 5 - dormant))
-    loss = shoot * (.008 + rules.stress_loss * stress) * rules.mortality * dt
     respiration = np.minimum(reserve - regrowth, upkeep * dt * dormant)
+    if rules.drought is not None:
+        stress, cost = rules.drought.respond(requests, stress, shoot,
+                                             reserve - regrowth - respiration, rules)
+        respiration = respiration + cost
+    loss = shoot * (.008 + rules.stress_loss * stress) * rules.mortality * dt
     death = np.where(reserve <= regrowth + respiration, dormant, 0)
     shoot = shoot - loss + regrowth + growth - bank - buds
     reserve = reserve - regrowth - respiration + bank
