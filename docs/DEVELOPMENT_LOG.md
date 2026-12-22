@@ -208,3 +208,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.6
 
 [Two-species competition](landscape/seasonal/Competition.md) · Added optional shared canopy and water inputs to hybrid patches, two strategy experiments and four regression tests. Application defaults remain unchanged.
+
+## 2026-12-22 · Phase 2C.6a
+
+[Rarity and resident history](landscape/seasonal/Rarity.md) · Added disconnected replicate networks, reciprocal introductions and configurable bud allocation. All 181 tests passed.

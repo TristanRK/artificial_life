@@ -265,3 +265,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.6
 
 [Two-species competition](landscape/seasonal/Competition.md) · Across 168 trials, wet mixtures favoured fast growth. Mosaic outcomes depended on founder distribution. Identical traits still showed a rarity disadvantage.
+
+## 2026-12-22 · Phase 2C.6a
+
+[Rarity and resident history](landscape/seasonal/Rarity.md) · Both arrivals persisted for 30 cycles in the mosaic. Uniform watering favoured fast plants. Splitting identical plants doubled stored reserves at equal shares.

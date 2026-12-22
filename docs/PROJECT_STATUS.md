@@ -143,3 +143,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.6
 
 [Two-species competition](landscape/seasonal/Competition.md) · Both strategies gained from distributed rarity in the mosaic. Investigate the identical-trait rarity effect before claiming coexistence.
+
+## 2026-12-22 · Phase 2C.6a
+
+[Rarity and resident history](landscape/seasonal/Rarity.md) · Test storage limits tied to physical plant size before interpreting diversity effects.

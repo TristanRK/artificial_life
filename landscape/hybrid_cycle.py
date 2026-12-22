@@ -15,11 +15,13 @@ class Config:
     minimum: float = .01   # g, minimum active shoot
     rules: Rules = Rules()
     storage: float = .2
+    bud_fraction: float = .05
 
     def __post_init__(self):
         if not (0<self.minimum<=self.unit+self.activation and self.unit>0
                 and self.activation>0 and 0<=self.hazard<=1 and 0<=self.recruit<=1
-                and 0<=self.storage<=.95 and self.speed>=0 and self.extent>0):
+                and 0<=self.storage<=.95 and 0<=self.bud_fraction
+                and self.storage+self.bud_fraction<=1 and self.speed>=0 and self.extent>0):
             raise ValueError('Invalid patch parameters')
 
 
@@ -98,7 +100,7 @@ class Patches:
         self.reserve = np.maximum(0.,self.reserve-recruits*c.activation)
         self.buds -= recruits
         bank = np.minimum(c.storage*growth,np.maximum(0.,50*self.area-self.reserve))
-        investment = np.minimum(.05*growth,np.maximum(0.,5*self.area-self.buds*c.unit-self.developing))
+        investment = np.minimum(c.bud_fraction*growth,np.maximum(0.,5*self.area-self.buds*c.unit-self.developing))
         formed,self.developing = self.units(self.developing+investment)
         self.buds += formed
         self.reserve += bank
