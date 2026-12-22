@@ -236,3 +236,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2D.2
 
 [Seasonal competition](landscape/seasonal/SeasonalCompetition.md) · Added simultaneous two-layer competition, strategy-aware checkpoints and matched root controls. All 212 tests passed and 132 fast-only season ends reproduced exactly.
+
+## 2026-12-22 · Phase 2D.3
+
+[Spatial recovery](landscape/seasonal/Recolonisation.md) · Added opt-in runners, seed dispersal, arrival barriers, costs and version 3 checkpoints. All 218 tests passed. Existing movement defaults remain off.

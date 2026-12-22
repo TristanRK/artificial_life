@@ -1,24 +1,66 @@
-"""Headless 2D.2 seasonal catchment with continuous vegetation."""
+"""Headless 2D.3 seasonal catchment with continuous vegetation."""
 from copy import deepcopy
 from pathlib import Path
 import json
 import numpy as np
 from .hydrology import Catchment, PROFILES
-from . import density
+from . import density, recolonisation
 
-REVISION = 'density-catchment-2'
+REVISION = 'density-catchment-3'
 FIELDS = ('z','soil','surface','upper','lower','flow','entry','recharge','drain','plants')
 
 
 class Integrated(Catchment):
     density_model = True
     strategies = ()
+    movement = 'off'
+    barrier = None
 
-    def __init__(self, *args, planted=True, strategies=('fast',), **kwargs):
+    def __init__(self, *args, planted=True, strategies=('fast',), movement='off', **kwargs):
         super().__init__(*args, **kwargs)
+        if movement != 'off':
+            if not planted:
+                raise ValueError('Movement requires vegetation')
+            self.set_movement(movement)
         if planted:
             self.strategies = tuple(strategies)
             self.plants = density.establish(self.z.shape, self.strategies)
+
+    def set_movement(self, mode, barrier=None):
+        """Optional rectangular exclusion zone (row start, stop, column start, stop)."""
+        if mode not in recolonisation.MODES:
+            raise ValueError('Unknown movement mode')
+        if barrier is not None:
+            y,yy,x,xx = barrier
+            if not (all(type(i) is int for i in barrier) and 0<=y<yy<=len(self.z)
+                    and 0<=x<xx<=len(self.z)):
+                raise ValueError('Invalid barrier')
+        self.movement = mode
+        self.barrier = None if barrier is None else tuple(barrier)
+
+    def step(self, *args, **kwargs):
+        super().step(*args, **kwargs)
+        if self.movement == 'off' or self.plants is None:
+            return
+        day = (self.day-1)%365+1
+        if day>180 or day%30:
+            return
+        blocked = None
+        if self.barrier is not None:
+            y,yy,x,xx = self.barrier
+            blocked = np.zeros_like(self.z,dtype=bool)
+            blocked[y:yy,x:xx] = True
+        cost, accepted, failed = recolonisation.pulse(
+            self.plants, self.upper, self.movement, blocked)
+        record = self.history[-1]
+        for key, pool in zip(('shoots','reserves','dormant','litter'),self.plants):
+            record[key] = pool.sum(axis=0).mean()
+        for i,name in enumerate(self.strategies):
+            record[name+'_shoots'] = self.plants[0,i].mean()
+            record[name+'_dormant'] = self.plants[2,i].mean()
+            record[name+'_invested'] = cost[i].mean()
+            record[name+'_established'] = accepted[i].mean()
+            record[name+'_failed'] = failed[i].mean()
 
     def branch(self):
         return deepcopy(self)
@@ -38,7 +80,7 @@ class Integrated(Catchment):
     @classmethod
     def load(cls, path):
         with np.load(path,allow_pickle=False) as data:
-            if str(data['revision']) not in (REVISION, 'density-catchment-1'):
+            if str(data['revision']) not in (REVISION, 'density-catchment-2', 'density-catchment-1'):
                 raise ValueError('Unsupported catchment checkpoint')
             meta = json.loads(str(data['metadata']))
             n = len(data['z'])
@@ -48,6 +90,9 @@ class Integrated(Catchment):
                     meta['strategies'] = ['fast']
                 meta['strategies'] = tuple(meta['strategies'])
             w = cls(n=n,planted=planted,strategies=meta.get('strategies', ()))
+            if 'movement' in meta:
+                w.set_movement(meta['movement'],meta['barrier'])
+                meta['barrier'] = w.barrier
             if set(meta) != set(vars(w))-set(FIELDS):
                 raise ValueError('Incomplete catchment state')
             for key in FIELDS:

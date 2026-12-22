@@ -61,3 +61,5 @@ continuous plant model, checkpoint example and paired rain exclusion results.
 
 [Phase 2D.2](../docs/landscape/seasonal/SeasonalCompetition.md) adds an
 opt-in mixed stand, per-strategy water and mass records and recovery controls.
+
+[Phase 2D.3](../docs/landscape/seasonal/Recolonisation.md) adds optional paid runners, seeds and arrival barriers for headless recovery experiments.

@@ -293,3 +293,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2D.2
 
 [Seasonal competition](landscape/seasonal/SeasonalCompetition.md) · Saver dominated the mixed seasonal valley. With matched year-one states, deeper uptake raised median fast peak shoots from 7.95 to 65.15 g/m². The activation cue alone gave 8.03.
+
+## 2026-12-22 · Phase 2D.3
+
+[Spatial recovery](landscape/seasonal/Recolonisation.md) · Across six weather sequences, both routes restored saver shoots to all 96 cleared cells in year six. Fast shoots exceeded the threshold in only one. The paid barrier prevented all return after clearance.

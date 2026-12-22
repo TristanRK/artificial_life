@@ -171,3 +171,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2D.2
 
 [Seasonal competition](landscape/seasonal/SeasonalCompetition.md) · Mixed catchments are available headlessly. Next distinguish local dormant recovery from recolonisation in 2D.3. Preserve the fast-only control.
+
+## 2026-12-22 · Phase 2D.3
+
+[Spatial recovery](landscape/seasonal/Recolonisation.md) · Headless recovery experiments complete. Next expose paired clearance and drought branches, active coverage and shoot biomass in the interactive lab.
