@@ -20,6 +20,9 @@ class Audit:
     def configure(self,profile):
         self.profile = profile
 
+    def begin(self,r,w):
+        """Optional intervention before daily canopy and weather calculations."""
+
     def rules(self,u,v):
         # Diagnostic stress ramp over the last half of available capacity.
         scale = (1.,min(1.,v/(400*(FC-WP)))) if self.mode=='taper' else SCALES[self.mode]

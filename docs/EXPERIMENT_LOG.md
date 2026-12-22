@@ -225,3 +225,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.5q
 
 [Surface drying experiments](landscape/seasonal/Drying.md) show increased plant uptake offsets most evaporation savings. Keep defaults unchanged. Separate immediate water competition from changing canopy in the next experiment.
+
+## 2026-12-22 · Phase 2C.5r
+
+[Plant demand and feedback](landscape/seasonal/PlantDemand.md) show most additional uptake persists under prescribed vegetation. Combined stress controls improve moisture but reduce peak biomass. Keep defaults and audit biomass allocation with matched water windows.
