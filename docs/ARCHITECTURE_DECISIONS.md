@@ -89,3 +89,20 @@ fixed, vary grid spacing and compare pre-drought bud availability and recovery
 of rare and total vegetation. Test a heterogeneous water map separately. Require
 mass and water closure and compare spatially aggregated outputs. Reject a default
 whose demographic unit silently changes when the water grid is refined.
+
+## Phase 2D plant representation · 22 December 2026
+
+The [2C.6e comparison](landscape/seasonal/SpatialRepresentation.md) closes
+the spatial investigation. Use density fields for the integrated reference
+and keep the existing H04 catchment as the regression control. Retain discrete
+buds in separately sized biological territories for demographic experiments.
+Do not interpret fractional persistence as evidence against local extinction.
+Neither a universal grid width nor a universal territory size was established.
+
+For the first integration increment, run a single headless catchment with
+a selectable plant update. Use the catchment's existing seasonal forcing.
+Compute requests from pre-update plant state, ration each layer at source,
+return actual uptake to the plants, and account for litter and respiration.
+Do not charge evaporation twice. Test no-plant and legacy equivalence,
+water-limited growth, daily conservation and uninterrupted versus resumed
+trajectories before connecting new controls to the lab.

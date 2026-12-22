@@ -159,3 +159,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2C.6d
 
 [Population identity](landscape/seasonal/PopulationIdentity.md) · Use passive labels for within-population tracking. Test site area sensitivity before adopting demographic defaults.
+
+## 2026-12-22 · Phase 2C.6e
+
+[Spatial representation](landscape/seasonal/SpatialRepresentation.md) · Phase 2C closed for integration. Next implement the headless Phase 2D plant and water exchange using continuous densities. Preserve the current lab reference.

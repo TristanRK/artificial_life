@@ -224,3 +224,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2C.6d
 
 [Population identity](landscape/seasonal/PopulationIdentity.md) · Added matched starting bud partitions and daily checks of pooled versus unlabelled state. All 194 tests passed.
+
+## 2026-12-22 · Phase 2C.6e
+
+[Spatial representation](landscape/seasonal/SpatialRepresentation.md) · Added the spatial comparison, overlap mapping, deterministic control, figure and five tests. All 199 tests passed. Application defaults unchanged.

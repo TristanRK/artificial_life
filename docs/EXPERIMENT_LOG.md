@@ -281,3 +281,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2C.6d
 
 [Population identity](landscape/seasonal/PopulationIdentity.md) · Separate rare plants lost all completed 20 mg buds before drought despite retaining shoots. Passive labels preserved the underlying trajectory.
+
+## 2026-12-22 · Phase 2C.6e
+
+[Spatial representation](landscape/seasonal/SpatialRepresentation.md) · With uniform drought, cell-bound recovery spanned 0.27–269.18 g/m². Fixed territory recovery stayed at 215.60 g/m². Averaging a narrow refuge still changed survival.
