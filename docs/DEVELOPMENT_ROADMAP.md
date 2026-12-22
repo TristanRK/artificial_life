@@ -14,3 +14,22 @@
 | 8 · Open-ended artificial life | Test whether roles emerge under relaxed constraints |
 
 Keep simpler mechanisms selectable as controls. Each phase adds validation tests.
+
+## Route out of Phase 2C · 22 December 2026
+
+1. **2C.6e — Spatial representation.** Compare continuous plant densities,
+   cell-bound demography and independently sized plant territories on the same
+   area. Separate water-map averaging from changing the biological unit. Finish
+   with a representation decision, known limits and a control for integration.
+2. **2D — Integrated landscape.** Couple plant demand and uptake to seasonal
+   terrain and soil water. Add growth, dormancy, local recolonisation and litter
+   accounting. Verify budgets, matched control branches and checkpoint replay.
+   Expose the paired drought experiment in the lab and profile it before porting
+   bottlenecks. Preserve the current application as a reference.
+3. **3 — Grazers.** Start with one mobile consumer. Record potential feeding,
+   encounters, actual consumption and energy balance. Compare ungrazed and grazed
+   branches before adding predators. Revisit nutrient recycling once litter and
+   consumption flows can be reconciled.
+
+Field validation continues alongside integration. Keep detailed bud biology
+optional unless it materially changes an experiment's interpretation.

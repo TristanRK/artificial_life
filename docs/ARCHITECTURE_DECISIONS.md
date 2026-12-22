@@ -73,3 +73,19 @@ requires explicit lifetime and race checks. Use owned containers, immutable
 inputs and separate outputs, with sanitizers and deterministic reference
 tests before optimising. Revisit the index for clustered, sparse or variable
 radius workloads. Validate the C++ port against the same boundary fixture.
+
+## Spatial responsibilities · 22 December 2026
+
+Retain C++ for measured engine bottlenecks, Python for reference experiments
+and a separate browser client. The current catchment and hybrid plant models
+use different state representations. Preserve the running catchment reference
+while establishing a common exchange of water in litres and plant mass in grams.
+Record physical area, time step, pool ownership and random state explicitly.
+Observation labels cannot change biological state. Animal positions, plant
+territories and water cells may have different spatial supports.
+
+Before selecting the Phase 2D plant representation, hold area and water input
+fixed, vary grid spacing and compare pre-drought bud availability and recovery
+of rare and total vegetation. Test a heterogeneous water map separately. Require
+mass and water closure and compare spatially aggregated outputs. Reject a default
+whose demographic unit silently changes when the water grid is refined.
