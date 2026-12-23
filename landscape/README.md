@@ -105,3 +105,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Rain meal recovery](../docs/landscape/seasonal/RainMealRecovery.md) finds that the second-year rains do not restore a reachable meal before the late 192 m founders starve.
 
 [Partial rain intake](../docs/landscape/seasonal/PartialRainIntake.md) finds that the best cell within 64 m stays below a maintenance meal while the late founders can still move.
+
+[Shoot spread](../docs/landscape/seasonal/ShootSpread.md) finds that grazing has cut recovering peaks below a meal, while the ungrazed landscape still holds meal-sized cells.

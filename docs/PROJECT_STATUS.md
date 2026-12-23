@@ -26,7 +26,10 @@ leaves every lone founder dead before day 425. The 16 m default stays. The
 [rain meal recovery check](landscape/seasonal/RainMealRecovery.md) finds that
 the second-year rains do not restore a reachable meal before those late
 founders starve. The [partial rain intake check](landscape/seasonal/PartialRainIntake.md)
-finds that the best cell within 64 m stays below a maintenance meal.
+finds that the best cell within 64 m stays below a maintenance meal. The
+[shoot-spread check](landscape/seasonal/ShootSpread.md) finds that grazing
+has cut those peaks below a meal, while the ungrazed landscape still holds
+meal-sized cells.
 
 The earlier chronology below is retained.
 
@@ -319,3 +322,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 partial rain intake
 
 [Partial rain intake](landscape/seasonal/PartialRainIntake.md) · The two 64 m founders that still hold tissue at day 365 eat the richest cell within range. That cell stays below a 4.42 kg meal. After the tissue floor, empty stores stop movement. Next ask why recovering shoots remain spread below a meal-sized cell.
+
+## 2026-12-23 · Version 0.2 shoot spread
+
+[Shoot spread](landscape/seasonal/ShootSpread.md) · Recovering shoots are spread on grazed and ungrazed landscapes alike. The ungrazed peaks already hold meals. Grazed peaks stay below 4.42 kg until after the founders die. Next measure the daily recovery of the richest depleted cell.

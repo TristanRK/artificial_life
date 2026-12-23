@@ -401,3 +401,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 partial rain intake
 
 [Partial rain intake](landscape/seasonal/PartialRainIntake.md) · Weather 0 founders at 64 m ate the richest cell within range on every mobile day. Highest intake was 2.28 kg and 2.67 kg, against a 4.42 kg meal. After the floor, daily intake fell to crumbs and both died on days 384 and 386.
+
+## 2026-12-23 · Version 0.2 shoot spread
+
+[Shoot spread](landscape/seasonal/ShootSpread.md) · At day 365 the ungrazed 192 m control held a 6.03 kg peak and 25 meal cells. The two grazed landscapes held peaks of 2.21 kg and 2.56 kg and no meal cells. Stopping grazing restored a meal only on days 391 and 387, after death on days 384 and 386.

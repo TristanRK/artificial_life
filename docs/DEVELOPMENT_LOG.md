@@ -348,3 +348,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 partial rain intake
 
 [Partial rain intake](landscape/seasonal/PartialRainIntake.md) · Traced the two 64 m founders that still held tissue at day 365. They reach the richest cell in range, eat less than a maintenance meal, spend tissue, and then cannot move.
+
+## 2026-12-23 · Version 0.2 shoot spread
+
+[Shoot spread](landscape/seasonal/ShootSpread.md) · Compared cell forage on the grazed, ungrazed and stopped-grazing branches. Spread is common to all three. Meal-sized peaks remain only where grazing has not cut them.
