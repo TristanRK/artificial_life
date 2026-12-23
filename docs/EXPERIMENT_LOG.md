@@ -373,3 +373,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 travel range
 
 [Travel-range sensitivity](landscape/seasonal/TravelRange.md) · Across 192 matched runs, 32, 48 and 64 m steps increased some birth counts and delayed some extinctions. Year-2 survivors and maturations stayed at 0 for every range.
+
+## 2026-12-23 · Version 0.2 forage recovery
+
+[Forage recovery](landscape/seasonal/ForageRecovery.md) · With reproduction off, 72 of 96 adults at 64 m reached the tissue floor with no 4.42 kg meal left on the grazed landscape. All 96 ungrazed controls still held meals.

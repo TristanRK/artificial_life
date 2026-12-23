@@ -320,3 +320,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 travel range
 
 [Travel-range sensitivity](landscape/seasonal/TravelRange.md) · Compared 16, 32, 48 and 64 m vision and travel on the two-year lifecycle. No range produced a surviving herd or a maturation. The 16 m default remains.
+
+## 2026-12-23 · Version 0.2 forage recovery
+
+[Forage recovery](landscape/seasonal/ForageRecovery.md) · Longer travel lets grazers consume previously unreachable meals. At collapse the remaining forage is usually spread below a maintenance ration.

@@ -12,7 +12,9 @@ of the experimental lifecycle left no surviving herd and no maturation.
 The [juvenile diagnosis](landscape/seasonal/JuvenileFailure.md) finds dry-season
 forage collapse and meals beyond the 16 m travel range. A [travel-range
 sensitivity](landscape/seasonal/TravelRange.md) up to 64 m still leaves every
-herd extinct. The 16 m default is unchanged.
+herd extinct. The 16 m default is unchanged. The [forage recovery
+diagnosis](landscape/seasonal/ForageRecovery.md) finds that the longer step
+strips maintenance meals from the landscape.
 
 The earlier chronology below is retained.
 
@@ -277,3 +279,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 travel range
 
 [Travel-range sensitivity](landscape/seasonal/TravelRange.md) · Steps of 16, 32, 48 and 64 m all leave every two-year herd extinct, with no maturation. Longer range delays some extinctions and increases births. Keep the 16 m default. Next ask why forage still fails to support recovery after the longer step.
+
+## 2026-12-23 · Version 0.2 forage recovery
+
+[Forage recovery](landscape/seasonal/ForageRecovery.md) · At 64 m, 72 of 96 collapsing adults have no maintenance meal left on the landscape, while every ungrazed control still holds meals. Next budget dry-season consumption against plant regrowth.

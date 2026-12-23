@@ -91,3 +91,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Juvenile diagnosis](../docs/landscape/seasonal/JuvenileFailure.md) traces that collapse to dry-season forage access.
 
 [Travel-range sensitivity](../docs/landscape/seasonal/TravelRange.md) finds that steps up to 64 m still leave every two-year herd extinct.
+
+[Forage recovery](../docs/landscape/seasonal/ForageRecovery.md) finds that the longer step strips maintenance meals from the landscape.
