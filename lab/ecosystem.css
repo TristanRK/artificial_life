@@ -310,3 +310,26 @@
 .eco-centre th {
   font-size: 12px;
 }
+
+.eco-map-surface {
+  position: relative;
+  margin: 8px 0;
+}
+.eco-map-surface canvas {
+  margin: 0;
+}
+.eco-grazer-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.eco-grazer-marker {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #20201e;
+  border-radius: 50%;
+  background: #ffce6d;
+  box-shadow: 0 0 0 1px #fff;
+  transform: translate(-50%, -50%);
+}

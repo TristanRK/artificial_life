@@ -69,3 +69,14 @@ in a subshell. With the server listening on port 8740, run
 creates a local test checkpoint. The browser test exercises the linked maps,
 editing, rain exclusion, replay, speed controls, rebranching, central plot and
 mobile layout. Run `python3 -m unittest discover -s tests` for model and session tests.
+
+## Compare grazing with an ungrazed control
+
+Open a fresh Ecosystem pair and leave **Grazers to release** at four. Select
+**Release grazers**, then **+30d**. Gold dots show grazer locations, with the
+herd count below each map. Compare shoot biomass with the ungrazed control.
+Several grazers can share a cell and their dots overlap there.
+
+Use **Save pair** and **Restore** to revisit a starting point. Replacing the
+control copies its animal state from the experiment along with the landscape.
+For an ungrazed baseline, keep the original control.

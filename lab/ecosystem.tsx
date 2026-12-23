@@ -15,6 +15,7 @@ import {
 import "./ecosystem.css";
 
 type Plot = {
+  grazers: { name: string; row: number; col: number }[];
   layers: Record<string, number[]>;
   movement: string;
   barrier: number[] | null;
@@ -242,42 +243,59 @@ function WorldMap({
         <b>{active ? "Experiment" : "Control"}</b>
         <span>{p.dry ? p.dry + " dry days left" : "Seasonal rain"}</span>
       </div>
-      <canvas
-        aria-label={active ? "Experiment map" : "Control map"}
-        ref={ref}
-        width="768"
-        height="768"
-        style={{
-          cursor: editable ? "crosshair" : "default",
-          touchAction: editable ? "none" : "auto",
-        }}
-        onPointerDown={(e) => {
-          if (e.button !== 0) return;
-          point(e);
-          if (!editable) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          const r = e.currentTarget.getBoundingClientRect();
-          start.current =
-            Math.floor(((e.clientY - r.top) / r.height) * n) * n +
-            Math.floor(((e.clientX - r.left) / r.width) * n);
-          point(e);
-        }}
-        onPointerMove={point}
-        onPointerCancel={cancel}
-        onPointerUp={(e) => {
-          if (start.current >= 0 && editable) {
+      <div className="eco-map-surface">
+        <canvas
+          aria-label={active ? "Experiment map" : "Control map"}
+          ref={ref}
+          width="768"
+          height="768"
+          style={{
+            cursor: editable ? "crosshair" : "default",
+            touchAction: editable ? "none" : "auto",
+          }}
+          onPointerDown={(e) => {
+            if (e.button !== 0) return;
             point(e);
-            if (tool === "Barrier")
-              send("barrier", { box: box(start.current, last.current) });
-            else send("clear", { cells: [...cells.current] });
-          }
-          cancel();
-        }}
-      />
+            if (!editable) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            const r = e.currentTarget.getBoundingClientRect();
+            start.current =
+              Math.floor(((e.clientY - r.top) / r.height) * n) * n +
+              Math.floor(((e.clientX - r.left) / r.width) * n);
+            point(e);
+          }}
+          onPointerMove={point}
+          onPointerCancel={cancel}
+          onPointerUp={(e) => {
+            if (start.current >= 0 && editable) {
+              point(e);
+              if (tool === "Barrier")
+                send("barrier", { box: box(start.current, last.current) });
+              else send("clear", { cells: [...cells.current] });
+            }
+            cancel();
+          }}
+        />
+        <div className="eco-grazer-markers" aria-hidden="true">
+          {p.grazers.map((grazer) => (
+            <i
+              key={grazer.name}
+              className="eco-grazer-marker"
+              style={{
+                left: ((grazer.col + 0.5) / n) * 100 + "%",
+                top: ((grazer.row + 0.5) / n) * 100 + "%",
+              }}
+            />
+          ))}
+        </div>
+      </div>
       <div className="eco-line">
         <span>
           {moves[p.movement]}
           {p.barrier ? " · barrier" : ""}
+          {" · " +
+            p.grazers.length +
+            (p.grazers.length === 1 ? " grazer" : " grazers")}
         </span>
         <strong>{read(p, layer, index)}</strong>
       </div>
@@ -388,7 +406,8 @@ export function Ecosystem() {
   const [seed, setSeed] = useState(0),
     [size, setSize] = useState(12),
     [day, setDay] = useState(120),
-    [duration, setDuration] = useState(730);
+    [duration, setDuration] = useState(730),
+    [grazerCount, setGrazerCount] = useState(4);
   useEffect(() => {
     const ws = new WebSocket("ws://" + location.host + "/ecosystem?format=f64");
     ws.binaryType = "arraybuffer";
@@ -667,6 +686,27 @@ export function Ecosystem() {
             <h2>Interventions</h2>
             <fieldset disabled={locked}>
               <small>EXPERIMENT ONLY</small>
+              <label>
+                Grazers to release{" "}
+                <select
+                  value={grazerCount}
+                  disabled={a.grazers.length > 0}
+                  onChange={(e) => setGrazerCount(+e.target.value)}
+                >
+                  {Array.from({ length: 16 }, (_, i) => (
+                    <option key={i + 1} value={i + 1}>
+                      {i + 1}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                className="eco-wide"
+                disabled={a.grazers.length > 0}
+                onClick={() => send("release_grazers", { count: grazerCount })}
+              >
+                Release grazers
+              </button>
               <div className="eco-buttons">
                 {["Inspect", "Clear", "Barrier"].map((t, i) => (
                   <button

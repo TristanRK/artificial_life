@@ -32,3 +32,11 @@ The Ecosystem service owns two instances of the same grazer trial used for headl
 The server accepts a release of 1–16 grazers into an empty experiment and exposes their states for rendering. The initial preset uses directed movement and a provisional 10% tissue pool. The frontend release, selection and inspection workflow follows in Phases 3F and 3G.
 
 A local Python 3.12 timing check advanced paired worlds by 30 days and packed the binary response. Median times over three fresh runs were 42, 61 and 120 ms for 12, 24 and 48 cells per side without grazers. With 16 grazers on the active side they were 94, 106 and 189 ms. This measures the local server model and serializer. Browser rendering, transport and sustained throughput require separate measurements.
+
+## Phase 3F browser workflow
+
+The Ecosystem view can release grazers and show their locations on both maps.
+The browser test releases four into the active world, advances 30 days,
+compares vegetation with the ungrazed control, and verifies that restoring the
+save and replaying reproduces the marker positions and biomass totals.
+Individual feeding and condition inspection remains a Phase 3G acceptance item.
