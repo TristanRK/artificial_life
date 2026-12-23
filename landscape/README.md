@@ -111,3 +111,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Cell recovery](../docs/landscape/seasonal/CellRecovery.md) finds that the richest depleted cell gains about 0.09 kg a day and crosses a meal only after the founders die.
 
 [Floor occupancy](../docs/landscape/seasonal/FloorOccupancy.md) finds that after the tissue floor the founder stays in a different cell from the one that later holds a meal.
+
+[Later meal range](../docs/landscape/seasonal/LaterMealRange.md) finds that the first grazed meals lie outside 64 m of the trapped cell, and that meals enter 16 m only after death.

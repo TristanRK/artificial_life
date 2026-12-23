@@ -15,6 +15,6 @@ Seed 1 reaches the floor on day 372 and is trapped at (16, 7) from day 373 until
 
 On every trapped dawn the founder occupies one cell, and that cell holds no meal on either branch. The occupied cell itself first holds a stopped meal on day 403 for both founders, twelve and seventeen days after death. On the grazed landscape the occupied cell stays below a meal through day 424.
 
-The later meal therefore does not form under the trapped founder. The 16 m default, maturation cost and starvation rule stay unchanged. The next check is whether those later meal cells lie within 64 m of the trapped cell, and within the 16 m default, still without adding species.
+The later meal therefore does not form under the trapped founder. The 16 m default, maturation cost and starvation rule stay unchanged. The [later-meal range check](LaterMealRange.md) later found that the first grazed meals lie outside 64 m of the trapped cell, and that seed 1's first stopped meals lie outside the 16 m default.
 
 Regenerate the [founder summaries](floor_occupancy.csv) and [daily occupancy records](floor_occupancy_days.csv) with `python3 -m landscape.floor_occupancy`.

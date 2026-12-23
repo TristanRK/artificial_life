@@ -413,3 +413,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 floor occupancy
 
 [Floor occupancy](landscape/seasonal/FloorOccupancy.md) · After the tissue floor the founders stayed at (13, 8) and (16, 7). Those cells held about 0.03 kg of grazed forage on the last alive dawn. The first stopped meals appeared 97 m and 18 m away, and the first grazed meals appeared 68 m and 79 m away.
+
+## 2026-12-23 · Version 0.2 later meal range
+
+[Later meal range](landscape/seasonal/LaterMealRange.md) · While the founders lived, neither branch held a meal cell. The first grazed meals on days 404 and 400 lay 68 m and 79 m from the trap, outside 64 m. Seed 1's first stopped meals lay 18 m and 40 m away, within 64 m and outside 16 m. Grazed meals first entered 16 m on days 414 and 411, after death.

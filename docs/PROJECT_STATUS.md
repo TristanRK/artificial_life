@@ -33,7 +33,8 @@ meal-sized cells. The [cell-recovery check](landscape/seasonal/CellRecovery.md)
 finds that those peaks gain about 0.09 kg a day and cross a meal only after
 the founders die. The [floor-occupancy check](landscape/seasonal/FloorOccupancy.md)
 finds that after the tissue floor the founder stays in a different cell from
-the one that later holds a meal.
+the one that later holds a meal. The [later-meal range check](landscape/seasonal/LaterMealRange.md)
+finds that the first grazed meals lie outside 64 m of the trapped cell.
 
 The earlier chronology below is retained.
 
@@ -338,3 +339,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 floor occupancy
 
 [Floor occupancy](landscape/seasonal/FloorOccupancy.md) · After the tissue floor, each founder stays in the cell it last emptied. That cell holds crumbs, while the first later meal appears 18 m to 97 m away. Next measure whether those later meal cells lie within 64 m of the trapped cell, and within the 16 m default.
+
+## 2026-12-23 · Version 0.2 later meal range
+
+[Later meal range](landscape/seasonal/LaterMealRange.md) · While the founders live, no meal cell exists. The first grazed meals lie outside 64 m of the trapped cell. Seed 1's first stopped meals lie within 64 m and outside 16 m. Meals enter both ranges only after death. The remaining decision is whether to keep the current experimental rules or choose which experimental parameter to revisit.

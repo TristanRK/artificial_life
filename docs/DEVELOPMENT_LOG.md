@@ -360,3 +360,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 floor occupancy
 
 [Floor occupancy](landscape/seasonal/FloorOccupancy.md) · Followed each founder after the tissue floor. The animal stays in the cell it last emptied, while the later meal forms in another cell after death.
+
+## 2026-12-23 · Version 0.2 later meal range
+
+[Later meal range](landscape/seasonal/LaterMealRange.md) · Measured later meal cells from each trapped cell against 64 m and the 16 m default. No meal exists while the founders live. The first grazed meals lie outside 64 m.
