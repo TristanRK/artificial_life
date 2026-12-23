@@ -1,9 +1,34 @@
-# 2D.4 · Ecosystem lab
+# Ecosystem lab
 
-Start **Living Landscape.command** on the development Mac. Choose **Ecosystem**
-or [open the local lab](http://127.0.0.1:8740/#ecosystem). Each tab starts
-a separate experiment and control on day 120. Save before closing or refreshing.
-The older pilot, water and valley views remain available.
+Start **Living Landscape.command** on the development Mac. The launcher opens
+the current Ecosystem lab, usually at
+[http://127.0.0.1:8740/#ecosystem](http://127.0.0.1:8740/#ecosystem).
+If that port is serving an older application, the launcher uses a nearby port
+and prints the address. Use the address opened by the launcher. Keep the
+server running while experimenting. Each tab starts a separate experiment and
+control on day 120. Save before closing or refreshing. The older pilot, water
+and valley views remain available.
+
+## Starter grazing experiment
+
+1. Leave **Grazers to release** at four. Starvation mortality and reproduction
+   stay off unless you enable those experimental options.
+2. Choose **Release grazers**, then **+30d**. Gold dots show grazer locations.
+   Experiment shoot biomass should fall relative to the ungrazed control.
+3. With **Inspect** active, click a gold dot or choose **Inspect grazer**.
+   After the first simulated day the inspector shows mass, tissue, short-term
+   energy and up to 14 completed feeding days.
+4. Choose **Start drought** or **Clear central 4 × 4** on the experiment.
+   The control keeps the scheduled weather and intact vegetation. Compare the
+   valley means.
+5. Choose **Save pair** before the intervention if you want the post-release
+   starting point, or save after inspection. **Restore** reloads plants,
+   animals, clock, feeding history and the comparison. Advance again to check
+   that the replay matches.
+
+If several grazers share a cell, their dots fan out and a count marks the
+cell. Click the animal you want, or use **Inspect grazer** and the sharing
+buttons in the inspector.
 
 ![Ecosystem lab at day 120](ecosystem_lab.png)
 
@@ -72,23 +97,18 @@ mobile layout. Run `python3 -m unittest discover -s tests` for model and session
 
 ## Compare grazing with an ungrazed control
 
-Open a fresh Ecosystem pair and leave **Grazers to release** at four. Select
-**Release grazers**, then **+30d**. Gold dots show grazer locations, with the
-herd count below each map. Compare shoot biomass with the ungrazed control.
-Several grazers can share a cell and their dots overlap there.
-
-Use **Save pair** and **Restore** to revisit a starting point. Replacing the
-control copies its animal state from the experiment along with the landscape.
-For an ungrazed baseline, keep the original control.
+The starter path above is the grazing comparison. Replacing the control copies
+its animal state from the experiment along with the landscape. For an ungrazed
+baseline, keep the original control.
 
 ## Inspect an individual grazer
 
 With **Inspect** active, click a grazer's gold dot or choose it from
-**Inspect grazer** beneath the maps. The list distinguishes animals in the
-experiment and control and lets you select individuals sharing a cell.
+**Inspect grazer** beneath the maps. The list names the side, animal and cell.
 
 The inspector shows current mass, remaining tissue as a share of the
-mobilisable tissue pool, and short-term energy. The table shows up to 14
+mobilisable tissue pool, short-term energy, and the animal's row and column.
+If other grazers share that cell, buttons select them. The table shows up to 14
 completed days, newest first, including dry matter eaten and the part of
 maintenance demand left unpaid after feeding and reserve use. A new grazer
 has no feeding records until the next simulated day. Restoring a save also

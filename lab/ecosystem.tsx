@@ -134,6 +134,21 @@ const moves: Record<string, string> = {
   runners: "Runners",
   off: "No dispersal",
 };
+function cellMates(grazers: Grazer[], row: number, col: number) {
+  return grazers.filter((animal) => animal.row === row && animal.col === col);
+}
+function markerPosition(grazer: Grazer, mates: Grazer[], n: number) {
+  const left = ((grazer.col + 0.5) / n) * 100;
+  const top = ((grazer.row + 0.5) / n) * 100;
+  if (mates.length < 2) return { left: left + "%", top: top + "%" };
+  const index = mates.findIndex((animal) => animal.name === grazer.name);
+  const angle = -Math.PI / 2 + (2 * Math.PI * index) / mates.length;
+  const radius = (100 / n) * 0.3;
+  return {
+    left: left + Math.cos(angle) * radius + "%",
+    top: top + Math.sin(angle) * radius + "%",
+  };
+}
 function colour(value: number, key: string, max: number) {
   const pal = layers[key][2];
   if (key === "soil") return pal[value];
@@ -171,12 +186,28 @@ function GrazerInspector({
   const options = plots.flatMap((plot, side) =>
     plot.grazers.map((animal) => ({
       animal,
+      plot,
+      side,
       key: side + ":" + animal.name,
-      label: (side ? "Control" : "Experiment") + " grazer " + animal.name,
+      label:
+        (side ? "Control" : "Experiment") +
+        " grazer " +
+        animal.name +
+        " · row " +
+        (animal.row + 1) +
+        " · column " +
+        (animal.col + 1),
     })),
   );
   if (!options.length) return null;
-  const grazer = options.find((option) => option.key === selected)?.animal;
+  const chosen = options.find((option) => option.key === selected);
+  const grazer = chosen?.animal;
+  const mates =
+    grazer && chosen
+      ? cellMates(chosen.plot.grazers, grazer.row, grazer.col).filter(
+          (animal) => animal.name !== grazer.name,
+        )
+      : [];
   const capacity =
     grazer &&
     grazer.traits.body_kg *
@@ -208,6 +239,23 @@ function GrazerInspector({
             {percent(capacity ? grazer.tissue_mj / capacity : null)} tissue
             reserve · {grazer.reserve_mj.toFixed(2)} MJ short-term energy
           </p>
+          <p>
+            Row {grazer.row + 1} · Column {grazer.col + 1}
+          </p>
+          {mates.length > 0 && chosen && (
+            <p className="eco-grazer-mates">
+              Sharing this cell:{" "}
+              {mates.map((animal) => (
+                <button
+                  type="button"
+                  key={animal.name}
+                  onClick={() => select(chosen.side + ":" + animal.name)}
+                >
+                  Grazer {animal.name}
+                </button>
+              ))}
+            </p>
+          )}
           {grazer.starvation_streak > 0 && (
             <p>
               Days at depleted tissue with unpaid maintenance:{" "}
@@ -401,23 +449,49 @@ function WorldMap({
           }}
         />
         <div className="eco-grazer-markers">
-          {p.grazers.map((grazer) => (
-            <button
-              type="button"
-              key={grazer.name}
-              aria-label={
-                (active ? "Experiment" : "Control") + " grazer " + grazer.name
-              }
-              aria-pressed={selectedGrazer === grazer.name}
-              disabled={tool !== "Inspect"}
-              onClick={() => selectGrazer(grazer.name)}
-              className="eco-grazer-marker"
-              style={{
-                left: ((grazer.col + 0.5) / n) * 100 + "%",
-                top: ((grazer.row + 0.5) / n) * 100 + "%",
-              }}
-            />
-          ))}
+          {p.grazers.map((grazer) => {
+            const mates = cellMates(p.grazers, grazer.row, grazer.col);
+            return (
+              <button
+                type="button"
+                key={grazer.name}
+                aria-label={
+                  (active ? "Experiment" : "Control") +
+                  " grazer " +
+                  grazer.name +
+                  (mates.length > 1 ? " · " + mates.length + " in cell" : "")
+                }
+                aria-pressed={selectedGrazer === grazer.name}
+                disabled={tool !== "Inspect"}
+                onClick={() => selectGrazer(grazer.name)}
+                className="eco-grazer-marker"
+                style={markerPosition(grazer, mates, n)}
+              />
+            );
+          })}
+          {p.grazers
+            .filter(
+              (grazer, index, herd) =>
+                herd.findIndex(
+                  (other) => other.row === grazer.row && other.col === grazer.col,
+                ) === index,
+            )
+            .map((grazer) => {
+              const mates = cellMates(p.grazers, grazer.row, grazer.col);
+              if (mates.length < 2) return null;
+              return (
+                <span
+                  key={"count-" + grazer.row + "-" + grazer.col}
+                  className="eco-grazer-count"
+                  style={{
+                    left: ((grazer.col + 0.5) / n) * 100 + "%",
+                    top: ((grazer.row + 0.5) / n) * 100 + "%",
+                  }}
+                >
+                  {mates.length}
+                </span>
+              );
+            })}
         </div>
       </div>
       <div className="eco-line">
@@ -835,7 +909,7 @@ export function Ecosystem() {
               {tool === "Inspect"
                 ? "Point to either map to compare " +
                   title.toLowerCase() +
-                  " at the same cell."
+                  " at the same cell. Click a gold grazer dot, or choose Inspect grazer, to follow one animal. Animals sharing a cell fan out so each dot stays selectable."
                 : tool === "Clear"
                   ? "Drag on the experiment to transfer all living tissue to litter."
                   : "Drag a rectangle on the experiment to block arrivals inside it."}
@@ -921,6 +995,7 @@ export function Ecosystem() {
               <label>
                 Grazers to release{" "}
                 <select
+                  aria-label="Grazers to release"
                   value={grazerCount}
                   disabled={a.grazers.length > 0}
                   onChange={(e) => setGrazerCount(+e.target.value)}
@@ -977,6 +1052,12 @@ export function Ecosystem() {
               >
                 Release grazers
               </button>
+              <p>
+                Starter: release four grazers, advance 30 days, inspect one
+                animal, then save the pair. Starvation mortality and
+                reproduction stay off unless you enable them. Those lifecycle
+                rules remain experimental.
+              </p>
               <div className="eco-buttons">
                 {["Inspect", "Clear", "Barrier"].map((t, i) => (
                   <button

@@ -71,3 +71,17 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Phase 3C](../docs/landscape/seasonal/Hunger.md) compares hunger, rest, selective feeding and protected travel energy in headless trials.
 
 [Phase 3D.1](../docs/landscape/seasonal/Condition.md) adds optional tissue reserves and controlled restriction and refeeding trials.
+
+[Phase 3D.2–3D.4](../docs/landscape/seasonal/Recovery.md) measure recovery sensitivity, seasonal forage, entry dates and landscape size.
+
+[Annual grazing](../docs/landscape/seasonal/AnnualGrazing.md) follows full-reserve herds through depletion, returning rains and a protected travel balance.
+
+[Phase 3E](../docs/FIRST_RELEASE_PLAN.md) integrates grazer trials into the paired Ecosystem lab.
+
+[Phase 3F–3G](../docs/landscape/seasonal/EcosystemLab.md) add release controls, map markers and individual inspection.
+
+[Phase 3H](../docs/landscape/seasonal/Starvation.md) adds optional starvation, reproduction and maturation. Seasonal herds remain experimental.
+
+[Phase 3I](../docs/landscape/seasonal/GrazerPerformance.md) profiles paired grazer workloads and checkpoint size.
+
+[Phase 3J](../docs/landscape/seasonal/EcosystemLab.md) is the starter path for release, inspection, drought or clearance, and save-restore.

@@ -15,6 +15,6 @@ Each treatment follows four initially healthy grazers from day 60 for 365 days, 
 | 192 m | 0 MJ | 48 of 48 | 264.9 |
 | 192 m | 0.05 MJ | 48 of 48 | 266.3 |
 
-The wider landscape delayed the first death by about 100 model days. Protection did little to change the first death date under this particular threshold and all groups eventually died. A prolonged shortfall that becomes fatal before forage returns leaves little opportunity for the buffer to aid recovery. The threshold is an illustrative model assumption. Sensitivity to its duration and real survival evidence remain open, and reproduction is the next part of Phase 3H.
+The wider landscape delayed the first death by about 100 model days. Protection did little to change the first death date under this particular threshold and all groups eventually died. A prolonged shortfall that becomes fatal before forage returns leaves little opportunity for the buffer to aid recovery. The threshold is an illustrative model assumption. Sensitivity to its duration and real survival evidence remain open. [Experimental reproduction](Reproduction.md) and [food-funded maturation](Maturation.md) continue the lifecycle as opt-in rules. Seasonal herds still collapse in the recorded annual sweeps.
 
 Reproduce the [run summaries](starvation_trials.csv) with `python3 -m landscape.starvation_trials`.

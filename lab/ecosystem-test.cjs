@@ -237,6 +237,34 @@ const assert = require("node:assert/strict");
     await hit("Restore");
     assert.deepEqual(await positions(), birthPositions);
     await page.getByText("Experiment births (2)").waitFor();
+    await page.reload();
+    await ready();
+    await page.getByLabel("Grazers to release").selectOption("16");
+    await hit("Release grazers");
+    await hit("+30d");
+    const herd = await positions();
+    assert.equal(herd.length, 16);
+    assert.equal(new Set(herd).size, 16);
+    const shared = page.locator(".eco-grazer-count").first();
+    await shared.waitFor();
+    const stacked = page.locator(".eco-map").nth(0).locator(".eco-grazer-marker");
+    const stackedCount = await stacked.count();
+    let sharedLabel = "";
+    for (let i = 0; i < stackedCount; i++) {
+      const label = await stacked.nth(i).getAttribute("aria-label");
+      if (label && label.includes("in cell")) {
+        sharedLabel = label;
+        await stacked.nth(i).click();
+        break;
+      }
+    }
+    assert(sharedLabel, "Expected a shared-cell grazer marker");
+    const chosen = sharedLabel.match(/grazer ([^·]+)/)[1].trim();
+    assert.equal(
+      await page.getByLabel("Inspect grazer").inputValue(),
+      "0:" + chosen,
+    );
+    await inspector.getByText(/Row \d+ · Column \d+/).waitFor();
     assert(binary, "Expected a binary ecosystem frame");
     assert.deepEqual(errors, []);
     console.log("Ecosystem browser checks passed", initial, cleared, later);

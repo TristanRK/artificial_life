@@ -1,16 +1,24 @@
 # Living Landscape
 
 On the development Mac double-click **Living Landscape.command** in the
-repository root. The app runs at http://127.0.0.1:8740. Keep the server
-running while experimenting. Stop a launcher-started server with Ctrl+C.
-
-## Ecosystem lab
-
-[Open paired seasonal landscapes](http://127.0.0.1:8740/#ecosystem) or choose
-**Ecosystem** from the pilot. See the [interactive guide](../docs/landscape/seasonal/EcosystemLab.md)
-to reproduce the cleared plot and two failed wet seasons.
+repository root. The launcher opens the current Ecosystem lab, usually at
+http://127.0.0.1:8740/#ecosystem. If port 8740 is serving an older application,
+the launcher uses a nearby port and prints the address. Use that address.
+Keep the server running while experimenting. Stop a launcher-started server
+with Ctrl+C.
 
 ## First experiment
+
+Follow the [Ecosystem starter](../docs/landscape/seasonal/EcosystemLab.md):
+release four grazers into a fresh pair, advance 30 days, inspect one animal,
+compare a drought or central clearance with the ungrazed control, then save
+and restore. Starvation mortality and reproduction stay off unless you enable
+those experimental options.
+
+The older plant-only pilot remains available at http://127.0.0.1:8740/.
+Its original first experiment follows.
+
+## Plant-only pilot
 
 1. The initial world is the seed 0 full-feedback pilot at day 365.
    Branch to keep a control with identical fields and settings.
@@ -152,4 +160,5 @@ In Water & terrain, import [hatfield_lab.csv](../docs/landscape/seasonal/hatfiel
 
 If port 8740 is serving an older application, the launcher opens the current
 Ecosystem lab on a nearby port. Use the address opened by the launcher. Both
-instances use the same local checkpoint directory.
+instances use the same local checkpoint directory. A current server reports
+`{"ecosystem_protocol":6}` at `/lab-version`.

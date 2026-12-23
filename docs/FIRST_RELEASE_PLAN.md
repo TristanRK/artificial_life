@@ -19,7 +19,7 @@ The review estimated 65–75% completion and 7–12 focused development sessions
 | 3E | Shared simulation state, paired checkpoints, common update sequence, rough performance measurements and documented engine boundary | 2–4 sessions |
 | 3F | Add release controls and render grazers on both ecosystem maps | 3–5 sessions |
 | 3G | Select an individual, display latest feeding and energy and add a short history. Verify the complete release workflow | 2–3 sessions |
-| 3H | Model mortality and reproduction with explicit accounting for a self-regulating population | 3–5 sessions |
+| 3H | Model mortality and reproduction with explicit accounting. Later notes treat this as an experimental lifecycle and leave seasonal self-regulation open | 3–5 sessions |
 | 3I | Profile representative larger worlds and optimise measured bottlenecks | 2–4 sessions |
 | 3J | Refine the application and test usability | 2–4 sessions |
 
@@ -50,7 +50,7 @@ release, inspection, comparison, save, restore and deterministic replay.
 
 ## Phase 3H mortality
 
-[Experimental starvation mortality](landscape/seasonal/Starvation.md) is available as an opt-in at grazer release. Branches and checkpoints preserve death events. Reproduction remains the second part of Phase 3H.
+[Experimental starvation mortality](landscape/seasonal/Starvation.md) is available as an opt-in at grazer release. Branches and checkpoints preserve death events. Reproduction and maturation followed as later 3H increments.
 
 [Experimental reproduction](landscape/seasonal/Reproduction.md) adds energy-funded births, herd-size histories and checkpoint replay. Juvenile maturation and multigenerational persistence remain open.
 
@@ -59,3 +59,7 @@ release, inspection, comparison, save, restore and deterministic replay.
 ## Phase 3I performance
 
 [Paired grazer benchmarks](landscape/seasonal/GrazerPerformance.md) measured simulation, snapshots and checkpoints. Checkpoint compression reduced the largest save by 86%. The current scale offers no measured reason for a broad native port.
+
+## Phase 3J usability
+
+The Ecosystem starter path is the first page of the lab guide: release grazers, inspect one animal, compare drought or clearance with the control, then save and restore. The launcher opens a protocol-6 server and skips older local processes. Shared-cell markers fan out so each animal stays selectable, and the inspector names the other grazers in that cell. Starvation and reproduction remain optional experimental rules. Version 0.2 still owns self-regulating populations and multiyear calibration.

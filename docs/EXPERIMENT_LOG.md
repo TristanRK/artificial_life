@@ -321,3 +321,43 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-23 · Phase 3D.1
 
 [Body condition](landscape/seasonal/Condition.md) · Optional tissue reserves support movement, maintenance and recovery. Twelve controlled ration trials show sensitivity to reserve size. Validate recovery rates before mortality.
+
+## 2026-12-23 · Phase 3D.2
+
+[Recovery sensitivity](landscape/seasonal/Recovery.md) · Raising the refeeding intake ceiling by 10% shortened recovery from 130 to 78 days.
+
+## 2026-12-23 · Phase 3D.3
+
+[Seasonal recovery](landscape/seasonal/SeasonalRecovery.md) · A higher intake ceiling helped lone grazers recover temporarily. Groups of four and twelve exhausted tissue stores under every tested ceiling.
+
+## 2026-12-23 · Phase 3D.4
+
+[Entry dates](landscape/seasonal/RecoveryEntryDates.md) and [landscape size](landscape/seasonal/RecoveryLandscapeSize.md) · Early shortages eased when area per grazer increased. Late-entry shortages persisted at both widths.
+
+## 2026-12-23 · Annual grazing
+
+[Annual grazing](landscape/seasonal/AnnualGrazing.md), [returning rains](landscape/seasonal/ReturningRains.md) and [travel reserve](landscape/seasonal/AnnualTravel.md) · No grazer regained 90% tissue condition after depletion. Protecting 0.05 MJ reduced unpaid maintenance in 120 of 120 paired runs.
+
+## 2026-12-23 · Phase 3E
+
+Paired 30-day Ecosystem timings on 12, 24 and 48 cell grids were recorded in the [first release plan](FIRST_RELEASE_PLAN.md). Browser rendering and sustained throughput were left for later measurement.
+
+## 2026-12-23 · Phase 3F and 3G
+
+The Ecosystem starter released four grazers, advanced 30 days and compared shoot biomass with the ungrazed control. Inspection then showed 14 completed feeding days for the selected animal.
+
+## 2026-12-23 · Phase 3H
+
+[Starvation](landscape/seasonal/Starvation.md) · Every recorded 365-day run ended with 0 survivors.
+
+[Reproduction](landscape/seasonal/Reproduction.md) · With reproduction on, the 96 m runs recorded 7 births, 53 deaths and 2 survivors; the 192 m runs recorded 45 births, 87 deaths and 6 survivors.
+
+[Maturation](landscape/seasonal/Maturation.md) · A replenished forage control produced a second generation. No juveniles matured in the 365-day seasonal sweep.
+
+## 2026-12-23 · Phase 3I
+
+[Grazer performance](landscape/seasonal/GrazerPerformance.md) · The 48 × 48, 64-grazer, 730-day checkpoint fell from 38.78 MB to 5.40 MB. Simulation time barely changed.
+
+## 2026-12-23 · Phase 3J
+
+Walked the documented grazing, inspection, drought or clearance, and save-restore path from a current server. Sixteen grazers shared cells after 30 days; map inspection now keeps each animal selectable.

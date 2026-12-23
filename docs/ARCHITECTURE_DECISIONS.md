@@ -106,3 +106,12 @@ return actual uptake to the plants, and account for litter and respiration.
 Do not charge evaporation twice. Test no-plant and legacy equivalence,
 water-limited growth, daily conservation and uninterrupted versus resumed
 trajectories before connecting new controls to the lab.
+
+## Phase 3E engine boundary · 23 December 2026
+
+Keep C++ for native landscape and water routing. Python owns the integrated
+reference model, animal rules and experiment orchestration. React presents
+snapshots from the local lab server. The Ecosystem service holds two instances
+of the same grazer trial, each with its plant world, and writes one paired
+checkpoint. [Phase 3I measurements](landscape/seasonal/GrazerPerformance.md)
+found no reason for a broad native port at the current lab scale.

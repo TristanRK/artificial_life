@@ -167,6 +167,16 @@
   width: 55%;
   max-width: 190px;
 }
+.eco label input[type="checkbox"] {
+  width: 17px;
+  max-width: 17px;
+  min-height: 17px;
+  height: 17px;
+  flex: none;
+}
+.eco-actions label:has(input[type="checkbox"]) {
+  justify-content: flex-start;
+}
 .eco-wide {
   width: 100%;
 }
@@ -325,18 +335,42 @@
 }
 .eco-grazer-marker {
   position: absolute;
-  width: 9px;
-  height: 9px;
+  width: 14px;
+  height: 14px;
   border: 1px solid #20201e;
   border-radius: 50%;
   background: #ffce6d;
   box-shadow: 0 0 0 1px #fff;
   transform: translate(-50%, -50%);
 }
+.eco-grazer-count {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 16px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: #20201e;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.eco-grazer-mates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.eco-grazer-mates button {
+  min-height: 28px;
+  padding: 4px 8px;
+}
 
 .eco-map button.eco-grazer-marker {
-  min-width: 0;
-  min-height: 0;
+  min-width: 22px;
+  min-height: 22px;
   padding: 0;
   pointer-events: auto;
 }
@@ -350,6 +384,11 @@
 }
 .eco-grazer-inspector {
   margin-top: 16px;
+}
+.eco-grazer-inspector label select {
+  width: auto;
+  max-width: min(100%, 28rem);
+  flex: 1;
 }
 .eco-grazer-history {
   max-height: 17rem;

@@ -264,3 +264,43 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-23 · Phase 3D.1
 
 [Body condition](landscape/seasonal/Condition.md) · Optional tissue reserves support movement, maintenance and recovery. Twelve controlled ration trials show sensitivity to reserve size. Validate recovery rates before mortality.
+
+## 2026-12-23 · Phase 3D.2
+
+[Recovery sensitivity](landscape/seasonal/Recovery.md) · Raising the refeeding intake ceiling by 10% shortened recovery from 130 to 78 days. Adult wildebeest calibration remains open.
+
+## 2026-12-23 · Phase 3D.3
+
+[Seasonal recovery](landscape/seasonal/SeasonalRecovery.md) · In 108 matched runs, a higher intake ceiling increased temporary recovery for lone grazers. Groups of four and twelve ended with exhausted tissue stores across all ceilings.
+
+## 2026-12-23 · Phase 3D.4
+
+[Seasonal entry dates](landscape/seasonal/RecoveryEntryDates.md) and [landscape size](landscape/seasonal/RecoveryLandscapeSize.md) · Entry date strongly changed recovery for lone grazers. Early shortages eased at fixed count on a larger landscape and persisted at fixed density.
+
+## 2026-12-23 · Annual grazing
+
+[Annual grazing](landscape/seasonal/AnnualGrazing.md), [returning rains](landscape/seasonal/ReturningRains.md) and [travel reserve](landscape/seasonal/AnnualTravel.md) · All 624 grazers reached the tissue floor. Protecting travel energy reduced unpaid maintenance but did not restore 90% tissue condition within the year.
+
+## 2026-12-23 · Phase 3E
+
+[First release plan](FIRST_RELEASE_PLAN.md) · Integrated grazer trials into the Ecosystem pair with shared checkpoints, plant-only save loading and rough paired timings.
+
+## 2026-12-23 · Phase 3F
+
+Showed released grazers on both Ecosystem maps and added release controls. Browser checks covered movement, comparison with the ungrazed control, save and replay.
+
+## 2026-12-23 · Phase 3G
+
+Added individual grazer inspection and 14-day feeding history. The launcher now skips stale local servers and opens the current Ecosystem protocol.
+
+## 2026-12-23 · Phase 3H
+
+Added optional starvation mortality, energy-funded births and food-funded maturation. Checkpoints preserve deaths, births and juvenile state. Seasonal self-regulation remains open.
+
+## 2026-12-23 · Phase 3I
+
+[Grazer performance](landscape/seasonal/GrazerPerformance.md) · Profiled paired grazer workloads and compressed checkpoints. The largest measured save fell by 86%.
+
+## 2026-12-23 · Phase 3J
+
+Refined starter documentation, launcher checks and shared-cell grazer inspection. Animals that occupy one cell now fan out, and the inspector can select the other grazers in that cell.

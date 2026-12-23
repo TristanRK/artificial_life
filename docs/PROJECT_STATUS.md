@@ -1,4 +1,15 @@
-# Project status · 21 December 2026
+# Project status · 23 December 2026
+
+Phase 3J usability work is in place on phase-3d/body-condition. Start
+Living Landscape.command and follow the
+[Ecosystem starter experiment](landscape/seasonal/EcosystemLab.md).
+The launcher opens `/#ecosystem` on a protocol-6 server and skips older
+local processes. Seasonal grazer populations are not yet self-regulating.
+Starvation, reproduction and maturation remain experimental. Version 0.1
+still needs its whole-release acceptance check. Version 0.2 covers
+self-regulation and multiyear calibration.
+
+The earlier chronology below is retained.
 
 Phase 2C.4 synthetic model implemented on phase-2c/seasonal-biology.
 Start Living Landscape.command and open [Water & terrain](http://127.0.0.1:8740/#water).
@@ -221,3 +232,27 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [Returning rains](landscape/seasonal/ReturningRains.md) · Edible shoots rebounded under continued grazing, yet no grazer could afford to reach a maintenance-sized meal in the returning rain window.
 
 [Annual travel reserve](landscape/seasonal/AnnualTravel.md) · Protecting 0.05 MJ reduced annual unpaid maintenance in 120 of 120 paired runs and restored some rainy-season feeding. No grazer regained 90% tissue condition after depletion within the year.
+
+## 2026-12-23 · Phase 3E
+
+[First release plan](FIRST_RELEASE_PLAN.md) · Grazer trials now share the Ecosystem pair, checkpoints and update sequence. Plant-only saves still load. Next show released animals on both maps.
+
+## 2026-12-23 · Phase 3F
+
+[Ecosystem grazers](landscape/seasonal/EcosystemLab.md) · The lab can release grazers and draw their locations on both maps. Next inspect one animal's feeding and condition.
+
+## 2026-12-23 · Phase 3G
+
+[Individual inspection](landscape/seasonal/EcosystemLab.md) · Select a grazer from either map or the labelled list and read mass, tissue, energy and 14 days of feeding history. The launcher skips stale servers.
+
+## 2026-12-23 · Phase 3H
+
+[Starvation](landscape/seasonal/Starvation.md), [reproduction](landscape/seasonal/Reproduction.md) and [maturation](landscape/seasonal/Maturation.md) are optional experimental lifecycle rules. A replenished forage control produced a second generation. Seasonal 365-day sweeps still collapse. Keep these labelled experimental.
+
+## 2026-12-23 · Phase 3I
+
+[Grazer performance](landscape/seasonal/GrazerPerformance.md) · Checkpoint compression reduced the largest measured save by 86%. Current lab scale does not justify a broad native port.
+
+## 2026-12-23 · Phase 3J
+
+[Ecosystem starter path](landscape/seasonal/EcosystemLab.md) · Shared-cell inspection, starter documentation and launcher checks close the first-release usability pass. Version 0.2 still owns self-regulating populations and multiyear calibration.
