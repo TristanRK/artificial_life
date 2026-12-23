@@ -219,3 +219,5 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [Annual grazing](landscape/seasonal/AnnualGrazing.md) · All 624 grazers reached the tissue floor without imposed depletion. At fixed count, the larger landscape delayed depletion. At fixed density, onset was similar.
 
 [Returning rains](landscape/seasonal/ReturningRains.md) · Edible shoots rebounded under continued grazing, yet no grazer could afford to reach a maintenance-sized meal in the returning rain window.
+
+[Annual travel reserve](landscape/seasonal/AnnualTravel.md) · Protecting 0.05 MJ reduced annual unpaid maintenance in 120 of 120 paired runs and restored some rainy-season feeding. No grazer regained 90% tissue condition after depletion within the year.

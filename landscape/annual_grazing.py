@@ -25,7 +25,7 @@ def summarize(history):
                 **entry_metrics(history))
 
 
-def run(task):
+def run(task, *, buffer_mj=0., travel_metrics=False):
     n,weather = task
     counts = (1,4) if n==12 else (1,4,16)
     world = Integrated(n=n,strategies=('fast','saver'),movement='both')
@@ -37,14 +37,21 @@ def run(task):
         traits = Physiology(tissue_fraction=.1,max_fraction=Physiology().max_fraction*(1+boost/100))
         animals = [Grazer(str(i),*divmod(int(cell),n),reserve_mj=traits.capacity_mj,
                           traits=traits) for i,cell in enumerate(cells[:count])]
-        trial = GrazingTrial(world.branch(),animals,movement=Movement('directed'),seed=100+seed)
+        trial = GrazingTrial(world.branch(),animals,movement=Movement('directed',travel_buffer_mj=buffer_mj),seed=100+seed)
         trial.run(DAYS)
         histories = {animal.name:[] for animal in animals}
         for record in trial.history:
             histories[record['name']].append(record)
         for name,history in histories.items():
+            extra = {}
+            if travel_metrics:
+                rains = [r for r in history if r['day']-1>=365]
+                extra = dict(buffer_mj=buffer_mj,
+                             rain_distance_m=sum(r['distance_m'] for r in rains),
+                             rain_full_meals=sum(r['assimilated_mj']>=traits.maintenance_mj for r in rains),
+                             rain_unmet_mj=sum(r['unmet_mj'] for r in rains))
             rows.append(dict(n=n,weather=weather,seed=seed,count=count,boost_pct=boost,
-                             animal=name,**summarize(history)))
+                             animal=name,**summarize(history),**extra))
     return rows
 
 
