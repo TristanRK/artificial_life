@@ -65,3 +65,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Phase 2D.3](../docs/landscape/seasonal/Recolonisation.md) adds optional paid runners, seeds and arrival barriers for headless recovery experiments.
 
 [Phase 3A](../docs/landscape/seasonal/Grazing.md) introduces stationary grazers, dry matter and energy ledgers, and checkpoint replay on the 12 × 12 reference.
+
+[Phase 3B](../docs/landscape/seasonal/Foraging.md) adds autonomous movement, local perception and energy costs to the headless grazer trials.

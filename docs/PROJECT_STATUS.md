@@ -187,3 +187,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-23 · Phase 3A
 
 [Stationary grazing](landscape/seasonal/Grazing.md) · Stationary feeding is available headlessly. Next compare movement against the same fixed-cell controls in Phase 3B.
+
+## 2026-12-23 · Phase 3B
+
+[Autonomous foraging](landscape/seasonal/Foraging.md) · Headless movement is available. Next test hunger-sensitive decisions and the zero-reserve movement constraint before interpreting aggregation.

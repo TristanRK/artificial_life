@@ -1,4 +1,4 @@
-"""Phase 3A. One stationary daily feeding bout before the plant update."""
+"""Phase 3B. One daily feeding bout before the plant update."""
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 import json
@@ -10,9 +10,10 @@ from zipfile import ZipFile
 import numpy as np
 
 from .integrated import Integrated
+from .foraging import CELL_M, Movement, move
 
-CELL_M2 = 8.**2
-REVISION = 'stationary-grazing-1'
+CELL_M2 = CELL_M**2
+REVISION = 'grazing-2'
 
 
 @dataclass(frozen=True)
@@ -105,13 +106,15 @@ def feed(world, animals, residual=10.):
 
 
 class GrazingTrial:
-    def __init__(self, world, animals, residual=10.):
+    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0):
         if world.plants is None or world.z.shape != (12,12):
             raise ValueError('Grazing requires the planted 12 × 12 reference')
         self.world = world
         self.animals = list(animals)
         self.residual = residual
         self.history = []
+        self.movement = movement
+        self.rng = np.random.default_rng(seed)
 
     def branch(self):
         return deepcopy(self)
@@ -120,7 +123,13 @@ class GrazingTrial:
         w = self.world
         for _ in range(days):
             before = w.plants.sum(axis=(0,2,3))*CELL_M2/1000
-            self.animals, records = feed(w,self.animals,self.residual)
+            arrivals,trips = move(w,self.animals,self.residual,self.movement,self.rng)
+            self.animals, records = feed(w,arrivals,self.residual)
+            for r in records:
+                r.update(trips[r['name']])
+                error = r['dawn_mj']+r['assimilated_mj']-r['travel_mj']-r['spent_mj']-r['reserve_mj']
+                if not abs(error)<1e-10:
+                    raise ArithmeticError('Travel and feeding budget failed')
             w.step()
             d = w.history[-1]
             for i,tag in enumerate(w.strategies):
@@ -135,7 +144,8 @@ class GrazingTrial:
 
     def save(self,path):
         data = dict(version=REVISION,animals=[asdict(a) for a in self.animals],
-                    residual=self.residual,history=self.history)
+                    residual=self.residual,history=self.history,
+                    movement=asdict(self.movement),rng=self.rng.bit_generator.state)
         with TemporaryDirectory() as tmp:
             file = Path(tmp)/'world.npz'
             self.world.save(file)
@@ -147,11 +157,14 @@ class GrazingTrial:
     def load(cls,path):
         with ZipFile(path) as z, TemporaryDirectory() as tmp:
             data = json.loads(z.read('grazing.json'))
-            if data['version']!=REVISION:
+            if data['version'] not in (REVISION,'stationary-grazing-1'):
                 raise ValueError('Unknown grazing checkpoint')
             file = Path(tmp)/'world.npz'
             file.write_bytes(z.read('world.npz'))
             animals = [Grazer(**{**a,'traits':Physiology(**a['traits'])}) for a in data['animals']]
             trial = cls(Integrated.load(file),animals,data['residual'])
+            if data['version']==REVISION:
+                trial.movement = Movement(**data['movement'])
+                trial.rng.bit_generator.state = data['rng']
             trial.history = data['history']
             return trial

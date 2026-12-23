@@ -252,3 +252,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-23 · Phase 3A
 
 [Stationary grazing](landscape/seasonal/Grazing.md) · Added individual feeding, shared forage allocation, energy and waste records, paired experiments and grazing checkpoints. All 231 tests passed.
+
+## 2026-12-23 · Phase 3B
+
+[Autonomous foraging](landscape/seasonal/Foraging.md) · Added synchronous movement, local perception, exploration, travel budgets and replay. All 236 tests passed and the Phase 3A stationary records reproduced exactly.

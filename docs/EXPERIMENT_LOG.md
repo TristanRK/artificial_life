@@ -309,3 +309,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-23 · Phase 3A
 
 [Stationary grazing](landscape/seasonal/Grazing.md) · Across six weather seeds at 10 g/m² stubble, energy demand first went unmet on day 4 or 5 for a lone stationary grazer and day 3 for four sharing one cell. These are demand tests without mortality.
+
+## 2026-12-23 · Phase 3B
+
+[Autonomous foraging](landscape/seasonal/Foraging.md) · Across 24 matched starts with 12 grazers, directed animals shared cells on 35.6% of animal-days versus 17.0% for random movement. The difference persisted with free travel.
