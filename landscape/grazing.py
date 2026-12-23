@@ -13,7 +13,10 @@ from .integrated import Integrated
 from .foraging import CELL_M, Movement, move, food_values, diet
 
 CELL_M2 = CELL_M**2
-REVISION = 'grazing-6'
+REVISION = 'grazing-7'
+GROWTH_MJ_PER_KG = 12.
+MAX_GROWTH_KG = .5
+NEWBORN_SCALE = .2
 
 
 @dataclass(frozen=True)
@@ -56,6 +59,7 @@ class Grazer:
     failures: int = 0
     tissue_loss_mj: float = 0.
     juvenile: bool = False
+    adult_body_kg: float | None = None
 
     @property
     def tissue_mj(self):
@@ -68,6 +72,9 @@ class Grazer:
     def __post_init__(self):
         if (type(self.failures) is not int or self.failures<0 or not isinstance(self.name,str) or not self.name or
                 any(type(i) is not int or i<0 for i in (self.row,self.col))
+                or (self.adult_body_kg is not None and
+                    (not math.isfinite(self.adult_body_kg) or self.adult_body_kg<=self.traits.body_kg
+                     or not self.juvenile))
                 or not 0<=self.tissue_loss_mj<=self.traits.tissue_capacity_mj
                 or not 0<=self.reserve_mj<=self.traits.capacity_mj):
             raise ValueError('Invalid grazer identity, location or reserve')
@@ -76,7 +83,15 @@ class Grazer:
         t = self.traits
         need = t.maintenance_mj + t.capacity_mj - self.reserve_mj
         need += self.tissue_loss_mj/t.storage_efficiency
-        return min(t.body_kg*t.max_fraction, need/(t.yield_mj*quality))
+        growth = self.growth_limit
+        return min(t.body_kg*t.max_fraction*(1.4 if growth else 1.),
+                   (need+growth*GROWTH_MJ_PER_KG)/(t.yield_mj*quality))
+
+    @property
+    def growth_limit(self):
+        if self.adult_body_kg is None:
+            return 0.
+        return min(MAX_GROWTH_KG,self.adult_body_kg-self.traits.body_kg)
 
 
 def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
@@ -129,7 +144,21 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
             if not abs(error)<1e-10:
                 raise ArithmeticError('Grazer energy mismatch')
             failures = a.failures+1 if request>0 and energy<t.maintenance_mj else 0
-            updated.append(Grazer(a.name,y,x,end,t,failures,loss,a.juvenile))
+            growth = min(a.growth_limit,max(0.,surplus-rebuilt/t.storage_efficiency)/GROWTH_MJ_PER_KG)
+            growth_energy = growth*GROWTH_MJ_PER_KG
+            heat -= growth_energy
+            target = a.adult_body_kg
+            juvenile = a.juvenile
+            if growth:
+                body_kg = t.body_kg+growth
+                scale = body_kg/t.body_kg
+                grown = replace(t,body_kg=body_kg,maintenance_mj=t.maintenance_mj*scale,
+                                capacity_mj=t.capacity_mj*scale)
+                loss += grown.tissue_capacity_mj-t.tissue_capacity_mj
+                t = grown
+                if body_kg >= target:
+                    target,juvenile = None,False
+            updated.append(Grazer(a.name,y,x,end,t,failures,loss,juvenile,target))
             record = dict(day=world.day+1,name=a.name,row=y,col=x,body_kg=updated[-1].mass_kg,
                           tissue_mj=updated[-1].tissue_mj,mobilised_mj=draw,
                           rebuilt_mj=rebuilt,heat_mj=heat,
@@ -138,7 +167,9 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
                           accessible_kg=available,request_kg=request,intake_kg=intake,
                           digested_kg=digested,faeces_kg=intake-digested,
                           initial_mj=a.reserve_mj,assimilated_mj=energy,spent_mj=spent,
-                          unmet_mj=t.maintenance_mj-spent,reserve_mj=end)
+                          unmet_mj=a.traits.maintenance_mj-spent,reserve_mj=end)
+            if a.adult_body_kg is not None:
+                record.update(growth_kg=growth,growth_mj=growth_energy,matured=not juvenile)
             for tag,fraction,share in zip(world.strategies,fractions,mix):
                 record[tag+'_present'] = int(fraction>0)
                 record[tag+'_accessible_kg'] = available*fraction
@@ -190,7 +221,7 @@ class GrazingTrial:
             for r in records:
                 r.update(trips[r['name']])
                 error = r['dawn_mj']+r['assimilated_mj']-r['travel_mj']-r['spent_mj']-r['reserve_mj']
-                error += r['dawn_tissue_mj']-r['tissue_mj']-r['heat_mj']
+                error += r['dawn_tissue_mj']-r['tissue_mj']-r['heat_mj']-r.get('growth_mj',0.)
                 if not abs(error)<1e-10:
                     raise ArithmeticError('Travel and feeding budget failed')
             w.step()
@@ -214,16 +245,17 @@ class GrazingTrial:
     def apply_births(self, records):
         """Transfer reserve energy to a smaller, nonbreeding juvenile."""
         paid = {r['name'] for r in records if r['unmet_mj'] <= 1e-8}
+        matured = {r['name'] for r in records if r.get('matured')}
         streaks = {}
         herd, newborns = [], []
         for parent in self.animals:
-            if not parent.juvenile:
+            if not parent.juvenile and parent.name not in matured:
                 t = parent.traits
                 healthy = (t.tissue_capacity_mj > 0 and parent.tissue_mj >= .9*t.tissue_capacity_mj
                            and parent.name in paid and parent.reserve_mj >= .75*t.capacity_mj)
                 streak = self.good_condition_days.get(parent.name,0)+1 if healthy else 0
                 if streak >= 60 and len(self.animals)+len(newborns) < 64:
-                    scale = .2
+                    scale = NEWBORN_SCALE
                     traits = replace(t,body_kg=t.body_kg*scale,
                                      maintenance_mj=t.maintenance_mj*scale,
                                      capacity_mj=t.capacity_mj*scale)
@@ -232,7 +264,8 @@ class GrazingTrial:
                     cost = tissue+liquid
                     if parent.reserve_mj >= cost:
                         child = Grazer(f'birth-{len(self.births)+1}',parent.row,parent.col,liquid,traits,
-                                       tissue_loss_mj=traits.tissue_capacity_mj-tissue,juvenile=True)
+                                       tissue_loss_mj=traits.tissue_capacity_mj-tissue,juvenile=True,
+                                       adult_body_kg=t.body_kg)
                         parent = replace(parent,reserve_mj=parent.reserve_mj-cost)
                         newborns.append(child)
                         self.births.append(dict(day=self.world.day,name=child.name,parent=parent.name,
@@ -275,11 +308,17 @@ class GrazingTrial:
     def load(cls,path):
         with ZipFile(path) as z, TemporaryDirectory() as tmp:
             data = json.loads(z.read('grazing.json'))
-            if data['version'] not in (REVISION,'grazing-5','grazing-4','grazing-3','grazing-2','stationary-grazing-1'):
+            if data['version'] not in (REVISION,'grazing-6','grazing-5','grazing-4','grazing-3','grazing-2','stationary-grazing-1'):
                 raise ValueError('Unknown grazing checkpoint')
             file = Path(tmp)/'world.npz'
             file.write_bytes(z.read('world.npz'))
-            animals = [Grazer(**{**a,'traits':Physiology(**a['traits'])}) for a in data['animals']]
+            animals = []
+            for values in data['animals']:
+                traits = Physiology(**values['traits'])
+                values = dict(values,traits=traits)
+                if data['version']=='grazing-6' and values.get('juvenile'):
+                    values.setdefault('adult_body_kg',traits.body_kg/NEWBORN_SCALE)
+                animals.append(Grazer(**values))
             trial = cls(Integrated.load(file),animals,data['residual'],
                         starvation_days=data.get('starvation_days'),
                         reproduction=data.get('reproduction',False))

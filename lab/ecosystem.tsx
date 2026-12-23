@@ -26,6 +26,7 @@ type Grazer = {
   row: number;
   col: number;
   mass_kg: number;
+  juvenile: boolean;
   tissue_mj: number;
   reserve_mj: number;
   traits: {
@@ -202,6 +203,7 @@ function GrazerInspector({
       {grazer && (
         <>
           <p>
+            {grazer.juvenile ? "Juvenile" : "Adult"} ·{" "}
             {grazer.mass_kg.toFixed(1)} kg body mass ·{" "}
             {percent(capacity ? grazer.tissue_mj / capacity : null)} tissue
             reserve · {grazer.reserve_mj.toFixed(2)} MJ short-term energy

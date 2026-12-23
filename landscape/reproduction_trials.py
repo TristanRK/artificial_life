@@ -27,6 +27,7 @@ def run(task):
                              reproduction=reproduction).run(DAYS)
         rows.append(dict(n=n,weather=weather,seed=seed,reproduction=reproduction,
                          births=len(trial.births),deaths=len(trial.deaths),
+                         matured=sum(r.get("matured",False) for r in trial.history),
                          peak=max([4]+[size for _,size in trial.population]),survivors=len(trial.animals)))
     return rows
 
@@ -46,4 +47,4 @@ if __name__=='__main__':
     rich = rich_control()
     print('Rich control birth days:',[event['day'] for event in rich.births])
     with ProcessPoolExecutor(3) as pool:
-        write('reproduction_trials.csv',[row for rows in pool.map(run,product((12,24),range(6))) for row in rows])
+        write('maturation_trials.csv',[row for rows in pool.map(run,product((12,24),range(6))) for row in rows])

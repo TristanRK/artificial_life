@@ -30,3 +30,23 @@ class ReproductionTests(TestCase):
         self.assertEqual(trial.births,restored.births)
         self.assertEqual(trial.population,restored.population)
         self.assertEqual(len(trial.births),2)
+
+    def test_juvenile_growth_budget_and_second_generation(self):
+        trial = rich_control(60)
+        child = next(a for a in trial.animals if a.juvenile)
+        trial.animals = [child]
+        trial.world.plants.fill(0)
+        trial.run(1)
+        self.assertEqual(trial.animals[0].traits.body_kg,child.traits.body_kg)
+        for _ in range(500):
+            trial.world.plants[0,0,5,5] = 500.
+            trial.run(1)
+            if len(trial.births)>1:
+                break
+        matured = [r for r in trial.history if r.get('matured')]
+        self.assertEqual(len(matured),1)
+        self.assertEqual(trial.births[-1]['parent'],child.name)
+        self.assertGreaterEqual(trial.births[-1]['day']-matured[0]['day'],60)
+        growth = [r for r in trial.history if r.get('growth_kg',0)>0]
+        self.assertAlmostEqual(sum(r['growth_kg'] for r in growth),148.)
+        self.assertAlmostEqual(sum(r['growth_mj'] for r in growth),148.*12.)

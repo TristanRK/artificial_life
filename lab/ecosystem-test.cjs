@@ -228,6 +228,8 @@ const assert = require("node:assert/strict");
     await hit("+30d");
     await page.getByText("Experiment births (2)").waitFor();
     assert.equal(await markers(0).count(), 6);
+    await page.getByLabel("Inspect grazer").selectOption("0:birth-1");
+    await page.getByText(/Juvenile · .* kg body mass/).waitFor();
     assert.equal(await markers(1).count(), 0);
     await hit("Save pair");
     const birthPositions = await positions();

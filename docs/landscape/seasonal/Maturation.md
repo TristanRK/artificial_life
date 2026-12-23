@@ -1,0 +1,20 @@
+# Phase 3H · Food-funded maturation
+
+Juveniles can now grow and enter the breeding population. Growth uses the day's surplus energy after maintenance, liquid reserve refilling and tissue restoration. A juvenile can build at most 0.5 kg of reference mass per day at a cost of 12 MJ/kg. Its intake ceiling is 40% higher per kg than an adult's while it grows. As reference mass increases, maintenance and storage capacities rise in proportion. New reserve capacity begins empty, so growing does not create liquid energy or tissue energy.
+
+The feeding ledger tracks growth expenditure separately from heat and tissue restoration. At the parent's adult reference mass, the offspring begins using the adult intake ceiling. It can breed after meeting the existing 60-day condition rule. The inspector distinguishes juveniles from adults. Older reproduction checkpoints load with the adult mass target inferred from the original 20% birth-size rule. New checkpoints save the remaining growth target explicitly.
+
+## Verification and seasonal results
+
+In the replenished forage control, an adult gave birth on day 60. We isolated its offspring and continued replenishing its cell. It matured on day 407 and produced a second-generation grazer on day 467. The automated test also inserts a day without forage and checks that growth stops, the full 148 kg of reference growth costs 1,776 MJ, and the offspring can breed once mature.
+
+The [seasonal sweep](maturation_trials.csv) reuses the four-grazer experiment from the [initial reproduction study](Reproduction.md). Each row below pools 12 runs with mortality and reproduction enabled, starting on day 60 and ending 365 days later.
+
+| Width | Births | Deaths | Maturations | Survivors |
+|---|---:|---:|---:|---:|
+| 96 m | 7 | 55 | 0 | 0 |
+| 192 m | 46 | 92 | 0 | 2 |
+
+Neither landscape supported maturation during this window. Even under replenished forage the tested juvenile needed 347 days from birth to maturity. The annual runs leave less time after birth, and seasonal shortages can halt growth. These results establish a working lifecycle under a controlled food supply. Multiyear population persistence and field calibration remain open. The growth cost, appetite multiplier, scaling and starvation threshold are experimental choices.
+
+Regenerate the sweep with `python3 -m landscape.reproduction_trials`.

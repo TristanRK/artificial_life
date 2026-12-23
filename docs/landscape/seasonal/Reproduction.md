@@ -22,3 +22,5 @@ The seasonal sweep starts four healthy adults on day 60, then follows them for 3
 Births occurred in 6 of 12 runs on the smaller landscape and all 12 on the larger one. Survivors are an end-of-window total pooled across runs. Deaths can include newborns. A small number of survivors and a single cycle provide limited evidence about long-term persistence.
 
 Regenerate the [seasonal runs](reproduction_trials.csv) with `python3 -m landscape.reproduction_trials`.
+
+The original experiment used fixed-size juveniles. See [food-funded maturation](Maturation.md) for the current lifecycle and follow-up results.

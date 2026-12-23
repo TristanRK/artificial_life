@@ -6,7 +6,7 @@ port=8740
 url=http://127.0.0.1:$port
 
 compatible_server() {
-    [[ "$(curl -fs --max-time 1 "$url/lab-version")" == '{"ecosystem_protocol":5}' ]]
+    [[ "$(curl -fs --max-time 1 "$url/lab-version")" == '{"ecosystem_protocol":6}' ]]
 }
 
 while ! compatible_server && curl -s --max-time 1 -o /dev/null "$url/"; do

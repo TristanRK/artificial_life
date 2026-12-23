@@ -53,3 +53,5 @@ release, inspection, comparison, save, restore and deterministic replay.
 [Experimental starvation mortality](landscape/seasonal/Starvation.md) is available as an opt-in at grazer release. Branches and checkpoints preserve death events. Reproduction remains the second part of Phase 3H.
 
 [Experimental reproduction](landscape/seasonal/Reproduction.md) adds energy-funded births, herd-size histories and checkpoint replay. Juvenile maturation and multigenerational persistence remain open.
+
+[Food-funded maturation](landscape/seasonal/Maturation.md) closes the experimental lifecycle. A replenished forage control produced a second generation. No juveniles matured in the 365-day seasonal sweep. Phase 3I can profile the integrated workload while multiyear calibration remains open.
