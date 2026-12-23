@@ -33,3 +33,7 @@ Keep simpler mechanisms selectable as controls. Each phase adds validation tests
 
 Field validation continues alongside integration. Keep detailed bud biology
 optional unless it materially changes an experiment's interpretation.
+
+## First release integration
+
+[Architecture review and first release plan](FIRST_RELEASE_PLAN.md) defines Version 0.1 and the Phase 3E–3J sequence.

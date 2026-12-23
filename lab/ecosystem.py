@@ -1,4 +1,5 @@
 """Two synchronized integrated catchments per local browser session."""
+from dataclasses import asdict
 from datetime import datetime
 import json
 import struct
@@ -7,6 +8,8 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 import numpy as np
 from landscape.integrated import Integrated
+from landscape.foraging import Movement
+from landscape.grazing import Grazer, GrazingTrial, Physiology
 from landscape.weather import calendar
 
 SAVES = Path(__file__).parent/'saves'/'ecosystem'
@@ -29,7 +32,7 @@ def pack_frame(frame):
     return b''.join([struct.pack('<I',len(raw)+len(pad)),raw,pad,*chunks])
 
 
-def snapshot(w):
+def snapshot(w, animals=()):
     shoots, reserve, buds, litter = w.plants
     total = shoots.sum(axis=0)
     layers = dict(total=total, fast=shoots[0], saver=shoots[1],
@@ -39,7 +42,9 @@ def snapshot(w):
                   water=w.upper+w.lower)
     last = w.history[-1] if w.history else {}
     recent = w.history[-730:]
-    return dict(layers={k:v.ravel().tolist() for k,v in layers.items()},
+    return dict(grazers=[dict(asdict(a), mass_kg=a.mass_kg, tissue_mj=a.tissue_mj)
+                         for a in animals],
+                layers={k:v.ravel().tolist() for k,v in layers.items()},
                 movement=w.movement, barrier=w.barrier, dry=max(0,w.dry_until-w.day),
                 biomass=float(total.mean()), coverage=float(100*(total>.01).mean()),
                 moisture=float(layers['water'].mean()), uptake=last.get('uptake',0.),
@@ -52,6 +57,14 @@ class EcosystemLab:
     def __init__(self):
         self.reset(0,12,120)
 
+    @property
+    def world(self):
+        return self.active_trial.world
+
+    @property
+    def control(self):
+        return self.control_trial.world
+
     def reset(self,seed,n,day):
         if (type(seed) is not int or not 0<=seed<=999999 or type(n) is not int
                 or n not in (12,24,48) or type(day) is not int or day not in (0,120,365)):
@@ -60,7 +73,9 @@ class EcosystemLab:
         w.configure(dict(weather='seasonal',climate_seed=seed))
         w.run(day)
         w.set_movement('both')
-        self.world, self.control, self.fork = w, w.branch(), day
+        self.active_trial = GrazingTrial(w,[],movement=Movement('directed'),seed=seed)
+        self.control_trial = self.active_trial.branch()
+        self.fork = day
 
     def saves(self):
         return sorted((p.stem for p in SAVES.glob('Day *.zip')),reverse=True)
@@ -72,8 +87,9 @@ class EcosystemLab:
             root = Path(folder)
             with ZipFile(root/'pair.zip','w') as archive:
                 archive.writestr('fork',str(self.fork))
-                for key,w in [('active',self.world),('control',self.control)]:
-                    w.save(root/key)
+                archive.writestr('format','grazing-pair-1')
+                for key,trial in [('active',self.active_trial),('control',self.control_trial)]:
+                    trial.save(root/key)
                     archive.write(root/key,key)
             (root/'pair.zip').rename(SAVES/(name+'.zip'))
         return name
@@ -83,16 +99,25 @@ class EcosystemLab:
             raise ValueError('Unknown ecosystem checkpoint')
         with TemporaryDirectory() as folder, ZipFile(SAVES/(name+'.zip')) as archive:
             fork = int(archive.read('fork'))
-            worlds = []
+            revision = archive.read('format') if 'format' in archive.namelist() else None
+            if revision not in (None,b'grazing-pair-1'):
+                raise ValueError('Unsupported ecosystem checkpoint')
+            trials = []
             for key in ('active','control'):
                 path = Path(folder)/key
                 path.write_bytes(archive.read(key))
-                worlds.append(Integrated.load(path))
-        w,c = worlds
+                if revision:
+                    trials.append(GrazingTrial.load(path))
+                else:
+                    world = Integrated.load(path)
+                    trials.append(GrazingTrial(world,[],movement=Movement('directed'),
+                                               seed=world.settings['climate_seed']))
+        w,c = (trial.world for trial in trials)
         if (w.day!=c.day or not 0<=fork<=w.day or w.z.shape!=c.z.shape
                 or w.strategies!=('fast','saver') or c.strategies!=w.strategies):
             raise ValueError('Incompatible ecosystem pair')
-        self.world,self.control,self.fork = w,c,fork
+        self.active_trial,self.control_trial = trials
+        self.fork = fork
 
     def handle(self,msg):
         w,op = self.world,msg['op']
@@ -102,13 +127,29 @@ class EcosystemLab:
             if type(days) is not int or not 1<=days<=365:
                 raise ValueError('Advance by 1–365 days')
             for _ in range(days):
-                w.step()
-                self.control.step()
+                for trial in (self.active_trial,self.control_trial):
+                    if trial.animals:
+                        trial.run(1)
+                    else:
+                        trial.world.step()
         elif op=='reset':
             self.reset(msg['seed'],msg['n'],msg['day'])
         elif op=='branch':
-            self.control,self.fork = w.branch(),w.day
+            self.control_trial,self.fork = self.active_trial.branch(),w.day
             note = 'Control copied from the experiment'
+        elif op=='release_grazers':
+            count = msg['count']
+            if type(count) is not int or not 1<=count<=16 or self.active_trial.animals:
+                raise ValueError('Release 1–16 grazers into an empty experiment')
+            traits = Physiology(tissue_fraction=.1)
+            rng = np.random.default_rng([w.settings['climate_seed'],w.day])
+            cells = rng.choice(w.z.size,count,replace=False)
+            self.active_trial.animals = [
+                Grazer(str(i+1),*divmod(int(cell),len(w.z)),
+                       reserve_mj=traits.capacity_mj,traits=traits)
+                for i,cell in enumerate(cells)
+            ]
+            note = f'Released {count} grazers'
         elif op=='drought':
             days = msg['days']
             if type(days) is not int or not 0<=days<=730:
@@ -144,4 +185,5 @@ class EcosystemLab:
         w = self.world
         return dict(n=len(w.z),day=w.day,date=calendar(w.day),fork=self.fork,
                     seed=w.settings['climate_seed'],saves=self.saves(),note=note,
-                    active=snapshot(w),control=snapshot(self.control))
+                    active=snapshot(w,self.active_trial.animals),
+                    control=snapshot(self.control,self.control_trial.animals))

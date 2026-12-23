@@ -1,0 +1,34 @@
+# Living Landscape first release
+
+## Architecture review · December 2026
+
+The project is on track toward a spatial ecological laboratory. The usable plant-and-water app already offers seasonal weather, competing plant strategies, dispersal, interventions and paired checkpoints. Grazer experiments established movement, feeding, tissue reserves and energy accounting. The next release brings those capabilities together in the existing Ecosystem view.
+
+The current code is a hybrid. C++ supplies native landscape and water-routing components. Python owns the integrated reference model, animal rules and experiment orchestration. React and TypeScript present snapshots through the lab server. Keep that boundary and profile the integrated workload before moving expensive operations into C++. The current setup needs one authoritative update sequence and checkpoint per world, plus a clear separation between reusable species parameters and individual state. Legacy prototypes remain useful reference points.
+
+Recent seasonal studies exposed a zero-energy movement trap, sensitivity to grazing density and entry date, and the difference between available and reachable forage. The protected travel reserve mitigated deficits under the tested rules, and recovery remains experimental. Continue physiological validation alongside integration.
+
+## Version 0.1 acceptance
+
+From the existing launcher, a user can open a seasonal world, release grazers, observe them moving and feeding, and inspect one animal's condition, intake and energy balance. The user can branch a matched control, apply a drought or vegetation clearance, and compare the outcomes. Saving and reloading restores the plants, animals, clock and random state. Existing plant-only saves still load. Include a documented starter experiment and verify it from a fresh launch.
+
+The review estimated 65–75% completion and 7–12 focused development sessions for this release. These are planning estimates from the review. The largest uncertainty is integration and verification of animal controls and diagnostics.
+
+| Phase | Work and completion check | Initial estimate |
+|---|---|---:|
+| 3E | Shared simulation state, paired checkpoints, common update sequence, rough performance measurements and documented engine boundary | 2–4 sessions |
+| 3F | Add release controls and render grazers on both ecosystem maps | 3–5 sessions |
+| 3G | Select an individual, display latest feeding and energy and add a short history. Verify the complete release workflow | 2–3 sessions |
+| 3H | Model mortality and reproduction with explicit accounting for a self-regulating population | 3–5 sessions |
+| 3I | Profile representative larger worlds and optimise measured bottlenecks | 2–4 sessions |
+| 3J | Refine the application and test usability | 2–4 sessions |
+
+Version 0.2 builds toward self-regulation through mortality, reproduction, competing herbivores and predator-prey feedback. Version 1.0 extends the laboratory with configurable species, ecological networks, nutrient cycling, interventions, evolution, larger workloads and scientific calibration. The review estimated 35–45% and 15–25% respectively, with broad uncertainty at those scopes.
+
+## Phase 3E integration
+
+The Ecosystem service owns two instances of the same grazer trial used for headless experiments. The plant world is held within each trial. Branches copy animals and movement state alongside the environment. A versioned pair archive delegates each side to the grazer checkpoint format. A plant-only pair from the old format loads as two empty trials.
+
+The server accepts a release of 1–16 grazers into an empty experiment and exposes their states for rendering. The initial preset uses directed movement and a provisional 10% tissue pool. The frontend release, selection and inspection workflow follows in Phases 3F and 3G.
+
+A local Python 3.12 timing check advanced paired worlds by 30 days and packed the binary response. Median times over three fresh runs were 42, 61 and 120 ms for 12, 24 and 48 cells per side without grazers. With 16 grazers on the active side they were 94, 106 and 189 ms. This measures the local server model and serializer. Browser rendering, transport and sustained throughput require separate measurements.

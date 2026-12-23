@@ -60,3 +60,33 @@ class EcosystemLabTests(TestCase):
             with self.assertRaises(ValueError):
                 lab.handle(msg)
             self.assertEqual(lab.frame(),start)
+
+    def test_grazer_release_branch_and_replay(self):
+        lab = self.lab
+        released = lab.handle(dict(op='release_grazers',count=4))
+        self.assertEqual(len(released['active']['grazers']),4)
+        self.assertEqual(released['control']['grazers'],[])
+        saved = lab.save()
+        expected = lab.handle(dict(op='advance',days=10))
+        self.assertEqual(len(lab.active_trial.history),40)
+        lab.load(saved)
+        self.assertEqual(expected,lab.handle(dict(op='advance',days=10)))
+        lab.handle(dict(op='branch'))
+        frame = lab.handle(dict(op='advance',days=5))
+        self.assertEqual(frame['active'],frame['control'])
+
+    def test_load_legacy_pair(self):
+        from zipfile import ZipFile
+
+        lab = self.lab
+        expected = lab.frame()
+        root = Path(self.temp.name)
+        with ZipFile(root/'Day legacy.zip','w') as archive:
+            archive.writestr('fork',str(lab.fork))
+            for key,world in [('active',lab.world),('control',lab.control)]:
+                world.save(root/key)
+                archive.write(root/key,key)
+        lab.handle(dict(op='release_grazers',count=1))
+        lab.load('Day legacy')
+        self.assertEqual(lab.frame()['active'],expected['active'])
+        self.assertEqual(lab.frame()['control'],expected['control'])
