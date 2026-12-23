@@ -352,3 +352,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 shoot spread
 
 [Shoot spread](landscape/seasonal/ShootSpread.md) · Compared cell forage on the grazed, ungrazed and stopped-grazing branches. Spread is common to all three. Meal-sized peaks remain only where grazing has not cut them.
+
+## 2026-12-23 · Version 0.2 cell recovery
+
+[Cell recovery](landscape/seasonal/CellRecovery.md) · Tracked the day-365 richest cell through the meal crossing. Stopped grazing lets that cell gain about 0.09 kg a day. The founders die before the cell reaches 4.42 kg.

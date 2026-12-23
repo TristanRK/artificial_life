@@ -405,3 +405,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 shoot spread
 
 [Shoot spread](landscape/seasonal/ShootSpread.md) · At day 365 the ungrazed 192 m control held a 6.03 kg peak and 25 meal cells. The two grazed landscapes held peaks of 2.21 kg and 2.56 kg and no meal cells. Stopping grazing restored a meal only on days 391 and 387, after death on days 384 and 386.
+
+## 2026-12-23 · Version 0.2 cell recovery
+
+[Cell recovery](landscape/seasonal/CellRecovery.md) · The day-365 richest cells held 2.21 kg and 2.56 kg. With grazing stopped they gained a median 0.088 kg and 0.086 kg a day and first held a meal on days 391 and 387, seven days and one day after death. The grazed founders ate those cells on day 366.

@@ -1,0 +1,3 @@
+weather,seed,range_m,row,col,opening_kg,gap_kg,extinction_day,stopped_kg_death,grazed_kg_death,first_stopped_meal_day,first_grazed_meal_day,days_to_stopped_meal,days_after_death,median_stopped_gain_kg,min_stopped_gain_kg,max_stopped_gain_kg,stopped_richest_dawns,follow_dawns_to_meal
+0,0,64.0,2,13,2.2118528400695725,2.2096471599304275,384,3.790461729810421,0.8636804052907143,391,,26,7,0.08829382481189385,0.06986655843178724,0.10406761477982318,27,27
+0,1,64.0,15,9,2.5595094105397367,1.8619905894602633,386,4.348692460457454,0.9172365698151413,387,,22,1,0.08621020568192095,0.06307191147513613,0.0958139638889115,21,23

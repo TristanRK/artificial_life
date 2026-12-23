@@ -15,6 +15,6 @@ While the founders can still move, they eat the current richest cell, so the gra
 
 Stopping grazing at day 365 lets the peak recover faster, but not fast enough. On the death-day dawn the stopped richest cell holds 3.79 kg and 4.36 kg, still below a meal. The first stopped meal appears on day 391 and day 387, one to seven days after death. The first grazed meal appears later, on day 404 and day 400, after the trapped founder has continued to take crumbs from one cell.
 
-The shoots therefore remain below a meal-sized cell because grazing removed the peaks that the ungrazed landscape still holds, and because rain recovery rebuilds those peaks across many cells rather than restoring a 4.42 kg cell before starvation. The 16 m default, maturation cost and starvation rule stay unchanged. The next check is the daily recovery of the richest depleted cell from day 365 to that meal crossing, still without adding species.
+The shoots therefore remain below a meal-sized cell because grazing removed the peaks that the ungrazed landscape still holds, and because rain recovery rebuilds those peaks across many cells rather than restoring a 4.42 kg cell before starvation. The 16 m default, maturation cost and starvation rule stay unchanged. The [cell-recovery check](CellRecovery.md) later found that the richest depleted cell gains about 0.09 kg a day and crosses a meal only after death.
 
 Regenerate the [founder summaries](shoot_spread.csv) and [daily spread censuses](shoot_spread_days.csv) with `python3 -m landscape.shoot_spread`.

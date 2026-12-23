@@ -29,7 +29,9 @@ founders starve. The [partial rain intake check](landscape/seasonal/PartialRainI
 finds that the best cell within 64 m stays below a maintenance meal. The
 [shoot-spread check](landscape/seasonal/ShootSpread.md) finds that grazing
 has cut those peaks below a meal, while the ungrazed landscape still holds
-meal-sized cells.
+meal-sized cells. The [cell-recovery check](landscape/seasonal/CellRecovery.md)
+finds that those peaks gain about 0.09 kg a day and cross a meal only after
+the founders die.
 
 The earlier chronology below is retained.
 
@@ -326,3 +328,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 shoot spread
 
 [Shoot spread](landscape/seasonal/ShootSpread.md) · Recovering shoots are spread on grazed and ungrazed landscapes alike. The ungrazed peaks already hold meals. Grazed peaks stay below 4.42 kg until after the founders die. Next measure the daily recovery of the richest depleted cell.
+
+## 2026-12-23 · Version 0.2 cell recovery
+
+[Cell recovery](landscape/seasonal/CellRecovery.md) · The richest depleted cell gains about 0.09 kg a day once grazing stops. Seed 0 needs 26 days and seed 1 needs 22 days to reach a 4.42 kg meal, and both founders die before that crossing. Next ask whether the founder, after the tissue floor, still occupies the cell that later holds a meal.

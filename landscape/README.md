@@ -107,3 +107,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Partial rain intake](../docs/landscape/seasonal/PartialRainIntake.md) finds that the best cell within 64 m stays below a maintenance meal while the late founders can still move.
 
 [Shoot spread](../docs/landscape/seasonal/ShootSpread.md) finds that grazing has cut recovering peaks below a meal, while the ungrazed landscape still holds meal-sized cells.
+
+[Cell recovery](../docs/landscape/seasonal/CellRecovery.md) finds that the richest depleted cell gains about 0.09 kg a day and crosses a meal only after the founders die.
