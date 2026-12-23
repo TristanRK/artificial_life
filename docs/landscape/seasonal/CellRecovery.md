@@ -15,6 +15,6 @@ Seed 1 opens at 2.56 kg in cell (15, 9). Stopped forage again rises every day to
 
 On the grazed branch the founder eats the tracked cell on day 366, leaving 0.07 kg and 0.06 kg. That cell then stays far below a meal. On the death-day dawn it holds 0.86 kg and 0.92 kg. The ungrazed control already holds more than a meal in the matched cells at day 365.
 
-Daily recovery therefore fails to save the founders because the depleted peak adds only about 0.09 kg a day, while the remaining gap is 1.86–2.21 kg. The 16 m default, maturation cost and starvation rule stay unchanged. The next check is whether the founder, after the tissue floor, still occupies the cell that later crosses a meal, still without adding species.
+Daily recovery therefore fails to save the founders because the depleted peak adds only about 0.09 kg a day, while the remaining gap is 1.86–2.21 kg. The 16 m default, maturation cost and starvation rule stay unchanged. The [floor-occupancy check](FloorOccupancy.md) later found that the trapped founder stays in a different cell from the one that later crosses a meal.
 
 Regenerate the [founder summaries](cell_recovery.csv) and [daily cell records](cell_recovery_days.csv) with `python3 -m landscape.cell_recovery`.

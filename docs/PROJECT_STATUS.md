@@ -31,7 +31,9 @@ finds that the best cell within 64 m stays below a maintenance meal. The
 has cut those peaks below a meal, while the ungrazed landscape still holds
 meal-sized cells. The [cell-recovery check](landscape/seasonal/CellRecovery.md)
 finds that those peaks gain about 0.09 kg a day and cross a meal only after
-the founders die.
+the founders die. The [floor-occupancy check](landscape/seasonal/FloorOccupancy.md)
+finds that after the tissue floor the founder stays in a different cell from
+the one that later holds a meal.
 
 The earlier chronology below is retained.
 
@@ -332,3 +334,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 cell recovery
 
 [Cell recovery](landscape/seasonal/CellRecovery.md) · The richest depleted cell gains about 0.09 kg a day once grazing stops. Seed 0 needs 26 days and seed 1 needs 22 days to reach a 4.42 kg meal, and both founders die before that crossing. Next ask whether the founder, after the tissue floor, still occupies the cell that later holds a meal.
+
+## 2026-12-23 · Version 0.2 floor occupancy
+
+[Floor occupancy](landscape/seasonal/FloorOccupancy.md) · After the tissue floor, each founder stays in the cell it last emptied. That cell holds crumbs, while the first later meal appears 18 m to 97 m away. Next measure whether those later meal cells lie within 64 m of the trapped cell, and within the 16 m default.

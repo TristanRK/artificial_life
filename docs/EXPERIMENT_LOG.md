@@ -409,3 +409,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 cell recovery
 
 [Cell recovery](landscape/seasonal/CellRecovery.md) · The day-365 richest cells held 2.21 kg and 2.56 kg. With grazing stopped they gained a median 0.088 kg and 0.086 kg a day and first held a meal on days 391 and 387, seven days and one day after death. The grazed founders ate those cells on day 366.
+
+## 2026-12-23 · Version 0.2 floor occupancy
+
+[Floor occupancy](landscape/seasonal/FloorOccupancy.md) · After the tissue floor the founders stayed at (13, 8) and (16, 7). Those cells held about 0.03 kg of grazed forage on the last alive dawn. The first stopped meals appeared 97 m and 18 m away, and the first grazed meals appeared 68 m and 79 m away.

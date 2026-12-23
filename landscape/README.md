@@ -109,3 +109,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Shoot spread](../docs/landscape/seasonal/ShootSpread.md) finds that grazing has cut recovering peaks below a meal, while the ungrazed landscape still holds meal-sized cells.
 
 [Cell recovery](../docs/landscape/seasonal/CellRecovery.md) finds that the richest depleted cell gains about 0.09 kg a day and crosses a meal only after the founders die.
+
+[Floor occupancy](../docs/landscape/seasonal/FloorOccupancy.md) finds that after the tissue floor the founder stays in a different cell from the one that later holds a meal.

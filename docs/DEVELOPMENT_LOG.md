@@ -356,3 +356,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 cell recovery
 
 [Cell recovery](landscape/seasonal/CellRecovery.md) · Tracked the day-365 richest cell through the meal crossing. Stopped grazing lets that cell gain about 0.09 kg a day. The founders die before the cell reaches 4.42 kg.
+
+## 2026-12-23 · Version 0.2 floor occupancy
+
+[Floor occupancy](landscape/seasonal/FloorOccupancy.md) · Followed each founder after the tissue floor. The animal stays in the cell it last emptied, while the later meal forms in another cell after death.
