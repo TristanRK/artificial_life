@@ -55,3 +55,7 @@ release, inspection, comparison, save, restore and deterministic replay.
 [Experimental reproduction](landscape/seasonal/Reproduction.md) adds energy-funded births, herd-size histories and checkpoint replay. Juvenile maturation and multigenerational persistence remain open.
 
 [Food-funded maturation](landscape/seasonal/Maturation.md) closes the experimental lifecycle. A replenished forage control produced a second generation. No juveniles matured in the 365-day seasonal sweep. Phase 3I can profile the integrated workload while multiyear calibration remains open.
+
+## Phase 3I performance
+
+[Paired grazer benchmarks](landscape/seasonal/GrazerPerformance.md) measured simulation, snapshots and checkpoints. Checkpoint compression reduced the largest save by 86%. The current scale offers no measured reason for a broad native port.

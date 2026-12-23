@@ -67,7 +67,8 @@ def move(world, animals, residual, movement, rng):
     total = shoots.sum(axis=0)
     available = np.maximum(0.,total-residual)*CELL_M**2/1000
     adaptive = movement.policy=='adaptive'
-    values = food_values(world,movement)
+    values = food_values(world,movement) if adaptive else None
+    best_quality = values.max() if adaptive else 1.
     arrivals, trips = [], {}
     for a in sorted(animals,key=lambda animal:animal.name):
         unit_cost = a.mass_kg*movement.cost_per_kg_m
@@ -83,19 +84,22 @@ def move(world, animals, residual, movement, rng):
         reach = movement.travel_m if search else min(movement.travel_m,movement.vision_m)
         if movement.policy=='stationary' or rest:
             reach = 0.
+        travel_energy = a.reserve_mj+a.tissue_mj
         candidates = [(r,c,d) for r,c,d in destinations(a.row,a.col,reach,world.z.shape)
-                      if d*unit_cost <= a.reserve_mj+a.tissue_mj]
-        if not search and not rest:
+                      if d*unit_cost <= travel_energy]
+        if not search and not rest and len(candidates)>1:
+            request = a.request(best_quality)
+            yield_mj = a.traits.yield_mj
             if adaptive:
                 scores = []
                 for r,c,d in candidates:
                     supply = shoots[:,r,c]*(available[r,c]/max(total[r,c],1e-30))
-                    amount = min(a.request(values.max()),available[r,c])
+                    amount = min(request,available[r,c])
                     mix = diet(supply,amount,values,True)
-                    benefit = amount*a.traits.yield_mj*float(mix@values)
+                    benefit = amount*yield_mj*float(mix@values)
                     scores.append(benefit-(1+4*(1-hunger))*d*unit_cost)
             else:
-                scores = [min(a.request(),available[r,c])*a.traits.yield_mj-d*unit_cost
+                scores = [min(request,available[r,c])*yield_mj-d*unit_cost
                           for r,c,d in candidates]
             best = max(scores)
             candidates = [dest for dest,s in zip(candidates,scores) if s==best]

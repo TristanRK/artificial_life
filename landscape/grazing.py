@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 
@@ -103,6 +103,7 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
     if len(set(a.name for a in animals))!=len(animals):
         raise ValueError('Grazer names must be unique')
     values = food_values(world,movement)
+    best_quality = float(values.max())
     groups = {}
     for a in animals:
         groups.setdefault((a.row,a.col),[]).append(a)
@@ -112,7 +113,7 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
         shoots = world.plants[0,:,y,x]
         total = shoots.sum()
         available = max(0.,total-residual)*CELL_M2/1000
-        requests = [0. if a.name in resting else a.request(float(values.max())) for a in group]
+        requests = [0. if a.name in resting else a.request(best_quality) for a in group]
         demand = math.fsum(requests)
         taken = min(available,demand)
         fractions = shoots/total if total else np.zeros_like(shoots)
@@ -302,7 +303,8 @@ class GrazingTrial:
             self.world.save(file)
             with ZipFile(path,'w') as z:
                 z.write(file,'world.npz')
-                z.writestr('grazing.json',json.dumps(data,allow_nan=False))
+                z.writestr('grazing.json',json.dumps(data,allow_nan=False,separators=(',',':')),
+                           compress_type=ZIP_DEFLATED,compresslevel=1)
 
     @classmethod
     def load(cls,path):
