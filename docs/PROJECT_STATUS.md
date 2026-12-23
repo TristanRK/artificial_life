@@ -199,3 +199,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-23 · Phase 3D.1
 
 [Body condition](landscape/seasonal/Condition.md) · Optional tissue reserves support movement, maintenance and recovery. Twelve controlled ration trials show sensitivity to reserve size. Validate recovery rates before mortality.
+
+## Phase 3D.2
+
+[Recovery sensitivity](landscape/seasonal/Recovery.md) · Raising the refeeding intake ceiling by 10% shortened recovery from 130 to 78 days. Adult wildebeest calibration remains open.

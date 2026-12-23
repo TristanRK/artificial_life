@@ -1,84 +1,24 @@
-# Phase 2C.5 · Can plants return after clearance?
+# Phase 3D.2 · How long does a grazer take to regain condition?
 
-Open [Soil & plants](http://127.0.0.1:8740/#valley), select **Gap recovery**
-and leave the soil on moderate patches. Advance to **Year end**, then
-**+1 day**. The outlined square should be empty in both maps. Run the
-decade and compare the gap counts at each year end. Select **Live shoots**
-to see how much vegetation is above ground. The group map also counts
-reserves and buds.
+The Phase 3D.1 grazer loses 17.08 kg (9.2% of starting mass) after 30 days at half maintenance. Full restoration of tissue and liquid energy takes 130 days. Eight deterministic feeding experiments tested how strongly this result depends on assumed physiology. Each changes one input and uses the same feeding engine. Run `python3 -m landscape.recovery_sensitivity` to regenerate the [results](recovery_sensitivity.csv).
 
-## Design
+| Change from baseline | Mass lost by day 30 (kg) | Recovery (days) |
+|---|---:|---:|
+| Baseline | 17.08 | 130 |
+| Refeeding intake ceiling +10% | 17.08 | 78 |
+| Refeeding intake ceiling +20% | 17.08 | 55 |
+| Maintenance during restriction −10% | 13.28 | 105 |
+| Storage efficiency 60% / 80% | 17.08 / 17.08 | 149 / 116 |
+| Tissue energy 22 / 30 MJ per kg | 18.50 / 15.01 | 120 / 130 |
 
-The [paired valley](H04b10.md) uses 8 m cells. All treatments start
-with a common year of growth. At dawn on day 1 of year two we transfer
-the shoots, reserves and buds of both groups in the central 32 × 32 m
-square to litter. We leave soil and water intact. No seeds survive from
-an earlier season. A return requires immigration.
+At baseline, feeding supplies at most 39.07 MJ/day against 33.35 MJ/day of maintenance. A 10% rise in intake raises the surplus from 5.72 to 9.63 MJ/day. At 22 MJ/kg the tissue pool empties during restriction. The shorter recovery reflects its smaller starting energy content and the model's treatment of unpaid maintenance after exhaustion.
 
-The [experiment](recovery.csv) crosses three weather sequences and
-three moderate soil patterns. Each combination runs for ten years with
-three treatments. The first two are visible in the lab.
+## Evidence and interpretation
 
-- **Moving seeds** split equally between four neighbours. Shares directed
-  out of the valley remain at the source. Seeds move at most 8 m per year.
-- **Local seeds** stay in the parent cell. This control uses the same
-  reproductive rules and isolates the effect of transport.
-- **No seeds** skips reproduction to retain the original plant dynamics
-  outside the clearing.
+In Etosha, eight of ten wet-season wildebeest had marrow fat above 88%, and six of ten dry-season animals had marrow fat above 78%. These are tissue-specific measurements from seasonal samples with different reporting thresholds. Estimating a seasonal change in whole-body mass or a recovery time would require repeated weights or an independently validated conversion. [Etosha wildebeest ecology study](https://the-eis.com/elibrary/sites/default/files/downloads/literature/Aspects%20of%20wildebeest%20Connochaetes%20taurinus%20ecology%20in%20the%20Etosha%20National%20Park_1997.pdf)
 
-## Experimental assumptions
+Growing red deer stags fed 70% of control intake in winter subsequently ate more, gained weight faster and converted food more efficiently during summer refeeding. A female red deer study also detected seasonal variation in heart rate after accounting for activity and diet. These observations motivate testing appetite and maintenance responses. The numerical multipliers above are exploratory choices for adult wildebeest. [Stag restriction and refeeding](https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/winter-food-restriction-and-summer-compensation-in-red-deer-stags-cervus-elaphus/65C41B9A1BC5763DBB8E1733612716B8) · [Female red deer seasonal physiology](https://www.over-reeen.nl/Portals/0/artikelen/fysiologie_ree/engels/regulation_of_heart_rate_and_rumen_temperature_in_red_deer.pdf)
 
-At dawn on day 120 of years 2–10 each group allocates 5% of shoots above
-15 g/m² to seeds. Both groups disperse before either recruits. Per cell,
-the combined establishment limit is 2 g/m² times the fraction of the
-400 g/m² shoot capacity still open times upper-layer water availability
-(linear from zero to 10 mm, then saturated). Groups share this limit
-in proportion to arrivals. Group allocations below 0.02 g/m² fail.
-Successful mass becomes shoots (60%), reserves (30%) and buds (10%).
-Failed mass becomes litter at the destination. The existing daily water
-competition and plant budgets then run as usual.
+Fat, protein and water contribute differently to observed weight change. The existing 26.36 MJ/kg coefficient represents mixed cattle tissue. A single density cannot identify when a wildebeest switches from fat to muscle mobilisation. Longitudinal adult mass, intake and an independent measure of fat or lean tissue would constrain those processes. [National Academies body composition and energy estimates](https://www.ncbi.nlm.nih.gov/books/NBK600598/)
 
-These synthetic assumptions describe a pulse of propagule biomass.
-There is no persistent seed bank, individual germination probability
-or long-distance transport. The timing and rates have no field calibration.
-Each pulse checks conservation across the valley for each group.
-
-## Measurements
-
-Rows report conditions after days 1, 120 and 365 in years 2–10. Occupied
-cells exceed 0.01 g/m² combined living mass. Group counts use the same
-threshold separately. Shared cells exceed it for both. Living and valley
-are mean living mass in g/m² within the gap and across the whole valley.
-The residual is cumulative water imbalance in mm. Annual reseeding can
-maintain occupancy without a self-sustaining population.
-
-Reproduce with `make -C landscape`, then `python3 -m landscape.recovery`.
-
-## Results across nine weather and soil combinations
-
-Neither control had any occupied gap cells at any recorded point.
-That follows directly from the clearance and lack of immigration.
-With movement, the gap filled in stages. Counts below are medians
-with ranges across scenarios. Mass is the median across gap means.
-
-| Year end | Occupied out of 16 | Shallow group | Deep group | Living g/m² |
-|---|---:|---:|---:|---:|
-| 2 | 10 (10–12) | 0 | 10 (10–12) | 9.72 |
-| 3 | 16 (10–16) | 0 | 16 (10–16) | 35.75 |
-| 4 | 16 | 3 (0–4) | 16 | 46.65 |
-| 10 | 16 | 0 | 16 | 51.15 |
-
-On day 120 of year three, shallow plants occupied 5–10 cells in
-every run. By year end none remained above threshold. The deep group
-occupied every cell at every year end from year four onward. The
-largest absolute water residual across all 729 observations was below
-4 × 10⁻¹⁰ mm.
-
-This is evidence for spatial recovery under the chosen assumptions.
-It leaves open whether recruitment timing, the initial split between
-shoots and reserves, or later resource competition limits shallow
-persistence. Next, stop immigration after recovery and follow recruits
-through the dry season before changing the biological rules.
-
-[Phase 2C.5b](Recruitment.md) follows recovery after blocking immigration
-and distinguishes new recruitment from remaining tissue below threshold.
+Treat 130 days as a conditional benchmark. The strongest test would pair adult wildebeest intake during refeeding with serial mass and condition observations. Carry the uncertainty in intake through future seasonal trials before using condition to assign mortality.
