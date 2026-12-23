@@ -203,3 +203,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## Phase 3D.2
 
 [Recovery sensitivity](landscape/seasonal/Recovery.md) · Raising the refeeding intake ceiling by 10% shortened recovery from 130 to 78 days. Adult wildebeest calibration remains open.
+
+## Phase 3D.3
+
+[Seasonal recovery](landscape/seasonal/SeasonalRecovery.md) · In 108 matched runs, a higher intake ceiling increased temporary recovery for lone grazers. Groups of four and twelve ended with exhausted tissue stores across all ceilings.

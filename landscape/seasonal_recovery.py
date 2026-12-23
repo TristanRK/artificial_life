@@ -1,23 +1,54 @@
-"""Separate post-drought uptake and dormancy cues from prior establishment."""
+"""Matched seasonal refeeding trials after a common restriction history."""
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
+from itertools import product
+from statistics import mean
+
+import numpy as np
+
+from .condition_trials import restriction
+from .foraging import Movement
+from .grazing import Grazer, GrazingTrial, Physiology
 from .integrated import Integrated
-from .seasonal_competition import season
 from .spatial_check import write
 
-
-def compare(seed):
-    base = Integrated(n=12, seed=0)
-    base.configure(dict(weather='seasonal', climate_seed=seed))
-    base.run(365)
-    after = base.branch()
-    after.dry_until = after.day+730
-    after.run(730)
-    for label, initial in [('control',base), ('exclusion',after)]:
-        for name in ('fast','fast_deep_uptake','fast_deep_signal','fast_deep'):
-            w = initial.branch()
-            # Diagnostic intervention on a single group. Keep every pool intact.
-            w.strategies = (name,)
-            yield from season(w,name,seed,label,180)
+DAYS = 160
 
 
-if __name__ == '__main__':
-    write('seasonal_recovery.csv',[row for seed in range(6) for row in compare(seed)])
+def scenario(weather):
+    traits = Physiology(tissue_fraction=.1)
+    restricted = list(restriction(.1,.5,recovery=0))[-1]
+    loss = traits.tissue_capacity_mj-restricted['tissue_mj']
+    world = Integrated(n=12,strategies=('fast','saver'),movement='both')
+    world.configure(dict(weather='seasonal',climate_seed=weather))
+    world.run(120)
+    rows = []
+    for seed,count,boost in product(range(2),(1,4,12),(0,10,20)):
+        cells = np.random.default_rng(200+seed).choice(144,12,replace=False)
+        refeeding = replace(traits,max_fraction=traits.max_fraction*(1+boost/100))
+        animals = [Grazer(str(i),*divmod(int(cell),12),reserve_mj=restricted['reserve_mj'],
+                          traits=refeeding,tissue_loss_mj=loss)
+                   for i,cell in enumerate(cells[:count])]
+        trial = GrazingTrial(world.branch(),animals,movement=Movement('directed'),seed=100+seed)
+        trial.run(DAYS)
+        first = {}
+        for record in trial.history:
+            if (record['condition'] >= 1-1e-10
+                    and record['reserve_mj'] >= traits.capacity_mj-1e-8):
+                first.setdefault(record['name'],record['day']-120)
+        recovered = sum(a.tissue_loss_mj < 1e-8
+                        and a.reserve_mj >= traits.capacity_mj-1e-8 for a in trial.animals)
+        rows.append(dict(weather=weather,seed=seed,count=count,boost_pct=boost,
+                         intake_kg=mean(r['intake_kg'] for r in trial.history),
+                         unmet_mj=mean(r['unmet_mj'] for r in trial.history),
+                         final_mass_kg=mean(a.mass_kg for a in trial.animals),
+                         mass_change_kg=loss/traits.tissue_mj_per_kg+
+                         mean(a.mass_kg-traits.body_kg for a in trial.animals),
+                         reached_full=len(first),full_at_end=recovered,
+                         first_full_day=min(first.values(),default=None)))
+    return rows
+
+
+if __name__=='__main__':
+    with ProcessPoolExecutor(3) as pool:
+        write('seasonal_recovery.csv',[row for rows in pool.map(scenario,range(6)) for row in rows])
