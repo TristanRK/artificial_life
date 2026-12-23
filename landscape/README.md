@@ -63,3 +63,5 @@ continuous plant model, checkpoint example and paired rain exclusion results.
 opt-in mixed stand, per-strategy water and mass records and recovery controls.
 
 [Phase 2D.3](../docs/landscape/seasonal/Recolonisation.md) adds optional paid runners, seeds and arrival barriers for headless recovery experiments.
+
+[Phase 3A](../docs/landscape/seasonal/Grazing.md) introduces stationary grazers, dry matter and energy ledgers, and checkpoint replay on the 12 × 12 reference.

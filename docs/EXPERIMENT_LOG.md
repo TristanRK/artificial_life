@@ -305,3 +305,7 @@ peak pond depth while changing total surface export very little.
 ## 2026-12-22 · Phase 2D.5
 
 [Integrated readiness](landscape/seasonal/Readiness.md) · All nine paired replays and 120 archived censuses matched. Median conservative cover inside the disturbed square at year-six wet end was 100%, 96.88% and 79.69% across ascending resolutions.
+
+## 2026-12-23 · Phase 3A
+
+[Stationary grazing](landscape/seasonal/Grazing.md) · Across six weather seeds at 10 g/m² stubble, energy demand first went unmet on day 4 or 5 for a lone stationary grazer and day 3 for four sharing one cell. These are demand tests without mortality.

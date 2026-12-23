@@ -183,3 +183,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-22 · Phase 2D.5
 
 [Integrated readiness](landscape/seasonal/Readiness.md) · Phase 2D complete for controlled experiments. Begin with a single grazer bite on the 12 × 12 reference. Cross-grid recovery remains sensitive to spatial scale.
+
+## 2026-12-23 · Phase 3A
+
+[Stationary grazing](landscape/seasonal/Grazing.md) · Stationary feeding is available headlessly. Next compare movement against the same fixed-cell controls in Phase 3B.

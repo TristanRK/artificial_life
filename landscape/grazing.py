@@ -1,0 +1,157 @@
+"""Phase 3A. One stationary daily feeding bout before the plant update."""
+from copy import deepcopy
+from dataclasses import asdict, dataclass
+import json
+import math
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+import numpy as np
+
+from .integrated import Integrated
+
+CELL_M2 = 8.**2
+REVISION = 'stationary-grazing-1'
+
+
+@dataclass(frozen=True)
+class Physiology:
+    body_kg: float = 185.
+    maintenance_mj: float = 33.35
+    max_fraction: float = .028
+    digestibility: float = .51
+    # Reference ME per kg ingested, divided by the digestible fraction.
+    mj_per_kg_digested: float = 33.35/(185*.0239*.51)
+    capacity_mj: float = 3*33.35
+
+    def __post_init__(self):
+        if (not all(math.isfinite(v) and v>0 for v in asdict(self).values())
+                or self.digestibility>1 or self.max_fraction>1):
+            raise ValueError('Invalid grazer physiology')
+
+    @property
+    def yield_mj(self):
+        return self.digestibility*self.mj_per_kg_digested
+
+
+@dataclass(frozen=True)
+class Grazer:
+    name: str
+    row: int
+    col: int
+    reserve_mj: float = 1.5*33.35
+    traits: Physiology = Physiology()
+
+    def __post_init__(self):
+        if (not isinstance(self.name,str) or not self.name or
+                any(type(i) is not int or not 0<=i<12 for i in (self.row,self.col))
+                or not 0<=self.reserve_mj<=self.traits.capacity_mj):
+            raise ValueError('Invalid grazer identity, location or reserve')
+
+    def request(self):
+        t = self.traits
+        need = t.maintenance_mj + t.capacity_mj - self.reserve_mj
+        return min(t.body_kg*t.max_fraction, need/t.yield_mj)
+
+
+def feed(world, animals, residual=10.):
+    """Debit live shoots only, returning updated grazers and individual records."""
+    if (world.z.shape!=(12,12) or world.plants is None or
+            not math.isfinite(residual) or residual<0):
+        raise ValueError('Expected the planted 12 × 12 reference and nonnegative stubble')
+    if len(set(a.name for a in animals))!=len(animals):
+        raise ValueError('Grazer names must be unique')
+    groups = {}
+    for a in animals:
+        groups.setdefault((a.row,a.col),[]).append(a)
+    updated,records,changes = [],[],[]
+    for (y,x), group in sorted(groups.items()):
+        group.sort(key=lambda a:a.name)
+        shoots = world.plants[0,:,y,x]
+        total = shoots.sum()
+        available = max(0.,total-residual)*CELL_M2/1000
+        requests = [a.request() for a in group]
+        demand = math.fsum(requests)
+        taken = min(available,demand)
+        fractions = shoots/total if total else np.zeros_like(shoots)
+        remaining = np.maximum(0., shoots-fractions*taken*1000/CELL_M2)
+        if not abs((shoots-remaining).sum()*CELL_M2/1000-taken)<1e-10:
+            raise ArithmeticError('Plant debit mismatch')
+        changes.append((y,x,remaining))
+        for a,request in zip(group,requests):
+            t = a.traits
+            intake = taken*(request/demand)
+            digested = intake*t.digestibility
+            energy = digested*t.mj_per_kg_digested
+            spent = min(t.maintenance_mj,a.reserve_mj+energy)
+            end = min(t.capacity_mj,a.reserve_mj+energy-spent)
+            if not abs(a.reserve_mj+energy-spent-end)<1e-10:
+                raise ArithmeticError('Grazer energy mismatch')
+            updated.append(Grazer(a.name,y,x,end,t))
+            record = dict(day=world.day+1,name=a.name,row=y,col=x,body_kg=t.body_kg,
+                          accessible_kg=available,request_kg=request,intake_kg=intake,
+                          digested_kg=digested,faeces_kg=intake-digested,
+                          initial_mj=a.reserve_mj,assimilated_mj=energy,spent_mj=spent,
+                          unmet_mj=t.maintenance_mj-spent,reserve_mj=end)
+            for tag,fraction in zip(world.strategies,fractions):
+                record[tag+'_present'] = int(fraction>0)
+                record[tag+'_accessible_kg'] = available*fraction
+                record[tag+'_kg'] = intake*fraction
+            records.append(record)
+    for y,x,remaining in changes:
+        world.plants[0,:,y,x] = remaining
+    return updated, records
+
+
+class GrazingTrial:
+    def __init__(self, world, animals, residual=10.):
+        if world.plants is None or world.z.shape != (12,12):
+            raise ValueError('Grazing requires the planted 12 × 12 reference')
+        self.world = world
+        self.animals = list(animals)
+        self.residual = residual
+        self.history = []
+
+    def branch(self):
+        return deepcopy(self)
+
+    def run(self, days):
+        w = self.world
+        for _ in range(days):
+            before = w.plants.sum(axis=(0,2,3))*CELL_M2/1000
+            self.animals, records = feed(w,self.animals,self.residual)
+            w.step()
+            d = w.history[-1]
+            for i,tag in enumerate(w.strategies):
+                key = '' if w.strategies==('fast',) else tag+'_'
+                net = (d[key+'growth']-d[key+'respiration'])*w.z.size*CELL_M2/1000
+                debit = math.fsum(r[tag+'_kg'] for r in records)
+                after = w.plants[:,i].sum()*CELL_M2/1000
+                if not abs(after-before[i]-net+debit)<1e-8:
+                    raise ArithmeticError('Integrated grazing budget failed')
+            self.history.extend(records)
+        return self
+
+    def save(self,path):
+        data = dict(version=REVISION,animals=[asdict(a) for a in self.animals],
+                    residual=self.residual,history=self.history)
+        with TemporaryDirectory() as tmp:
+            file = Path(tmp)/'world.npz'
+            self.world.save(file)
+            with ZipFile(path,'w') as z:
+                z.write(file,'world.npz')
+                z.writestr('grazing.json',json.dumps(data,allow_nan=False))
+
+    @classmethod
+    def load(cls,path):
+        with ZipFile(path) as z, TemporaryDirectory() as tmp:
+            data = json.loads(z.read('grazing.json'))
+            if data['version']!=REVISION:
+                raise ValueError('Unknown grazing checkpoint')
+            file = Path(tmp)/'world.npz'
+            file.write_bytes(z.read('world.npz'))
+            animals = [Grazer(**{**a,'traits':Physiology(**a['traits'])}) for a in data['animals']]
+            trial = cls(Integrated.load(file),animals,data['residual'])
+            trial.history = data['history']
+            return trial

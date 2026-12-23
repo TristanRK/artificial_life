@@ -248,3 +248,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-22 · Phase 2D.5
 
 [Integrated readiness](landscape/seasonal/Readiness.md) · Lossless packed frames, matched backend timings and paired replay across three grids. Production build, Chrome and 223 Python tests passed.
+
+## 2026-12-23 · Phase 3A
+
+[Stationary grazing](landscape/seasonal/Grazing.md) · Added individual feeding, shared forage allocation, energy and waste records, paired experiments and grazing checkpoints. All 231 tests passed.
