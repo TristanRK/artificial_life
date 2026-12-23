@@ -17,6 +17,6 @@ At 16 m most collapsing adults still have maintenance meals on the landscape, ty
 
 The same contrast appears before every founder has collapsed. On the 192 m landscape at day 240, median meal cells are 34 at 16 m and 2 at 64 m, against 156 on the ungrazed branch. By day 300 every 16 m run still holds at least one meal, while 11 of 12 runs at 64 m hold none. Ungrazed runs still hold meals on every landscape at those dates. Longer movement therefore converts a range problem into a landscape depletion problem. It does not create a seasonal surplus that can rebuild tissue.
 
-This diagnosis does not change the 16 m default, maturation cost or starvation rule. The next check is a dry-season budget of consumption against plant regrowth, still without adding species.
+This diagnosis does not change the 16 m default, maturation cost or starvation rule. The [dry-season budget](DrySeasonBudget.md) later found no shoot regrowth to offset grazing. Ungrazed shoots fall through the dry season, and herds still die while those controls hold maintenance meals.
 
 Regenerate the [floor summaries](forage_recovery.csv) and [meal censuses](forage_meals.csv) with `python3 -m landscape.forage_recovery`.

@@ -14,7 +14,9 @@ forage collapse and meals beyond the 16 m travel range. A [travel-range
 sensitivity](landscape/seasonal/TravelRange.md) up to 64 m still leaves every
 herd extinct. The 16 m default is unchanged. The [forage recovery
 diagnosis](landscape/seasonal/ForageRecovery.md) finds that the longer step
-strips maintenance meals from the landscape.
+strips maintenance meals from the landscape. The [dry-season
+budget](landscape/seasonal/DrySeasonBudget.md) finds no shoot regrowth to
+offset that grazing.
 
 The earlier chronology below is retained.
 
@@ -283,3 +285,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 forage recovery
 
 [Forage recovery](landscape/seasonal/ForageRecovery.md) · At 64 m, 72 of 96 collapsing adults have no maintenance meal left on the landscape, while every ungrazed control still holds meals. Next budget dry-season consumption against plant regrowth.
+
+## 2026-12-23 · Version 0.2 dry-season budget
+
+[Dry-season budget](landscape/seasonal/DrySeasonBudget.md) · Ungrazed shoots fall through the dry season on every landscape. On 192 m, four founders eat about 1.2 t while ungrazed shoots lose about 3.8 t, and herds still die while ungrazed controls hold meals. Next budget wet-season consumption against shoot production on the 96 m landscape.

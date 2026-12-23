@@ -324,3 +324,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 forage recovery
 
 [Forage recovery](landscape/seasonal/ForageRecovery.md) · Longer travel lets grazers consume previously unreachable meals. At collapse the remaining forage is usually spread below a maintenance ration.
+
+## 2026-12-23 · Version 0.2 dry-season budget
+
+[Dry-season budget](landscape/seasonal/DrySeasonBudget.md) · Compared dry-season intake with shoot change on grazed and ungrazed branches. Shoots fall through the dry season even without grazers. Herds still die while ungrazed controls hold maintenance meals.

@@ -93,3 +93,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Travel-range sensitivity](../docs/landscape/seasonal/TravelRange.md) finds that steps up to 64 m still leave every two-year herd extinct.
 
 [Forage recovery](../docs/landscape/seasonal/ForageRecovery.md) finds that the longer step strips maintenance meals from the landscape.
+
+[Dry-season budget](../docs/landscape/seasonal/DrySeasonBudget.md) finds no shoot regrowth to offset grazing. Herds still die while ungrazed controls hold meals.

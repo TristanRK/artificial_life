@@ -377,3 +377,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 forage recovery
 
 [Forage recovery](landscape/seasonal/ForageRecovery.md) · With reproduction off, 72 of 96 adults at 64 m reached the tissue floor with no 4.42 kg meal left on the grazed landscape. All 96 ungrazed controls still held meals.
+
+## 2026-12-23 · Version 0.2 dry-season budget
+
+[Dry-season budget](landscape/seasonal/DrySeasonBudget.md) · With reproduction off, all 48 runs went extinct. Ungrazed shoots fell from day 180 to day 365 on every landscape. On 192 m at 16 m, median dry intake was 1,193 kg against an ungrazed shoot loss of 3,836 kg. Median grazed meal cells on day 300 were 3, against 40 on the ungrazed branch.
