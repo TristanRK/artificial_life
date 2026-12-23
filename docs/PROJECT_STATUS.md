@@ -213,3 +213,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 [Seasonal entry dates](landscape/seasonal/RecoveryEntryDates.md) · Entry date strongly changed recovery for lone grazers. In groups of twelve the higher intake ceiling changed the mean longest shortfall by less than a day at each date.
 
 [Landscape size and recovery](landscape/seasonal/RecoveryLandscapeSize.md) · Early shortages eased at fixed count on a 192 m landscape and persisted at fixed density. Late-entry shortages persisted at both widths.
+
+## Annual grazing from full reserves
+
+[Annual grazing](landscape/seasonal/AnnualGrazing.md) · All 624 grazers reached the tissue floor without imposed depletion. At fixed count, the larger landscape delayed depletion. At fixed density, onset was similar.
