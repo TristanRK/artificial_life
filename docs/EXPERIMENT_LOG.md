@@ -397,3 +397,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 rain meal recovery
 
 [Rain meal recovery](landscape/seasonal/RainMealRecovery.md) · Five 192 m founders were alive at day 365. None had a maintenance meal within range on any following dawn. The 16 m founder died on day 372 with the nearest meal still 40 m away. The four 64 m founders died between day 376 and day 386, and the first grazed meal returned between day 400 and day 404.
+
+## 2026-12-23 · Version 0.2 partial rain intake
+
+[Partial rain intake](landscape/seasonal/PartialRainIntake.md) · Weather 0 founders at 64 m ate the richest cell within range on every mobile day. Highest intake was 2.28 kg and 2.67 kg, against a 4.42 kg meal. After the floor, daily intake fell to crumbs and both died on days 384 and 386.

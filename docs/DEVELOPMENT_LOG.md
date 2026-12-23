@@ -344,3 +344,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 rain meal recovery
 
 [Rain meal recovery](landscape/seasonal/RainMealRecovery.md) · Followed the late 192 m founders through the second-year rains. Forage returns after death. No founder reaches a maintenance meal before starvation.
+
+## 2026-12-23 · Version 0.2 partial rain intake
+
+[Partial rain intake](landscape/seasonal/PartialRainIntake.md) · Traced the two 64 m founders that still held tissue at day 365. They reach the richest cell in range, eat less than a maintenance meal, spend tissue, and then cannot move.

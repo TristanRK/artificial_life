@@ -25,7 +25,8 @@ A [one-founder travel check](landscape/seasonal/LoneTravel.md) at 64 m still
 leaves every lone founder dead before day 425. The 16 m default stays. The
 [rain meal recovery check](landscape/seasonal/RainMealRecovery.md) finds that
 the second-year rains do not restore a reachable meal before those late
-founders starve.
+founders starve. The [partial rain intake check](landscape/seasonal/PartialRainIntake.md)
+finds that the best cell within 64 m stays below a maintenance meal.
 
 The earlier chronology below is retained.
 
@@ -314,3 +315,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 rain meal recovery
 
 [Rain meal recovery](landscape/seasonal/RainMealRecovery.md) · The second-year rains do not restore a reachable maintenance meal before the late 192 m founders starve. On 16 m, meals remain 40 m away. On 64 m, the first grazed meal returns only after death. Next trace the partial rain intake of the two 64 m founders that still hold tissue at day 365.
+
+## 2026-12-23 · Version 0.2 partial rain intake
+
+[Partial rain intake](landscape/seasonal/PartialRainIntake.md) · The two 64 m founders that still hold tissue at day 365 eat the richest cell within range. That cell stays below a 4.42 kg meal. After the tissue floor, empty stores stop movement. Next ask why recovering shoots remain spread below a meal-sized cell.
