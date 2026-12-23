@@ -336,3 +336,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 founder count
 
 [Founder-count sensitivity](landscape/seasonal/FounderCount.md) · Compared one founder with four under the 16 m default. One founder survives the wet season and still dies in the first dry season. No run kept a grazer alive for two years.
+
+## 2026-12-23 · Version 0.2 one-founder travel
+
+[One-founder travel](landscape/seasonal/LoneTravel.md) · Repeated the one-founder runs at 64 m. The longer step lets the animal consume the remaining meals. No lone founder reached day 425. The 16 m default remains.

@@ -99,3 +99,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Wet-season budget](../docs/landscape/seasonal/WetSeasonBudget.md) finds that four founders on the 96 m landscape eat through the seasonal shoot stock before the dry season.
 
 [Founder-count sensitivity](../docs/landscape/seasonal/FounderCount.md) finds that one founder survives the wet season and still dies in the first dry season.
+
+[One-founder travel](../docs/landscape/seasonal/LoneTravel.md) finds that a 64 m step still leaves every lone founder dead before day 425.

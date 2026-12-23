@@ -389,3 +389,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 founder count
 
 [Founder-count sensitivity](landscape/seasonal/FounderCount.md) · With reproduction off, all 12 lone founders on each landscape were alive at day 180. Median extinction moved from day 195.5 to day 285.5 on 96 m and from day 298 to day 318 on 192 m. Two-year survivors remained 0.
+
+## 2026-12-23 · Version 0.2 one-founder travel
+
+[One-founder travel](landscape/seasonal/LoneTravel.md) · With reproduction off, a 64 m step left all 24 lone founders dead before day 425. On 192 m, 4 of 12 were alive at day 365, against 1 of 12 at 16 m. On the last dawn, every 64 m landscape held no maintenance meal.

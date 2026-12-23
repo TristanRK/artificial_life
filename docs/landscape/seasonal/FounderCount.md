@@ -19,6 +19,6 @@ The dry season still removes the lone founder. On 96 m, all 12 are alive at day 
 
 On 192 m the lone founder also dies in the first dry season. Median extinction moves from day 298 with four founders to day 318 with one. On the last dawn, 11 of 12 grazed landscapes still hold meals, every ungrazed control holds meals, and none of those meals lies within 16 m. The median nearest meal is 66 m. Lower founder count therefore changes the wet-season outcome on 96 m and delays dry-season death. It does not put a maintenance meal inside the default daily range.
 
-This sensitivity does not change the 16 m default, maturation cost or starvation rule. The next check is the same one-founder design with a 64 m step, because the earlier 64 m result was measured on four founders that consumed the meals they reached.
+This sensitivity does not change the 16 m default, maturation cost or starvation rule. The [one-founder travel check](LoneTravel.md) later found that a 64 m step still leaves every lone founder dead before day 425.
 
 Regenerate the [run summaries](founder_count.csv), [meal censuses](founder_count_meals.csv) and [last-dawn forage](founder_count_floors.csv) with `python3 -m landscape.founder_count`.

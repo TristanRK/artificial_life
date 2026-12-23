@@ -21,6 +21,8 @@ budget](landscape/seasonal/WetSeasonBudget.md) finds that four founders on
 the 96 m landscape eat through the seasonal shoot stock before day 180. The
 [founder-count sensitivity](landscape/seasonal/FounderCount.md) finds that
 one founder survives that wet season and still dies in the first dry season.
+A [one-founder travel check](landscape/seasonal/LoneTravel.md) at 64 m still
+leaves every lone founder dead before day 425. The 16 m default stays.
 
 The earlier chronology below is retained.
 
@@ -301,3 +303,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 founder count
 
 [Founder-count sensitivity](landscape/seasonal/FounderCount.md) · One founder survives the wet season on both landscapes and still dies in the first dry season. Two-year survivors remain 0. On the last dawn, no remaining maintenance meal lies within 16 m. Next repeat the one-founder runs with a 64 m step.
+
+## 2026-12-23 · Version 0.2 one-founder travel
+
+[One-founder travel](landscape/seasonal/LoneTravel.md) · A 64 m step still leaves every lone founder dead before day 425. On the last dawn, every 64 m landscape holds no maintenance meal. Keep the 16 m default. Next ask whether the second-year rains restore a meal before the late 192 m founders starve.
