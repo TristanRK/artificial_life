@@ -66,7 +66,7 @@ class Grazer:
 
     def __post_init__(self):
         if (type(self.failures) is not int or self.failures<0 or not isinstance(self.name,str) or not self.name or
-                any(type(i) is not int or not 0<=i<12 for i in (self.row,self.col))
+                any(type(i) is not int or i<0 for i in (self.row,self.col))
                 or not 0<=self.tissue_loss_mj<=self.traits.tissue_capacity_mj
                 or not 0<=self.reserve_mj<=self.traits.capacity_mj):
             raise ValueError('Invalid grazer identity, location or reserve')
@@ -80,9 +80,10 @@ class Grazer:
 
 def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
     """Debit live shoots only, returning updated grazers and individual records."""
-    if (world.z.shape!=(12,12) or world.plants is None or
+    if (world.plants is None or
             not math.isfinite(residual) or residual<0):
-        raise ValueError('Expected the planted 12 × 12 reference and nonnegative stubble')
+        raise ValueError('Expected a planted landscape and nonnegative stubble')
+    validate_locations(world,animals)
     if len(set(a.name for a in animals))!=len(animals):
         raise ValueError('Grazer names must be unique')
     values = food_values(world,movement)
@@ -147,12 +148,19 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
     return updated, records
 
 
+def validate_locations(world, animals):
+    rows,cols = world.z.shape
+    if any(a.row>=rows or a.col>=cols for a in animals):
+        raise ValueError('Grazer location is outside the landscape')
+
+
 class GrazingTrial:
     def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0):
-        if world.plants is None or world.z.shape != (12,12):
-            raise ValueError('Grazing requires the planted 12 × 12 reference')
+        if world.plants is None:
+            raise ValueError('Grazing requires a planted landscape')
         self.world = world
         self.animals = list(animals)
+        validate_locations(world,self.animals)
         self.residual = residual
         self.history = []
         self.movement = movement

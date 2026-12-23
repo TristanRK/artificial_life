@@ -32,18 +32,18 @@ def entry_metrics(history):
                 days_above_90pct_tissue=sum(r['condition']>=.9 for r in history))
 
 
-def scenario(weather, entry_day=120, *, individual=False):
+def scenario(weather, entry_day=120, *, individual=False, n=12, counts=(1,4,12), boosts=(0,10,20)):
     traits = Physiology(tissue_fraction=.1)
     restricted = list(restriction(.1,.5,recovery=0))[-1]
     loss = traits.tissue_capacity_mj-restricted['tissue_mj']
-    world = Integrated(n=12,strategies=('fast','saver'),movement='both')
+    world = Integrated(n=n,strategies=('fast','saver'),movement='both')
     world.configure(dict(weather='seasonal',climate_seed=weather))
     world.run(entry_day)
     rows = []
-    for seed,count,boost in product(range(2),(1,4,12),(0,10,20)):
-        cells = np.random.default_rng(200+seed).choice(144,12,replace=False)
+    for seed,count,boost in product(range(2),counts,boosts):
+        cells = np.random.default_rng(200+seed).choice(n*n,max(12,max(counts)),replace=False)
         refeeding = replace(traits,max_fraction=traits.max_fraction*(1+boost/100))
-        animals = [Grazer(str(i),*divmod(int(cell),12),reserve_mj=restricted['reserve_mj'],
+        animals = [Grazer(str(i),*divmod(int(cell),n),reserve_mj=restricted['reserve_mj'],
                           traits=refeeding,tissue_loss_mj=loss)
                    for i,cell in enumerate(cells[:count])]
         trial = GrazingTrial(world.branch(),animals,movement=Movement('directed'),seed=100+seed)

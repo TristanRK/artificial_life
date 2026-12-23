@@ -62,9 +62,20 @@ class GrazerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 feed(self.w,animals,stub)
         with self.assertRaises(ValueError):
-            feed(Integrated(n=24),[self.a])
+            feed(self.w,[Grazer("outside",12,5)])
         with self.assertRaises(ValueError):
             Physiology(digestibility=1.1)
+
+    def test_larger_landscape(self):
+        from landscape.foraging import Movement, destinations
+
+        world = Integrated(n=24)
+        animal = Grazer('edge',23,23)
+        trial = GrazingTrial(world,[animal],movement=Movement('directed')).run(2)
+        self.assertEqual(len(trial.history),2)
+        self.assertTrue(all(r['distance_m']<=16 for r in trial.history))
+        self.assertIn((22,23,8.),destinations(23,23,16.,world.z.shape))
+        self.assertTrue(all(r<24 and c<24 for r,c,_ in destinations(23,23,16.,world.z.shape)))
 
     def test_empty_control(self):
         reference = self.w.branch().run(180)

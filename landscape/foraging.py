@@ -31,9 +31,11 @@ class Movement:
 
 
 @lru_cache(maxsize=1024)
-def destinations(row, col, reach):
-    """Cell centres in a closed 96 m square. Staying put is always possible."""
-    return tuple((r,c,d) for r in range(12) for c in range(12)
+def destinations(row, col, reach, shape=(12,12)):
+    """Find reachable cell centres within a closed grid, including the origin."""
+    radius = min(max(shape),math.ceil(reach/CELL_M))
+    return tuple((r,c,d) for r in range(max(0,row-radius),min(shape[0],row+radius+1))
+                 for c in range(max(0,col-radius),min(shape[1],col+radius+1))
                  if (d := CELL_M*math.hypot(r-row,c-col)) <= reach)
 
 
@@ -81,7 +83,7 @@ def move(world, animals, residual, movement, rng):
         reach = movement.travel_m if search else min(movement.travel_m,movement.vision_m)
         if movement.policy=='stationary' or rest:
             reach = 0.
-        candidates = [(r,c,d) for r,c,d in destinations(a.row,a.col,reach)
+        candidates = [(r,c,d) for r,c,d in destinations(a.row,a.col,reach,world.z.shape)
                       if d*unit_cost <= a.reserve_mj+a.tissue_mj]
         if not search and not rest:
             if adaptive:
