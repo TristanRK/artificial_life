@@ -67,3 +67,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Phase 3A](../docs/landscape/seasonal/Grazing.md) introduces stationary grazers, dry matter and energy ledgers, and checkpoint replay on the 12 × 12 reference.
 
 [Phase 3B](../docs/landscape/seasonal/Foraging.md) adds autonomous movement, local perception and energy costs to the headless grazer trials.
+
+[Phase 3C](../docs/landscape/seasonal/Hunger.md) compares hunger, rest, selective feeding and protected travel energy in headless trials.

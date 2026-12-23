@@ -16,8 +16,14 @@ class Movement:
     exploration: float = .1
     cost_per_kg_m: float = 2e-6  # illustrative MJ per kg per metre
 
+    quality: float = 0.  # fractional energy contrast, fast versus saver
+    travel_buffer_mj: float = 0.
+    rest_at: float = .9
+
     def __post_init__(self):
-        if (self.policy not in ('stationary','random','directed')
+        if (self.policy not in ('stationary','random','directed','adaptive')
+                or not 0 <= self.quality < 1 or not 0 < self.rest_at <= 1
+                or not 0 <= self.travel_buffer_mj < math.inf
                 or not 0 <= self.exploration <= 1 or
                 not all(0 <= v < math.inf for v in
                         (self.vision_m,self.travel_m,self.cost_per_kg_m))):
@@ -31,28 +37,70 @@ def destinations(row, col, reach):
                  if (d := CELL_M*math.hypot(r-row,c-col)) <= reach)
 
 
+def food_values(world, movement):
+    """A synthetic contrast in metabolisable energy per kg of digested tissue."""
+    return np.array([1+movement.quality if name.startswith('fast')
+                     else 1-movement.quality for name in world.strategies])
+
+
+def diet(supply, amount, values, selective):
+    """Take a proportional bite or exhaust the higher-value class first."""
+    total = supply.sum()
+    fractions = supply/total if total else np.zeros_like(supply)
+    if selective and values.max()>values.min() and amount>0:
+        preferred = values==values.max()
+        best = supply[preferred].sum()
+        low = supply[~preferred].sum()
+        first = min(amount,best)
+        if best:
+            fractions[preferred] = supply[preferred]/best*(first/amount)
+        if low:
+            fractions[~preferred] = supply[~preferred]/low*((amount-first)/amount)
+    return fractions
+
+
 def move(world, animals, residual, movement, rng):
     """All choices see the same dawn forage. Pay travel before feeding."""
-    available = np.maximum(0.,world.plants[0].sum(axis=0)-residual)*CELL_M**2/1000
+    shoots = world.plants[0]
+    total = shoots.sum(axis=0)
+    available = np.maximum(0.,total-residual)*CELL_M**2/1000
+    adaptive = movement.policy=='adaptive'
+    values = food_values(world,movement)
     arrivals, trips = [], {}
     for a in sorted(animals,key=lambda animal:animal.name):
         unit_cost = a.traits.body_kg*movement.cost_per_kg_m
-        search = movement.policy=='random' or (
-            movement.policy=='directed' and rng.random()<movement.exploration)
+        hunger = 1-a.reserve_mj/a.traits.capacity_mj
+        rest = (adaptive and a.reserve_mj>=movement.rest_at*a.traits.capacity_mj
+                and a.reserve_mj>=a.traits.maintenance_mj)
+        # Unsuccessful feeding increases exploration even when no forage is visible.
+        probability = movement.exploration
+        if adaptive:
+            probability = min(1., probability*(1+hunger)+.15*min(3,a.failures))
+        search = not rest and (movement.policy=='random' or (
+            movement.policy in ('directed','adaptive') and rng.random()<probability))
         reach = movement.travel_m if search else min(movement.travel_m,movement.vision_m)
-        if movement.policy=='stationary':
+        if movement.policy=='stationary' or rest:
             reach = 0.
         candidates = [(r,c,d) for r,c,d in destinations(a.row,a.col,reach)
                       if d*unit_cost <= a.reserve_mj]
-        if not search:
-            # Expected usable energy, ignoring other animals' future choices.
-            scores = [min(a.request(),available[r,c])*a.traits.yield_mj-d*unit_cost
-                      for r,c,d in candidates]
+        if not search and not rest:
+            if adaptive:
+                scores = []
+                for r,c,d in candidates:
+                    supply = shoots[:,r,c]*(available[r,c]/max(total[r,c],1e-30))
+                    amount = min(a.request(values.max()),available[r,c])
+                    mix = diet(supply,amount,values,True)
+                    benefit = amount*a.traits.yield_mj*float(mix@values)
+                    scores.append(benefit-(1+4*(1-hunger))*d*unit_cost)
+            else:
+                scores = [min(a.request(),available[r,c])*a.traits.yield_mj-d*unit_cost
+                          for r,c,d in candidates]
             best = max(scores)
             candidates = [dest for dest,s in zip(candidates,scores) if s==best]
         r,c,d = candidates[int(rng.integers(len(candidates)))]
         cost = d*unit_cost
         arrivals.append(replace(a,row=r,col=c,reserve_mj=a.reserve_mj-cost))
         trips[a.name] = dict(from_row=a.row,from_col=a.col,distance_m=d,
-                             travel_mj=cost,dawn_mj=a.reserve_mj,explored=bool(search))
+                             travel_mj=cost,dawn_mj=a.reserve_mj,explored=bool(search),
+                             resting=bool(rest),hunger=hunger,failures_before=a.failures)
     return arrivals,trips

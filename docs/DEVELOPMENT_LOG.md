@@ -256,3 +256,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-23 · Phase 3B
 
 [Autonomous foraging](landscape/seasonal/Foraging.md) · Added synchronous movement, local perception, exploration, travel budgets and replay. All 236 tests passed and the Phase 3A stationary records reproduced exactly.
+
+## 2026-12-23 · Phase 3C
+
+[Hunger and foraging](landscape/seasonal/Hunger.md) · In 504 headless runs, protected travel energy reduced crowded directed deficits across all 24 matched pairs. Keep adaptive behaviour experimental. Test body condition and recovery next.

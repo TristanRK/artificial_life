@@ -191,3 +191,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-23 · Phase 3B
 
 [Autonomous foraging](landscape/seasonal/Foraging.md) · Headless movement is available. Next test hunger-sensitive decisions and the zero-reserve movement constraint before interpreting aggregation.
+
+## 2026-12-23 · Phase 3C
+
+[Hunger and foraging](landscape/seasonal/Hunger.md) · In 504 headless runs, protected travel energy reduced crowded directed deficits across all 24 matched pairs. Keep adaptive behaviour experimental. Test body condition and recovery next.
