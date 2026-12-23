@@ -47,3 +47,7 @@ Select grazers on either map or from a labelled list. The inspector shows
 current body mass, tissue condition and short-term energy, with up to 14 days
 of condition, intake and maintenance shortfall. The browser check verifies
 release, inspection, comparison, save, restore and deterministic replay.
+
+## Phase 3H mortality
+
+[Experimental starvation mortality](landscape/seasonal/Starvation.md) is available as an opt-in at grazer release. Branches and checkpoints preserve death events. Reproduction remains the second part of Phase 3H.

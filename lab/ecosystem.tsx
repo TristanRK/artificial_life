@@ -34,10 +34,12 @@ type Grazer = {
     tissue_mj_per_kg: number;
   };
   history: GrazerDay[];
+  starvation_streak: number;
 };
 
 type Plot = {
   grazers: Grazer[];
+  deaths: { day: number; name: string; cause: string }[];
   layers: Record<string, number[]>;
   movement: string;
   barrier: number[] | null;
@@ -51,6 +53,8 @@ type Plot = {
   series: number[][];
 };
 type Frame = {
+  starvation_enabled: boolean;
+  travel_protected: boolean;
   day: number;
   date: string;
   n: number;
@@ -199,6 +203,12 @@ function GrazerInspector({
             {percent(capacity ? grazer.tissue_mj / capacity : null)} tissue
             reserve · {grazer.reserve_mj.toFixed(2)} MJ short-term energy
           </p>
+          {grazer.starvation_streak > 0 && (
+            <p>
+              Days at depleted tissue with unpaid maintenance:{" "}
+              {grazer.starvation_streak}
+            </p>
+          )}
           {grazer.history.length ? (
             <div className="eco-grazer-history">
               <table>
@@ -524,7 +534,9 @@ export function Ecosystem() {
     [day, setDay] = useState(120),
     [duration, setDuration] = useState(730),
     [grazerCount, setGrazerCount] = useState(4),
-    [grazerKey, setGrazerKey] = useState("");
+    [grazerKey, setGrazerKey] = useState(""),
+    [starvation, setStarvation] = useState(false),
+    [protectTravel, setProtectTravel] = useState(false);
   useEffect(() => {
     const ws = new WebSocket("ws://" + location.host + "/ecosystem?format=f64");
     ws.binaryType = "arraybuffer";
@@ -542,6 +554,7 @@ export function Ecosystem() {
         [data.active, data.control].some(
           (plot) =>
             !Array.isArray(plot?.grazers) ||
+            !Array.isArray(plot?.deaths) ||
             plot.grazers.some(
               (grazer: Grazer) => !Array.isArray(grazer.history),
             ),
@@ -556,7 +569,8 @@ export function Ecosystem() {
       fail("");
       setFrame(data);
       if (data.note) setNote(data.note);
-      if (data.note.startsWith("Saved ")) setSave(data.note.slice("Saved ".length));
+      if (data.note.startsWith("Saved "))
+        setSave(data.note.slice("Saved ".length));
     };
     ws.onclose = () => {
       play(false);
@@ -818,6 +832,24 @@ export function Ecosystem() {
                   ? "Drag on the experiment to transfer all living tissue to litter."
                   : "Drag a rectangle on the experiment to block arrivals inside it."}
             </div>
+            {panels.map(
+              (plot, side) =>
+                plot.deaths.length > 0 && (
+                  <details key={side} open>
+                    <summary>
+                      {side ? "Control" : "Experiment"} deaths (
+                      {plot.deaths.length})
+                    </summary>
+                    <ul>
+                      {[...plot.deaths].reverse().map((death) => (
+                        <li key={death.name}>
+                          Day {death.day} · Grazer {death.name} · {death.cause}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ),
+            )}
             <GrazerInspector
               plots={panels}
               selected={grazerKey}
@@ -842,10 +874,36 @@ export function Ecosystem() {
                   ))}
                 </select>
               </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={a.grazers.length ? f.starvation_enabled : starvation}
+                  disabled={a.grazers.length > 0}
+                  onChange={(event) => setStarvation(event.target.checked)}
+                />{" "}
+                Experimental starvation mortality (14 days)
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={
+                    a.grazers.length ? f.travel_protected : protectTravel
+                  }
+                  disabled={a.grazers.length > 0}
+                  onChange={(event) => setProtectTravel(event.target.checked)}
+                />{" "}
+                Protect travel energy
+              </label>
               <button
                 className="eco-wide"
                 disabled={a.grazers.length > 0}
-                onClick={() => send("release_grazers", { count: grazerCount })}
+                onClick={() =>
+                  send("release_grazers", {
+                    count: grazerCount,
+                    starvation,
+                    protect_travel: protectTravel,
+                  })
+                }
               >
                 Release grazers
               </button>

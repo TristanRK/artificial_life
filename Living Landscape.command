@@ -6,12 +6,18 @@ port=8740
 url=http://127.0.0.1:$port
 
 compatible_server() {
-    [[ "$(curl -fs --max-time 1 "$url/lab-version")" == '{"ecosystem_protocol":3}' ]]
+    [[ "$(curl -fs --max-time 1 "$url/lab-version")" == '{"ecosystem_protocol":4}' ]]
 }
 
-if ! compatible_server && curl -s --max-time 1 -o /dev/null "$url/"; then
-    port=8741
+while ! compatible_server && curl -s --max-time 1 -o /dev/null "$url/"; do
+    if (( port >= 8745 )); then
+        print -u2 "Ports 8740–8745 are in use. Stop an older Living Landscape server and try again."
+        exit 1
+    fi
+    port=$((port + 1))
     url=http://127.0.0.1:$port
+done
+if (( port != 8740 )); then
     print "An older or unrelated server is on port 8740. Using $url."
 fi
 make -C landscape

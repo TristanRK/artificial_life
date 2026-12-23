@@ -151,5 +151,5 @@ In Water & terrain, import [hatfield_lab.csv](../docs/landscape/seasonal/hatfiel
 [Integrated readiness](../docs/landscape/seasonal/Readiness.md) covers replay, backend performance and limits on comparing different grid sizes.
 
 If port 8740 is serving an older application, the launcher opens the current
-Ecosystem lab on port 8741. Use the address opened by the launcher. Both
+Ecosystem lab on a nearby port. Use the address opened by the launcher. Both
 instances use the same local checkpoint directory.

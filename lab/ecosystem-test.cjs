@@ -153,15 +153,22 @@ const assert = require("node:assert/strict");
     const markers = (side) =>
       page.locator(".eco-map").nth(side).locator(".eco-grazer-marker");
     const positions = () =>
-      markers(0).evaluateAll((items) => items.map((item) => item.getAttribute("style")));
+      markers(0).evaluateAll((items) =>
+        items.map((item) => item.getAttribute("style")),
+      );
     await hit("Release grazers");
     assert.equal(await markers(0).count(), 4);
     assert.equal(await markers(1).count(), 0);
     assert(await button("Release grazers").isDisabled());
     const inspector = page.getByRole("region", { name: "Grazer inspection" });
     await markers(0).first().click();
-    await inspector.getByText("Advance the simulation to record a feeding day.").waitFor();
-    assert.equal(await inspector.getByLabel("Inspect grazer").inputValue(), "0:1");
+    await inspector
+      .getByText("Advance the simulation to record a feeding day.")
+      .waitFor();
+    assert.equal(
+      await inspector.getByLabel("Inspect grazer").inputValue(),
+      "0:1",
+    );
     const start = await positions();
     await hit("Save pair");
     await hit("+30d");
@@ -187,6 +194,29 @@ const assert = require("node:assert/strict");
     await hit("Restore");
     assert.deepEqual(await history.allTextContents(), recordedMeals);
     assert.equal(await markers(1).count(), 0);
+    await page.reload();
+    await ready();
+    await page
+      .getByRole("checkbox", { name: /Experimental starvation/ })
+      .check();
+    await page.getByRole("checkbox", { name: "Protect travel energy" }).check();
+    await hit("Release grazers");
+    await hit("+365d");
+    assert.equal(await markers(0).count(), 0);
+    assert.equal(
+      await page.getByText(/Day .* · Grazer .* · starvation/).count(),
+      4,
+    );
+    await hit("Save pair");
+    const deathSave = await page.getByLabel("Checkpoint").inputValue();
+    await page.reload();
+    await ready();
+    await page.getByLabel("Checkpoint").selectOption(deathSave);
+    await hit("Restore");
+    assert.equal(
+      await page.getByText(/Day .* · Grazer .* · starvation/).count(),
+      4,
+    );
     assert(binary, "Expected a binary ecosystem frame");
     assert.deepEqual(errors, []);
     console.log("Ecosystem browser checks passed", initial, cleared, later);

@@ -13,7 +13,7 @@ from .integrated import Integrated
 from .foraging import CELL_M, Movement, move, food_values, diet
 
 CELL_M2 = CELL_M**2
-REVISION = 'grazing-4'
+REVISION = 'grazing-5'
 
 
 @dataclass(frozen=True)
@@ -155,13 +155,18 @@ def validate_locations(world, animals):
 
 
 class GrazingTrial:
-    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0):
+    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None):
         if world.plants is None:
             raise ValueError('Grazing requires a planted landscape')
         self.world = world
         self.animals = list(animals)
         validate_locations(world,self.animals)
         self.residual = residual
+        if starvation_days is not None and (type(starvation_days) is not int or starvation_days < 1):
+            raise ValueError('Starvation threshold must be a positive number of days')
+        self.starvation_days = starvation_days
+        self.shortfalls = {}
+        self.deaths = []
         self.history = []
         self.movement = movement
         self.rng = np.random.default_rng(seed)
@@ -193,11 +198,29 @@ class GrazingTrial:
                 if not abs(after-before[i]-net+debit)<1e-8:
                     raise ArithmeticError('Integrated grazing budget failed')
             self.history.extend(records)
+            if self.starvation_days is not None:
+                self.apply_starvation(records)
         return self
+
+    def apply_starvation(self, records):
+        survivors = []
+        for animal,record in zip(self.animals,records):
+            depleted = animal.tissue_mj <= 1e-10 and record['unmet_mj'] > 1e-8
+            streak = self.shortfalls.get(animal.name,0)+1 if depleted else 0
+            if streak >= self.starvation_days:
+                self.shortfalls.pop(animal.name,None)
+                self.deaths.append(dict(day=record['day'],name=animal.name,cause='starvation',
+                                        row=animal.row,col=animal.col,body_kg=animal.mass_kg,
+                                        reserve_mj=animal.reserve_mj,tissue_mj=animal.tissue_mj))
+            else:
+                self.shortfalls[animal.name] = streak
+                survivors.append(animal)
+        self.animals = survivors
 
     def save(self,path):
         data = dict(version=REVISION,animals=[asdict(a) for a in self.animals],
-                    residual=self.residual,history=self.history,
+                    residual=self.residual,history=self.history,starvation_days=self.starvation_days,
+                    shortfalls=self.shortfalls,deaths=self.deaths,
                     movement=asdict(self.movement),rng=self.rng.bit_generator.state)
         with TemporaryDirectory() as tmp:
             file = Path(tmp)/'world.npz'
@@ -210,12 +233,15 @@ class GrazingTrial:
     def load(cls,path):
         with ZipFile(path) as z, TemporaryDirectory() as tmp:
             data = json.loads(z.read('grazing.json'))
-            if data['version'] not in (REVISION,'grazing-3','grazing-2','stationary-grazing-1'):
+            if data['version'] not in (REVISION,'grazing-4','grazing-3','grazing-2','stationary-grazing-1'):
                 raise ValueError('Unknown grazing checkpoint')
             file = Path(tmp)/'world.npz'
             file.write_bytes(z.read('world.npz'))
             animals = [Grazer(**{**a,'traits':Physiology(**a['traits'])}) for a in data['animals']]
-            trial = cls(Integrated.load(file),animals,data['residual'])
+            trial = cls(Integrated.load(file),animals,data['residual'],
+                        starvation_days=data.get('starvation_days'))
+            trial.shortfalls = data.get('shortfalls',{})
+            trial.deaths = data.get('deaths',[])
             if data['version']!='stationary-grazing-1':
                 trial.movement = Movement(**data['movement'])
                 trial.rng.bit_generator.state = data['rng']
