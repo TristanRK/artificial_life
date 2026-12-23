@@ -15,13 +15,30 @@ from .spatial_check import write
 DAYS = 160
 
 
-def scenario(weather):
+def longest_streak(flags):
+    longest = current = 0
+    for flag in flags:
+        current = current+1 if flag else 0
+        longest = max(longest,current)
+    return longest
+
+
+def entry_metrics(history):
+    depleted = [r['condition'] <= 1e-10 for r in history]
+    unmet = [r['unmet_mj'] > 1e-8 for r in history]
+    return dict(tissue_floor_days=sum(depleted),longest_floor_days=longest_streak(depleted),
+                unmet_days=sum(unmet),longest_unmet_days=longest_streak(unmet),
+                cumulative_unmet_mj=sum(r['unmet_mj'] for r in history),
+                days_above_90pct_tissue=sum(r['condition']>=.9 for r in history))
+
+
+def scenario(weather, entry_day=120, *, individual=False):
     traits = Physiology(tissue_fraction=.1)
     restricted = list(restriction(.1,.5,recovery=0))[-1]
     loss = traits.tissue_capacity_mj-restricted['tissue_mj']
     world = Integrated(n=12,strategies=('fast','saver'),movement='both')
     world.configure(dict(weather='seasonal',climate_seed=weather))
-    world.run(120)
+    world.run(entry_day)
     rows = []
     for seed,count,boost in product(range(2),(1,4,12),(0,10,20)):
         cells = np.random.default_rng(200+seed).choice(144,12,replace=False)
@@ -35,7 +52,15 @@ def scenario(weather):
         for record in trial.history:
             if (record['condition'] >= 1-1e-10
                     and record['reserve_mj'] >= traits.capacity_mj-1e-8):
-                first.setdefault(record['name'],record['day']-120)
+                first.setdefault(record['name'],record['day']-entry_day)
+        if individual:
+            for animal in trial.animals:
+                history = [r for r in trial.history if r['name']==animal.name]
+                rows.append(dict(entry_day=entry_day,weather=weather,seed=seed,count=count,
+                                 boost_pct=boost,animal=animal.name,
+                                 first_full_day=first.get(animal.name),
+                                 end_condition=history[-1]['condition'],**entry_metrics(history)))
+            continue
         recovered = sum(a.tissue_loss_mj < 1e-8
                         and a.reserve_mj >= traits.capacity_mj-1e-8 for a in trial.animals)
         rows.append(dict(weather=weather,seed=seed,count=count,boost_pct=boost,

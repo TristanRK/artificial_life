@@ -207,3 +207,7 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## Phase 3D.3
 
 [Seasonal recovery](landscape/seasonal/SeasonalRecovery.md) · In 108 matched runs, a higher intake ceiling increased temporary recovery for lone grazers. Groups of four and twelve ended with exhausted tissue stores across all ceilings.
+
+## Phase 3D.4
+
+[Seasonal entry dates](landscape/seasonal/RecoveryEntryDates.md) · Entry date strongly changed recovery for lone grazers. In groups of twelve the higher intake ceiling changed the mean longest shortfall by less than a day at each date.
