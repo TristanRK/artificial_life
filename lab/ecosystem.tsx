@@ -14,8 +14,30 @@ import {
 } from "lucide-react";
 import "./ecosystem.css";
 
+type GrazerDay = {
+  day: number;
+  condition: number | null;
+  reserve_mj: number;
+  intake_kg: number;
+  unmet_mj: number;
+};
+type Grazer = {
+  name: string;
+  row: number;
+  col: number;
+  mass_kg: number;
+  tissue_mj: number;
+  reserve_mj: number;
+  traits: {
+    body_kg: number;
+    tissue_fraction: number;
+    tissue_mj_per_kg: number;
+  };
+  history: GrazerDay[];
+};
+
 type Plot = {
-  grazers: { name: string; row: number; col: number }[];
+  grazers: Grazer[];
   layers: Record<string, number[]>;
   movement: string;
   barrier: number[] | null;
@@ -129,6 +151,89 @@ function read(p: Plot, key: string, i: number) {
     return v < 0 ? "Bare" : Math.round(100 * v) + "% saver";
   return fmt(v) + " " + layers[key][1];
 }
+function GrazerInspector({
+  plots,
+  selected,
+  select,
+}: {
+  plots: Plot[];
+  selected: string;
+  select: (key: string) => void;
+}) {
+  const options = plots.flatMap((plot, side) =>
+    plot.grazers.map((animal) => ({
+      animal,
+      key: side + ":" + animal.name,
+      label: (side ? "Control" : "Experiment") + " grazer " + animal.name,
+    })),
+  );
+  if (!options.length) return null;
+  const grazer = options.find((option) => option.key === selected)?.animal;
+  const capacity =
+    grazer &&
+    grazer.traits.body_kg *
+      grazer.traits.tissue_fraction *
+      grazer.traits.tissue_mj_per_kg;
+  const percent = (condition: number | null) =>
+    condition === null ? "—" : (100 * condition).toFixed(1) + "%";
+  return (
+    <section className="eco-grazer-inspector" aria-label="Grazer inspection">
+      <label>
+        Inspect grazer{" "}
+        <select
+          value={grazer ? selected : ""}
+          onChange={(event) => select(event.target.value)}
+        >
+          <option value="">Choose a grazer</option>
+          {options.map(({ key, label }) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+      {grazer && (
+        <>
+          <p>
+            {grazer.mass_kg.toFixed(1)} kg body mass ·{" "}
+            {percent(capacity ? grazer.tissue_mj / capacity : null)} tissue
+            reserve · {grazer.reserve_mj.toFixed(2)} MJ short-term energy
+          </p>
+          {grazer.history.length ? (
+            <div className="eco-grazer-history">
+              <table>
+                <caption>Last {grazer.history.length} completed days</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Day</th>
+                    <th scope="col">Tissue left</th>
+                    <th scope="col">Short-term MJ</th>
+                    <th scope="col">Intake (kg dry)</th>
+                    <th scope="col">Unpaid maintenance (MJ)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...grazer.history].reverse().map((record) => (
+                    <tr key={record.day}>
+                      <th scope="row">{record.day}</th>
+                      <td>{percent(record.condition)}</td>
+                      <td>{record.reserve_mj.toFixed(2)}</td>
+                      <td>{record.intake_kg.toFixed(2)}</td>
+                      <td>{record.unmet_mj.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p>Advance the simulation to record a feeding day.</p>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
 function WorldMap({
   p,
   active,
@@ -141,6 +246,8 @@ function WorldMap({
   inspect,
   locked,
   radius,
+  selectedGrazer,
+  selectGrazer,
 }: {
   p: Plot;
   active: boolean;
@@ -153,6 +260,8 @@ function WorldMap({
   inspect: (v: number) => void;
   locked: boolean;
   radius: number;
+  selectedGrazer: string;
+  selectGrazer: (name: string) => void;
 }) {
   const ref = useRef<HTMLCanvasElement>(null),
     start = useRef(-1),
@@ -276,10 +385,17 @@ function WorldMap({
             cancel();
           }}
         />
-        <div className="eco-grazer-markers" aria-hidden="true">
+        <div className="eco-grazer-markers">
           {p.grazers.map((grazer) => (
-            <i
+            <button
+              type="button"
               key={grazer.name}
+              aria-label={
+                (active ? "Experiment" : "Control") + " grazer " + grazer.name
+              }
+              aria-pressed={selectedGrazer === grazer.name}
+              disabled={tool !== "Inspect"}
+              onClick={() => selectGrazer(grazer.name)}
               className="eco-grazer-marker"
               style={{
                 left: ((grazer.col + 0.5) / n) * 100 + "%",
@@ -407,7 +523,8 @@ export function Ecosystem() {
     [size, setSize] = useState(12),
     [day, setDay] = useState(120),
     [duration, setDuration] = useState(730),
-    [grazerCount, setGrazerCount] = useState(4);
+    [grazerCount, setGrazerCount] = useState(4),
+    [grazerKey, setGrazerKey] = useState("");
   useEffect(() => {
     const ws = new WebSocket("ws://" + location.host + "/ecosystem?format=f64");
     ws.binaryType = "arraybuffer";
@@ -434,6 +551,7 @@ export function Ecosystem() {
   }, []);
   function send(op: string, params = {}) {
     if (pending.current || socket.current?.readyState !== 1) return;
+    if (op === "reset") setGrazerKey("");
     pending.current = true;
     setBusy(true);
     setNote("");
@@ -635,6 +753,10 @@ export function Ecosystem() {
                     radius,
                     tool,
                   }}
+                  selectedGrazer={
+                    grazerKey.startsWith(i + ":") ? grazerKey.slice(2) : ""
+                  }
+                  selectGrazer={(name) => setGrazerKey(i + ":" + name)}
                   active={!i}
                 />
               ))}
@@ -681,6 +803,11 @@ export function Ecosystem() {
                   ? "Drag on the experiment to transfer all living tissue to litter."
                   : "Drag a rectangle on the experiment to block arrivals inside it."}
             </div>
+            <GrazerInspector
+              plots={panels}
+              selected={grazerKey}
+              select={setGrazerKey}
+            />
           </section>
           <section className="eco-actions">
             <h2>Interventions</h2>

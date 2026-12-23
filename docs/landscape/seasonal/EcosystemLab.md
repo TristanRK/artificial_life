@@ -80,3 +80,16 @@ Several grazers can share a cell and their dots overlap there.
 Use **Save pair** and **Restore** to revisit a starting point. Replacing the
 control copies its animal state from the experiment along with the landscape.
 For an ungrazed baseline, keep the original control.
+
+## Inspect an individual grazer
+
+With **Inspect** active, click a grazer's gold dot or choose it from
+**Inspect grazer** beneath the maps. The list distinguishes animals in the
+experiment and control and lets you select individuals sharing a cell.
+
+The inspector shows current mass, remaining tissue as a share of the
+mobilisable tissue pool, and short-term energy. The table shows up to 14
+completed days, newest first, including dry matter eaten and the part of
+maintenance demand left unpaid after feeding and reserve use. A new grazer
+has no feeding records until the next simulated day. Restoring a save also
+restores its recorded feeding history.

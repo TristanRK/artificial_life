@@ -32,7 +32,7 @@ def pack_frame(frame):
     return b''.join([struct.pack('<I',len(raw)+len(pad)),raw,pad,*chunks])
 
 
-def snapshot(w, animals=()):
+def snapshot(w, animals=(), grazer_history=()):
     shoots, reserve, buds, litter = w.plants
     total = shoots.sum(axis=0)
     layers = dict(total=total, fast=shoots[0], saver=shoots[1],
@@ -42,8 +42,14 @@ def snapshot(w, animals=()):
                   water=w.upper+w.lower)
     last = w.history[-1] if w.history else {}
     recent = w.history[-730:]
-    return dict(grazers=[dict(asdict(a), mass_kg=a.mass_kg, tissue_mj=a.tissue_mj)
-                         for a in animals],
+    histories = {a.name: [] for a in animals}
+    if animals:
+        for record in grazer_history[-14*len(animals):]:
+            fields = ('day','condition','reserve_mj','intake_kg','unmet_mj')
+            if record['name'] in histories:
+                histories[record['name']].append({key: record[key] for key in fields})
+    return dict(grazers=[dict(asdict(a), mass_kg=a.mass_kg, tissue_mj=a.tissue_mj,
+                              history=histories[a.name]) for a in animals],
                 layers={k:v.ravel().tolist() for k,v in layers.items()},
                 movement=w.movement, barrier=w.barrier, dry=max(0,w.dry_until-w.day),
                 biomass=float(total.mean()), coverage=float(100*(total>.01).mean()),
@@ -185,5 +191,5 @@ class EcosystemLab:
         w = self.world
         return dict(n=len(w.z),day=w.day,date=calendar(w.day),fork=self.fork,
                     seed=w.settings['climate_seed'],saves=self.saves(),note=note,
-                    active=snapshot(w,self.active_trial.animals),
-                    control=snapshot(self.control,self.control_trial.animals))
+                    active=snapshot(w,self.active_trial.animals,self.active_trial.history),
+                    control=snapshot(self.control,self.control_trial.animals,self.control_trial.history))

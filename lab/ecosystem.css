@@ -333,3 +333,30 @@
   box-shadow: 0 0 0 1px #fff;
   transform: translate(-50%, -50%);
 }
+
+.eco-map button.eco-grazer-marker {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  pointer-events: auto;
+}
+.eco-map button.eco-grazer-marker:disabled {
+  pointer-events: none;
+  opacity: 1;
+}
+.eco-map button.eco-grazer-marker[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #20201e;
+  z-index: 1;
+}
+.eco-grazer-inspector {
+  margin-top: 16px;
+}
+.eco-grazer-history {
+  max-height: 17rem;
+  overflow: auto;
+}
+.eco-grazer-history th,
+.eco-grazer-history td {
+  padding: 5px 8px;
+  text-align: right;
+}

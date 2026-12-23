@@ -40,3 +40,10 @@ The browser test releases four into the active world, advances 30 days,
 compares vegetation with the ungrazed control, and verifies that restoring the
 save and replaying reproduces the marker positions and biomass totals.
 Individual feeding and condition inspection remains a Phase 3G acceptance item.
+
+## Phase 3G individual inspection
+
+Select grazers on either map or from a labelled list. The inspector shows
+current body mass, tissue condition and short-term energy, with up to 14 days
+of condition, intake and maintenance shortfall. The browser check verifies
+release, inspection, comparison, save, restore and deterministic replay.
