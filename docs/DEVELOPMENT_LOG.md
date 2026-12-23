@@ -332,3 +332,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 wet-season budget
 
 [Wet-season budget](landscape/seasonal/WetSeasonBudget.md) · Compared wet-season intake with shoot change after day 60. On 96 m, four founders consume the seasonal shoot stock and meal cells collapse before the dry season. The 192 m founders all survive that window.
+
+## 2026-12-23 · Version 0.2 founder count
+
+[Founder-count sensitivity](landscape/seasonal/FounderCount.md) · Compared one founder with four under the 16 m default. One founder survives the wet season and still dies in the first dry season. No run kept a grazer alive for two years.

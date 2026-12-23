@@ -385,3 +385,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 wet-season budget
 
 [Wet-season budget](landscape/seasonal/WetSeasonBudget.md) · With reproduction off, 96 m founders at 16 m ate a median 1,478 kg from day 60 to day 180. Median grazed meal cells fell from 144 to 4.5 by day 150 while all four were still alive. All 192 m founders reached day 180.
+
+## 2026-12-23 · Version 0.2 founder count
+
+[Founder-count sensitivity](landscape/seasonal/FounderCount.md) · With reproduction off, all 12 lone founders on each landscape were alive at day 180. Median extinction moved from day 195.5 to day 285.5 on 96 m and from day 298 to day 318 on 192 m. Two-year survivors remained 0.

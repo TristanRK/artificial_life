@@ -18,7 +18,9 @@ strips maintenance meals from the landscape. The [dry-season
 budget](landscape/seasonal/DrySeasonBudget.md) finds no shoot regrowth to
 offset that grazing. The [wet-season
 budget](landscape/seasonal/WetSeasonBudget.md) finds that four founders on
-the 96 m landscape eat through the seasonal shoot stock before day 180.
+the 96 m landscape eat through the seasonal shoot stock before day 180. The
+[founder-count sensitivity](landscape/seasonal/FounderCount.md) finds that
+one founder survives that wet season and still dies in the first dry season.
 
 The earlier chronology below is retained.
 
@@ -295,3 +297,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 wet-season budget
 
 [Wet-season budget](landscape/seasonal/WetSeasonBudget.md) · On 96 m, four founders eat a median 1,478 kg after day 60, more than the opening shoot stock, and meal cells collapse while the herd is still intact. The 192 m founders all reach day 180. Next compare one founder with four on the same landscapes.
+
+## 2026-12-23 · Version 0.2 founder count
+
+[Founder-count sensitivity](landscape/seasonal/FounderCount.md) · One founder survives the wet season on both landscapes and still dies in the first dry season. Two-year survivors remain 0. On the last dawn, no remaining maintenance meal lies within 16 m. Next repeat the one-founder runs with a 64 m step.

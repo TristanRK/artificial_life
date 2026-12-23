@@ -19,6 +19,6 @@ On 96 m at 16 m the four founders eat a median 1,478 kg, about 1.11 times the op
 
 The 192 m landscape carries the same four founders through the wet window. They eat a median 2,117 kg, close to the 2,122 kg maintenance ration and about 0.39 times the opening shoot stock. All four reach day 180 on every run, with a median 277 meal cells against 418 ungrazed. The later dry-season collapse on that landscape therefore starts from a herd that survived the wet season, not from a wet-season extinction.
 
-The 64 m step does not keep the 96 m herd alive through day 180. The 16 m default, maturation cost and starvation rule stay unchanged. The next check is a matched founder-count sensitivity, one grazer against four, still without adding species.
+The 64 m step does not keep the 96 m herd alive through day 180. The 16 m default, maturation cost and starvation rule stay unchanged. The [founder-count sensitivity](FounderCount.md) later found that one founder survives the 96 m wet season and still dies in the first dry season.
 
 Regenerate the [budget summaries](wet_season_budget.csv), [meal censuses](wet_season_meals.csv) and [ungrazed shoot censuses](wet_season_plants.csv) with `python3 -m landscape.wet_season_budget`.
