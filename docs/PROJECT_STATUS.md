@@ -9,6 +9,8 @@ Starvation, reproduction and maturation remain experimental. The user
 accepted Version 0.1 on 23 December 2026 after walking the app. Version 0.2
 covers self-regulation and multiyear calibration. A [two-year follow-up](landscape/seasonal/Multiyear.md)
 of the experimental lifecycle left no surviving herd and no maturation.
+The [juvenile diagnosis](landscape/seasonal/JuvenileFailure.md) finds dry-season
+forage collapse and meals beyond the 16 m travel range.
 
 The earlier chronology below is retained.
 
@@ -265,3 +267,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2
 
 [Two-year persistence](landscape/seasonal/Multiyear.md) · The experimental lifecycle still collapses. Two juveniles survived the first year on the 192 m landscape and died in the second year without maturing. Next diagnose why seasonal growth and recovery still fail before changing parameters or adding species.
+
+## 2026-12-23 · Version 0.2 diagnosis
+
+[Juvenile failure](landscape/seasonal/JuvenileFailure.md) · Seasonal juveniles grow, then hit the tissue floor in the dry season with a maintenance meal typically 58 m away. None recover. Next test travel range as an experimental sensitivity before changing defaults or adding species.

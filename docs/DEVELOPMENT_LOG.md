@@ -312,3 +312,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2
 
 [Two-year persistence](landscape/seasonal/Multiyear.md) · Followed the experimental grazer lifecycle for a second year. No herd survived, no juvenile matured and the two first-year survivors died without breeding.
+
+## 2026-12-23 · Version 0.2 diagnosis
+
+[Juvenile failure](landscape/seasonal/JuvenileFailure.md) · Traced seasonal juvenile growth and recovery. Dry-season cells empty, maintenance meals sit beyond the 16 m range, and depleted animals cannot recover.

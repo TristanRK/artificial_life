@@ -365,3 +365,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2
 
 [Two-year persistence](landscape/seasonal/Multiyear.md) · Across 48 matched runs, every herd went extinct. Reproduction produced 7 births on the 96 m landscape and 46 on the 192 m landscape. Two juveniles survived year 1 and died on days 713 and 716. Maturations remained 0.
+
+## 2026-12-23 · Version 0.2 diagnosis
+
+[Juvenile failure](landscape/seasonal/JuvenileFailure.md) · All 53 juveniles reached the tissue floor and none recovered. At the floor the median nearest maintenance meal was 58 m, against a 16 m travel range. The two juveniles that lived past 347 days still died short of adult mass.

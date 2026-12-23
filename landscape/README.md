@@ -87,3 +87,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Phase 3J](../docs/landscape/seasonal/EcosystemLab.md) is the starter path for release, inspection, drought or clearance, and save-restore.
 
 [Version 0.2](../docs/landscape/seasonal/Multiyear.md) follows the experimental lifecycle for a second year. Seasonal herds still collapse.
+
+[Juvenile diagnosis](../docs/landscape/seasonal/JuvenileFailure.md) traces that collapse to dry-season forage access.
