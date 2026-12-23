@@ -2,22 +2,38 @@
 set -eu
 cd "${0:A:h}"
 export PATH="$PWD/lab/.venv/bin:$HOME/.pyenv/versions/3.12.5/bin:/opt/homebrew/bin:$PATH"
-url=http://127.0.0.1:8740
-if curl -fs "$url/" | grep -q 'Living Landscape'; then
-    open "$url"
-    exit 0
+port=8740
+url=http://127.0.0.1:$port
+
+compatible_server() {
+    [[ "$(curl -fs --max-time 1 "$url/lab-version")" == '{"ecosystem_protocol":3}' ]]
+}
+
+if ! compatible_server && curl -s --max-time 1 -o /dev/null "$url/"; then
+    port=8741
+    url=http://127.0.0.1:$port
+    print "An older or unrelated server is on port 8740. Using $url."
 fi
 make -C landscape
 if [[ lab/ecosystem.tsx -nt lab/biology/index.html || lab/ecosystem.css -nt lab/biology/index.html || ! -f lab/biology/index.html || lab/valley.tsx -nt lab/biology/index.html || lab/main.tsx -nt lab/biology/index.html || lab/valley.css -nt lab/biology/index.html ]]; then
-    (cd lab && npm ci && npm run build)
+    (cd lab && { [[ -x node_modules/.bin/vite ]] || npm ci; } && npm run build)
 fi
+if compatible_server; then
+    open "$url/#ecosystem"
+    exit 0
+fi
+if curl -s --max-time 1 -o /dev/null "$url/"; then
+    print -u2 "An incompatible server is also using port $port. Stop an older Living Landscape server and try again."
+    exit 1
+fi
+
 (
     for attempt in {1..50}; do
-        if curl -fs "$url/" | grep -q 'Living Landscape'; then
-            open "$url"
+        if compatible_server; then
+            open "$url/#ecosystem"
             exit 0
         fi
         sleep .2
     done
 ) &
-exec python3 -m uvicorn lab.server:app --host 127.0.0.1 --port 8740
+exec python3 -m uvicorn lab.server:app --host 127.0.0.1 --port "$port"

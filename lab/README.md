@@ -149,3 +149,7 @@ and reserve treatments run offline.
 In Water & terrain, import [hatfield_lab.csv](../docs/landscape/seasonal/hatfield_lab.csv) as the weather CSV. The lab repeats October 2016 through September 2017. This explores gridded weather. The [harvest experiment](../docs/landscape/seasonal/Environment.md) uses separate September starts and clipping treatments.
 
 [Integrated readiness](../docs/landscape/seasonal/Readiness.md) covers replay, backend performance and limits on comparing different grid sizes.
+
+If port 8740 is serving an older application, the launcher opens the current
+Ecosystem lab on port 8741. Use the address opened by the launcher. Both
+instances use the same local checkpoint directory.

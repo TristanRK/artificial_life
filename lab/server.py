@@ -24,6 +24,11 @@ app = FastAPI()
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1'])
 
 
+@app.get('/lab-version')
+def lab_version():
+    return {'ecosystem_protocol': 3}
+
+
 class Lab:
     def __init__(self):
         self.reset(None)

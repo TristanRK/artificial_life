@@ -538,10 +538,25 @@ export function Ecosystem() {
         play(false);
         return;
       }
+      if (
+        [data.active, data.control].some(
+          (plot) =>
+            !Array.isArray(plot?.grazers) ||
+            plot.grazers.some(
+              (grazer: Grazer) => !Array.isArray(grazer.history),
+            ),
+        )
+      ) {
+        fail(
+          "This server is running an older version. Open Living Landscape.command to start the current version.",
+        );
+        play(false);
+        return;
+      }
       fail("");
       setFrame(data);
       if (data.note) setNote(data.note);
-      if (data.note.startsWith("Saved ")) setSave(data.saves[0]);
+      if (data.note.startsWith("Saved ")) setSave(data.note.slice("Saved ".length));
     };
     ws.onclose = () => {
       play(false);
