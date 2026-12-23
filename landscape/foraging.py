@@ -68,9 +68,9 @@ def move(world, animals, residual, movement, rng):
     values = food_values(world,movement)
     arrivals, trips = [], {}
     for a in sorted(animals,key=lambda animal:animal.name):
-        unit_cost = a.traits.body_kg*movement.cost_per_kg_m
+        unit_cost = a.mass_kg*movement.cost_per_kg_m
         hunger = 1-a.reserve_mj/a.traits.capacity_mj
-        rest = (adaptive and a.reserve_mj>=movement.rest_at*a.traits.capacity_mj
+        rest = (adaptive and not a.tissue_loss_mj and a.reserve_mj>=movement.rest_at*a.traits.capacity_mj
                 and a.reserve_mj>=a.traits.maintenance_mj)
         # Unsuccessful feeding increases exploration even when no forage is visible.
         probability = movement.exploration
@@ -82,7 +82,7 @@ def move(world, animals, residual, movement, rng):
         if movement.policy=='stationary' or rest:
             reach = 0.
         candidates = [(r,c,d) for r,c,d in destinations(a.row,a.col,reach)
-                      if d*unit_cost <= a.reserve_mj]
+                      if d*unit_cost <= a.reserve_mj+a.tissue_mj]
         if not search and not rest:
             if adaptive:
                 scores = []
@@ -99,8 +99,12 @@ def move(world, animals, residual, movement, rng):
             candidates = [dest for dest,s in zip(candidates,scores) if s==best]
         r,c,d = candidates[int(rng.integers(len(candidates)))]
         cost = d*unit_cost
-        arrivals.append(replace(a,row=r,col=c,reserve_mj=a.reserve_mj-cost))
+        draw = max(0.,cost-a.reserve_mj)
+        loss = min(a.traits.tissue_capacity_mj,a.tissue_loss_mj+draw)
+        arrivals.append(replace(a,row=r,col=c,reserve_mj=max(0.,a.reserve_mj-cost),
+                                tissue_loss_mj=loss))
         trips[a.name] = dict(from_row=a.row,from_col=a.col,distance_m=d,
+                             travel_tissue_mj=draw,dawn_tissue_mj=a.tissue_mj,
                              travel_mj=cost,dawn_mj=a.reserve_mj,explored=bool(search),
                              resting=bool(rest),hunger=hunger,failures_before=a.failures)
     return arrivals,trips

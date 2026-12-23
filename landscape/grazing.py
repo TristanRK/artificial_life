@@ -1,4 +1,4 @@
-"""Phase 3C. One daily feeding bout before the plant update."""
+"""Phase 3D.1. One daily feeding bout before the plant update."""
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 import json
@@ -13,7 +13,7 @@ from .integrated import Integrated
 from .foraging import CELL_M, Movement, move, food_values, diet
 
 CELL_M2 = CELL_M**2
-REVISION = 'grazing-3'
+REVISION = 'grazing-4'
 
 
 @dataclass(frozen=True)
@@ -26,8 +26,18 @@ class Physiology:
     mj_per_kg_digested: float = 33.35/(185*.0239*.51)
     capacity_mj: float = 3*33.35
 
+    tissue_fraction: float = 0.  # zero preserves the short-reserve control
+    tissue_mj_per_kg: float = 26.36
+    storage_efficiency: float = .7
+
+    @property
+    def tissue_capacity_mj(self):
+        return self.body_kg*self.tissue_fraction*self.tissue_mj_per_kg
+
     def __post_init__(self):
-        if (not all(math.isfinite(v) and v>0 for v in asdict(self).values())
+        if (not 0 <= self.tissue_fraction < 1 or self.storage_efficiency > 1
+                or not all(math.isfinite(v) and v>0 for k,v in asdict(self).items()
+                           if k!='tissue_fraction')
                 or self.digestibility>1 or self.max_fraction>1):
             raise ValueError('Invalid grazer physiology')
 
@@ -44,16 +54,27 @@ class Grazer:
     reserve_mj: float = 1.5*33.35
     traits: Physiology = Physiology()
     failures: int = 0
+    tissue_loss_mj: float = 0.
+
+    @property
+    def tissue_mj(self):
+        return self.traits.tissue_capacity_mj-self.tissue_loss_mj
+
+    @property
+    def mass_kg(self):
+        return self.traits.body_kg-self.tissue_loss_mj/self.traits.tissue_mj_per_kg
 
     def __post_init__(self):
         if (type(self.failures) is not int or self.failures<0 or not isinstance(self.name,str) or not self.name or
                 any(type(i) is not int or not 0<=i<12 for i in (self.row,self.col))
+                or not 0<=self.tissue_loss_mj<=self.traits.tissue_capacity_mj
                 or not 0<=self.reserve_mj<=self.traits.capacity_mj):
             raise ValueError('Invalid grazer identity, location or reserve')
 
     def request(self, quality=1.):
         t = self.traits
         need = t.maintenance_mj + t.capacity_mj - self.reserve_mj
+        need += self.tissue_loss_mj/t.storage_efficiency
         return min(t.body_kg*t.max_fraction, need/(t.yield_mj*quality))
 
 
@@ -93,12 +114,25 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
                 energy *= float(mix@values)
             protected = min(a.reserve_mj+energy,movement.travel_buffer_mj)
             spent = min(t.maintenance_mj,a.reserve_mj+energy-protected)
-            end = min(t.capacity_mj,a.reserve_mj+energy-spent)
-            if not abs(a.reserve_mj+energy-spent-end)<1e-10:
+            # Liquid energy pays first. Only overflow can rebuild tissue.
+            liquid = a.reserve_mj+energy-spent
+            end = min(t.capacity_mj,liquid)
+            surplus = liquid-end
+            rebuilt = min(a.tissue_loss_mj,surplus*t.storage_efficiency)
+            heat = surplus-rebuilt
+            draw = min(a.tissue_mj,t.maintenance_mj-spent)
+            spent += draw
+            loss = min(t.tissue_capacity_mj,a.tissue_loss_mj+draw-rebuilt)
+            error = a.reserve_mj+energy+loss-a.tissue_loss_mj-spent-end-heat
+            if not abs(error)<1e-10:
                 raise ArithmeticError('Grazer energy mismatch')
             failures = a.failures+1 if request>0 and energy<t.maintenance_mj else 0
-            updated.append(Grazer(a.name,y,x,end,t,failures))
-            record = dict(day=world.day+1,name=a.name,row=y,col=x,body_kg=t.body_kg,
+            updated.append(Grazer(a.name,y,x,end,t,failures,loss))
+            record = dict(day=world.day+1,name=a.name,row=y,col=x,body_kg=updated[-1].mass_kg,
+                          tissue_mj=updated[-1].tissue_mj,mobilised_mj=draw,
+                          rebuilt_mj=rebuilt,heat_mj=heat,
+                          condition=(updated[-1].tissue_mj/t.tissue_capacity_mj
+                                     if t.tissue_capacity_mj else None),
                           accessible_kg=available,request_kg=request,intake_kg=intake,
                           digested_kg=digested,faeces_kg=intake-digested,
                           initial_mj=a.reserve_mj,assimilated_mj=energy,spent_mj=spent,
@@ -138,6 +172,7 @@ class GrazingTrial:
             for r in records:
                 r.update(trips[r['name']])
                 error = r['dawn_mj']+r['assimilated_mj']-r['travel_mj']-r['spent_mj']-r['reserve_mj']
+                error += r['dawn_tissue_mj']-r['tissue_mj']-r['heat_mj']
                 if not abs(error)<1e-10:
                     raise ArithmeticError('Travel and feeding budget failed')
             w.step()
@@ -167,7 +202,7 @@ class GrazingTrial:
     def load(cls,path):
         with ZipFile(path) as z, TemporaryDirectory() as tmp:
             data = json.loads(z.read('grazing.json'))
-            if data['version'] not in (REVISION,'grazing-2','stationary-grazing-1'):
+            if data['version'] not in (REVISION,'grazing-3','grazing-2','stationary-grazing-1'):
                 raise ValueError('Unknown grazing checkpoint')
             file = Path(tmp)/'world.npz'
             file.write_bytes(z.read('world.npz'))

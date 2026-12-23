@@ -260,3 +260,7 @@ Added a paired rainfall and clipping benchmark with published treatment means, e
 ## 2026-12-23 · Phase 3C
 
 [Hunger and foraging](landscape/seasonal/Hunger.md) · In 504 headless runs, protected travel energy reduced crowded directed deficits across all 24 matched pairs. Keep adaptive behaviour experimental. Test body condition and recovery next.
+
+## 2026-12-23 · Phase 3D.1
+
+[Body condition](landscape/seasonal/Condition.md) · Optional tissue reserves support movement, maintenance and recovery. Twelve controlled ration trials show sensitivity to reserve size. Validate recovery rates before mortality.
