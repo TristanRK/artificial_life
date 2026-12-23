@@ -393,3 +393,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 one-founder travel
 
 [One-founder travel](landscape/seasonal/LoneTravel.md) · With reproduction off, a 64 m step left all 24 lone founders dead before day 425. On 192 m, 4 of 12 were alive at day 365, against 1 of 12 at 16 m. On the last dawn, every 64 m landscape held no maintenance meal.
+
+## 2026-12-23 · Version 0.2 rain meal recovery
+
+[Rain meal recovery](landscape/seasonal/RainMealRecovery.md) · Five 192 m founders were alive at day 365. None had a maintenance meal within range on any following dawn. The 16 m founder died on day 372 with the nearest meal still 40 m away. The four 64 m founders died between day 376 and day 386, and the first grazed meal returned between day 400 and day 404.

@@ -340,3 +340,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 one-founder travel
 
 [One-founder travel](landscape/seasonal/LoneTravel.md) · Repeated the one-founder runs at 64 m. The longer step lets the animal consume the remaining meals. No lone founder reached day 425. The 16 m default remains.
+
+## 2026-12-23 · Version 0.2 rain meal recovery
+
+[Rain meal recovery](landscape/seasonal/RainMealRecovery.md) · Followed the late 192 m founders through the second-year rains. Forage returns after death. No founder reaches a maintenance meal before starvation.

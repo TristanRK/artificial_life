@@ -22,7 +22,10 @@ the 96 m landscape eat through the seasonal shoot stock before day 180. The
 [founder-count sensitivity](landscape/seasonal/FounderCount.md) finds that
 one founder survives that wet season and still dies in the first dry season.
 A [one-founder travel check](landscape/seasonal/LoneTravel.md) at 64 m still
-leaves every lone founder dead before day 425. The 16 m default stays.
+leaves every lone founder dead before day 425. The 16 m default stays. The
+[rain meal recovery check](landscape/seasonal/RainMealRecovery.md) finds that
+the second-year rains do not restore a reachable meal before those late
+founders starve.
 
 The earlier chronology below is retained.
 
@@ -307,3 +310,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 one-founder travel
 
 [One-founder travel](landscape/seasonal/LoneTravel.md) · A 64 m step still leaves every lone founder dead before day 425. On the last dawn, every 64 m landscape holds no maintenance meal. Keep the 16 m default. Next ask whether the second-year rains restore a meal before the late 192 m founders starve.
+
+## 2026-12-23 · Version 0.2 rain meal recovery
+
+[Rain meal recovery](landscape/seasonal/RainMealRecovery.md) · The second-year rains do not restore a reachable maintenance meal before the late 192 m founders starve. On 16 m, meals remain 40 m away. On 64 m, the first grazed meal returns only after death. Next trace the partial rain intake of the two 64 m founders that still hold tissue at day 365.
