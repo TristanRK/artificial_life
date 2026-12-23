@@ -51,3 +51,5 @@ release, inspection, comparison, save, restore and deterministic replay.
 ## Phase 3H mortality
 
 [Experimental starvation mortality](landscape/seasonal/Starvation.md) is available as an opt-in at grazer release. Branches and checkpoints preserve death events. Reproduction remains the second part of Phase 3H.
+
+[Experimental reproduction](landscape/seasonal/Reproduction.md) adds energy-funded births, herd-size histories and checkpoint replay. Juvenile maturation and multigenerational persistence remain open.

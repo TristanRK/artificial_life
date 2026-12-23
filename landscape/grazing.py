@@ -1,6 +1,6 @@
 """Phase 3D.1. One daily feeding bout before the plant update."""
 from copy import deepcopy
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import json
 import math
 from pathlib import Path
@@ -13,7 +13,7 @@ from .integrated import Integrated
 from .foraging import CELL_M, Movement, move, food_values, diet
 
 CELL_M2 = CELL_M**2
-REVISION = 'grazing-5'
+REVISION = 'grazing-6'
 
 
 @dataclass(frozen=True)
@@ -55,6 +55,7 @@ class Grazer:
     traits: Physiology = Physiology()
     failures: int = 0
     tissue_loss_mj: float = 0.
+    juvenile: bool = False
 
     @property
     def tissue_mj(self):
@@ -128,7 +129,7 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
             if not abs(error)<1e-10:
                 raise ArithmeticError('Grazer energy mismatch')
             failures = a.failures+1 if request>0 and energy<t.maintenance_mj else 0
-            updated.append(Grazer(a.name,y,x,end,t,failures,loss))
+            updated.append(Grazer(a.name,y,x,end,t,failures,loss,a.juvenile))
             record = dict(day=world.day+1,name=a.name,row=y,col=x,body_kg=updated[-1].mass_kg,
                           tissue_mj=updated[-1].tissue_mj,mobilised_mj=draw,
                           rebuilt_mj=rebuilt,heat_mj=heat,
@@ -155,7 +156,7 @@ def validate_locations(world, animals):
 
 
 class GrazingTrial:
-    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None):
+    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None, reproduction=False):
         if world.plants is None:
             raise ValueError('Grazing requires a planted landscape')
         self.world = world
@@ -165,6 +166,10 @@ class GrazingTrial:
         if starvation_days is not None and (type(starvation_days) is not int or starvation_days < 1):
             raise ValueError('Starvation threshold must be a positive number of days')
         self.starvation_days = starvation_days
+        self.reproduction = reproduction
+        self.good_condition_days = {}
+        self.births = []
+        self.population = []
         self.shortfalls = {}
         self.deaths = []
         self.history = []
@@ -200,7 +205,43 @@ class GrazingTrial:
             self.history.extend(records)
             if self.starvation_days is not None:
                 self.apply_starvation(records)
+            if self.reproduction:
+                self.apply_births(records)
+            if self.animals or self.births or self.deaths:
+                self.population.append((w.day,len(self.animals)))
         return self
+
+    def apply_births(self, records):
+        """Transfer reserve energy to a smaller, nonbreeding juvenile."""
+        paid = {r['name'] for r in records if r['unmet_mj'] <= 1e-8}
+        streaks = {}
+        herd, newborns = [], []
+        for parent in self.animals:
+            if not parent.juvenile:
+                t = parent.traits
+                healthy = (t.tissue_capacity_mj > 0 and parent.tissue_mj >= .9*t.tissue_capacity_mj
+                           and parent.name in paid and parent.reserve_mj >= .75*t.capacity_mj)
+                streak = self.good_condition_days.get(parent.name,0)+1 if healthy else 0
+                if streak >= 60 and len(self.animals)+len(newborns) < 64:
+                    scale = .2
+                    traits = replace(t,body_kg=t.body_kg*scale,
+                                     maintenance_mj=t.maintenance_mj*scale,
+                                     capacity_mj=t.capacity_mj*scale)
+                    tissue = .25*traits.tissue_capacity_mj
+                    liquid = .5*traits.capacity_mj
+                    cost = tissue+liquid
+                    if parent.reserve_mj >= cost:
+                        child = Grazer(f'birth-{len(self.births)+1}',parent.row,parent.col,liquid,traits,
+                                       tissue_loss_mj=traits.tissue_capacity_mj-tissue,juvenile=True)
+                        parent = replace(parent,reserve_mj=parent.reserve_mj-cost)
+                        newborns.append(child)
+                        self.births.append(dict(day=self.world.day,name=child.name,parent=parent.name,
+                                                energy_mj=cost,body_kg=child.mass_kg))
+                        streak = 0
+                streaks[parent.name] = streak
+            herd.append(parent)
+        self.good_condition_days = streaks
+        self.animals = herd+newborns
 
     def apply_starvation(self, records):
         survivors = []
@@ -220,7 +261,8 @@ class GrazingTrial:
     def save(self,path):
         data = dict(version=REVISION,animals=[asdict(a) for a in self.animals],
                     residual=self.residual,history=self.history,starvation_days=self.starvation_days,
-                    shortfalls=self.shortfalls,deaths=self.deaths,
+                    shortfalls=self.shortfalls,deaths=self.deaths,reproduction=self.reproduction,
+                    births=self.births,good_condition_days=self.good_condition_days,population=self.population,
                     movement=asdict(self.movement),rng=self.rng.bit_generator.state)
         with TemporaryDirectory() as tmp:
             file = Path(tmp)/'world.npz'
@@ -233,13 +275,17 @@ class GrazingTrial:
     def load(cls,path):
         with ZipFile(path) as z, TemporaryDirectory() as tmp:
             data = json.loads(z.read('grazing.json'))
-            if data['version'] not in (REVISION,'grazing-4','grazing-3','grazing-2','stationary-grazing-1'):
+            if data['version'] not in (REVISION,'grazing-5','grazing-4','grazing-3','grazing-2','stationary-grazing-1'):
                 raise ValueError('Unknown grazing checkpoint')
             file = Path(tmp)/'world.npz'
             file.write_bytes(z.read('world.npz'))
             animals = [Grazer(**{**a,'traits':Physiology(**a['traits'])}) for a in data['animals']]
             trial = cls(Integrated.load(file),animals,data['residual'],
-                        starvation_days=data.get('starvation_days'))
+                        starvation_days=data.get('starvation_days'),
+                        reproduction=data.get('reproduction',False))
+            trial.births = data.get('births',[])
+            trial.good_condition_days = data.get('good_condition_days',{})
+            trial.population = [tuple(sample) for sample in data.get('population',[])]
             trial.shortfalls = data.get('shortfalls',{})
             trial.deaths = data.get('deaths',[])
             if data['version']!='stationary-grazing-1':

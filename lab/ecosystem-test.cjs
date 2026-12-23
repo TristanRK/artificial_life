@@ -217,6 +217,24 @@ const assert = require("node:assert/strict");
       await page.getByText(/Day .* · Grazer .* · starvation/).count(),
       4,
     );
+    await page.reload();
+    await ready();
+    await click("New world");
+    await page.getByLabel("Grid", { exact: true }).selectOption("24");
+    await hit("Create pair");
+    await page.getByRole("checkbox", { name: "Experimental reproduction" }).check();
+    await hit("Release grazers");
+    await hit("+30d");
+    await hit("+30d");
+    await page.getByText("Experiment births (2)").waitFor();
+    assert.equal(await markers(0).count(), 6);
+    assert.equal(await markers(1).count(), 0);
+    await hit("Save pair");
+    const birthPositions = await positions();
+    await hit("+1d");
+    await hit("Restore");
+    assert.deepEqual(await positions(), birthPositions);
+    await page.getByText("Experiment births (2)").waitFor();
     assert(binary, "Expected a binary ecosystem frame");
     assert.deepEqual(errors, []);
     console.log("Ecosystem browser checks passed", initial, cleared, later);

@@ -93,3 +93,12 @@ completed days, newest first, including dry matter eaten and the part of
 maintenance demand left unpaid after feeding and reserve use. A new grazer
 has no feeding records until the next simulated day. Restoring a save also
 restores its recorded feeding history.
+
+## Watch births and deaths
+
+The release controls include optional starvation mortality, protected travel
+energy, and reproduction. To see births in a short run, create a 24 × 24
+pair at day 120 with weather seed zero. Enable **Experimental reproduction**,
+release four grazers and advance 60 days. Open **Experiment herd size history**
+to compare recent counts with the birth log. Saves preserve offspring and
+the parent condition streaks that govern subsequent births.

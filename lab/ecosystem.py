@@ -32,7 +32,7 @@ def pack_frame(frame):
     return b''.join([struct.pack('<I',len(raw)+len(pad)),raw,pad,*chunks])
 
 
-def snapshot(w, animals=(), grazer_history=(), deaths=(), shortfalls=None):
+def snapshot(w, animals=(), grazer_history=(), deaths=(), shortfalls=None, births=(), population=()):
     shoots, reserve, buds, litter = w.plants
     total = shoots.sum(axis=0)
     layers = dict(total=total, fast=shoots[0], saver=shoots[1],
@@ -44,11 +44,12 @@ def snapshot(w, animals=(), grazer_history=(), deaths=(), shortfalls=None):
     recent = w.history[-730:]
     histories = {a.name: [] for a in animals}
     if animals:
-        for record in grazer_history[-224:]:
+        for record in grazer_history[-896:]:
             fields = ('day','condition','reserve_mj','intake_kg','unmet_mj')
             if record['name'] in histories:
                 histories[record['name']].append({key: record[key] for key in fields})
-    return dict(deaths=list(deaths), grazers=[dict(asdict(a), mass_kg=a.mass_kg, tissue_mj=a.tissue_mj,
+    return dict(births=list(births), population=[list(sample) for sample in population[-730:]],
+                deaths=list(deaths), grazers=[dict(asdict(a), mass_kg=a.mass_kg, tissue_mj=a.tissue_mj,
                               history=histories[a.name][-14:], starvation_streak=(shortfalls or {}).get(a.name,0)) for a in animals],
                 layers={k:v.ravel().tolist() for k,v in layers.items()},
                 movement=w.movement, barrier=w.barrier, dry=max(0,w.dry_until-w.day),
@@ -134,7 +135,7 @@ class EcosystemLab:
                 raise ValueError('Advance by 1–365 days')
             for _ in range(days):
                 for trial in (self.active_trial,self.control_trial):
-                    if trial.animals:
+                    if trial.animals or trial.population:
                         trial.run(1)
                     else:
                         trial.world.step()
@@ -149,8 +150,11 @@ class EcosystemLab:
                 raise ValueError('Release 1–16 grazers into an empty experiment')
             starvation = msg.get('starvation',False)
             protect_travel = msg.get('protect_travel',False)
-            if type(starvation) is not bool or type(protect_travel) is not bool:
+            reproduction = msg.get('reproduction',False)
+            if any(type(option) is not bool for option in (starvation,protect_travel,reproduction)):
                 raise ValueError('Choose on or off for each grazer option')
+            self.active_trial.reproduction = reproduction
+            self.active_trial.good_condition_days = {}
             self.active_trial.starvation_days = 14 if starvation else None
             self.active_trial.movement = Movement('directed',travel_buffer_mj=.05 if protect_travel else 0.)
             traits = Physiology(tissue_fraction=.1)
@@ -161,6 +165,7 @@ class EcosystemLab:
                        reserve_mj=traits.capacity_mj,traits=traits)
                 for i,cell in enumerate(cells)
             ]
+            self.active_trial.population.append((w.day,count))
             note = f'Released {count} grazers'
         elif op=='drought':
             days = msg['days']
@@ -195,11 +200,14 @@ class EcosystemLab:
 
     def frame(self,note=''):
         w = self.world
-        return dict(starvation_enabled=self.active_trial.starvation_days is not None,
+        return dict(reproduction_enabled=self.active_trial.reproduction,
+                    starvation_enabled=self.active_trial.starvation_days is not None,
                     travel_protected=self.active_trial.movement.travel_buffer_mj>0,
                     n=len(w.z),day=w.day,date=calendar(w.day),fork=self.fork,
                     seed=w.settings['climate_seed'],saves=self.saves(),note=note,
                     active=snapshot(w,self.active_trial.animals,self.active_trial.history,
-                                    self.active_trial.deaths,self.active_trial.shortfalls),
+                                    self.active_trial.deaths,self.active_trial.shortfalls,
+                                    self.active_trial.births,self.active_trial.population),
                     control=snapshot(self.control,self.control_trial.animals,self.control_trial.history,
-                                     self.control_trial.deaths,self.control_trial.shortfalls))
+                                     self.control_trial.deaths,self.control_trial.shortfalls,
+                                     self.control_trial.births,self.control_trial.population))

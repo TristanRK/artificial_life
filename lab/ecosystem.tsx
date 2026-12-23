@@ -39,6 +39,8 @@ type Grazer = {
 
 type Plot = {
   grazers: Grazer[];
+  births: { day: number; name: string; parent: string; energy_mj: number }[];
+  population: [number, number][];
   deaths: { day: number; name: string; cause: string }[];
   layers: Record<string, number[]>;
   movement: string;
@@ -53,6 +55,7 @@ type Plot = {
   series: number[][];
 };
 type Frame = {
+  reproduction_enabled: boolean;
   starvation_enabled: boolean;
   travel_protected: boolean;
   day: number;
@@ -536,7 +539,8 @@ export function Ecosystem() {
     [grazerCount, setGrazerCount] = useState(4),
     [grazerKey, setGrazerKey] = useState(""),
     [starvation, setStarvation] = useState(false),
-    [protectTravel, setProtectTravel] = useState(false);
+    [protectTravel, setProtectTravel] = useState(false),
+    [reproduction, setReproduction] = useState(false);
   useEffect(() => {
     const ws = new WebSocket("ws://" + location.host + "/ecosystem?format=f64");
     ws.binaryType = "arraybuffer";
@@ -555,6 +559,8 @@ export function Ecosystem() {
           (plot) =>
             !Array.isArray(plot?.grazers) ||
             !Array.isArray(plot?.deaths) ||
+            !Array.isArray(plot?.births) ||
+            !Array.isArray(plot?.population) ||
             plot.grazers.some(
               (grazer: Grazer) => !Array.isArray(grazer.history),
             ),
@@ -834,6 +840,56 @@ export function Ecosystem() {
             </div>
             {panels.map(
               (plot, side) =>
+                plot.births.length > 0 && (
+                  <details key={"births-" + side} open>
+                    <summary>
+                      {side ? "Control" : "Experiment"} births (
+                      {plot.births.length})
+                    </summary>
+                    <ul>
+                      {[...plot.births].reverse().map((birth) => (
+                        <li key={birth.name}>
+                          Day {birth.day} · {birth.name} from grazer{" "}
+                          {birth.parent} · {birth.energy_mj.toFixed(2)} MJ
+                          transferred
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ),
+            )}
+            {panels.map(
+              (plot, side) =>
+                plot.population.length > 0 && (
+                  <details key={"population-" + side}>
+                    <summary>
+                      {side ? "Control" : "Experiment"} herd size history
+                    </summary>
+                    <div className="eco-grazer-history">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col">Day</th>
+                            <th scope="col">Grazers</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {[...plot.population.slice(-14)]
+                            .reverse()
+                            .map(([day, size], i) => (
+                              <tr key={i}>
+                                <th scope="row">{day}</th>
+                                <td>{size}</td>
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                ),
+            )}
+            {panels.map(
+              (plot, side) =>
                 plot.deaths.length > 0 && (
                   <details key={side} open>
                     <summary>
@@ -894,6 +950,17 @@ export function Ecosystem() {
                 />{" "}
                 Protect travel energy
               </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={
+                    a.grazers.length ? f.reproduction_enabled : reproduction
+                  }
+                  disabled={a.grazers.length > 0}
+                  onChange={(event) => setReproduction(event.target.checked)}
+                />
+                Experimental reproduction
+              </label>
               <button
                 className="eco-wide"
                 disabled={a.grazers.length > 0}
@@ -902,6 +969,7 @@ export function Ecosystem() {
                     count: grazerCount,
                     starvation,
                     protect_travel: protectTravel,
+                    reproduction,
                   })
                 }
               >
