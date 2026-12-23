@@ -89,3 +89,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Version 0.2](../docs/landscape/seasonal/Multiyear.md) follows the experimental lifecycle for a second year. Seasonal herds still collapse.
 
 [Juvenile diagnosis](../docs/landscape/seasonal/JuvenileFailure.md) traces that collapse to dry-season forage access.
+
+[Travel-range sensitivity](../docs/landscape/seasonal/TravelRange.md) finds that steps up to 64 m still leave every two-year herd extinct.

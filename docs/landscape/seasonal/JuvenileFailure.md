@@ -23,6 +23,6 @@ Most juveniles are born near the end of the first wet season, grow through the r
 
 The two long-lived juveniles were born in the first dry season, survived it, and grew in the second wet season. They reached 120 kg and 126 kg, short of the 185 kg adult target, then starved in the second dry season. Their nearest meals at the floor were 99 m and 40 m away. Extra calendar time therefore did not close the lifecycle. The replenished-forage control remains able to mature a juvenile; the seasonal landscape does not keep a reachable maintenance meal available long enough for that growth, or for recovery after depletion.
 
-Adults show the same access failure: in these runs every founder also reached the tissue floor, and none recovered to 90%. Herd extinction is therefore not limited to juveniles. Travel range, starvation duration and growth cost remain experimental. This diagnosis does not change them. The next check is a matched travel-range sensitivity, still labelled experimental, before any default change or additional species.
+Adults show the same access failure: in these runs every founder also reached the tissue floor, and none recovered to 90%. Herd extinction is therefore not limited to juveniles. Travel range, starvation duration and growth cost remain experimental. This diagnosis does not change them. The [travel-range sensitivity](TravelRange.md) later found that steps up to 64 m still leave every herd extinct.
 
 Regenerate the [juvenile summaries](juvenile_failure.csv) with `python3 -m landscape.juvenile_diagnosis`.

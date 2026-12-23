@@ -10,7 +10,9 @@ accepted Version 0.1 on 23 December 2026 after walking the app. Version 0.2
 covers self-regulation and multiyear calibration. A [two-year follow-up](landscape/seasonal/Multiyear.md)
 of the experimental lifecycle left no surviving herd and no maturation.
 The [juvenile diagnosis](landscape/seasonal/JuvenileFailure.md) finds dry-season
-forage collapse and meals beyond the 16 m travel range.
+forage collapse and meals beyond the 16 m travel range. A [travel-range
+sensitivity](landscape/seasonal/TravelRange.md) up to 64 m still leaves every
+herd extinct. The 16 m default is unchanged.
 
 The earlier chronology below is retained.
 
@@ -271,3 +273,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 diagnosis
 
 [Juvenile failure](landscape/seasonal/JuvenileFailure.md) · Seasonal juveniles grow, then hit the tissue floor in the dry season with a maintenance meal typically 58 m away. None recover. Next test travel range as an experimental sensitivity before changing defaults or adding species.
+
+## 2026-12-23 · Version 0.2 travel range
+
+[Travel-range sensitivity](landscape/seasonal/TravelRange.md) · Steps of 16, 32, 48 and 64 m all leave every two-year herd extinct, with no maturation. Longer range delays some extinctions and increases births. Keep the 16 m default. Next ask why forage still fails to support recovery after the longer step.

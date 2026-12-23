@@ -369,3 +369,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 diagnosis
 
 [Juvenile failure](landscape/seasonal/JuvenileFailure.md) · All 53 juveniles reached the tissue floor and none recovered. At the floor the median nearest maintenance meal was 58 m, against a 16 m travel range. The two juveniles that lived past 347 days still died short of adult mass.
+
+## 2026-12-23 · Version 0.2 travel range
+
+[Travel-range sensitivity](landscape/seasonal/TravelRange.md) · Across 192 matched runs, 32, 48 and 64 m steps increased some birth counts and delayed some extinctions. Year-2 survivors and maturations stayed at 0 for every range.

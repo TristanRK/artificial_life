@@ -316,3 +316,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 diagnosis
 
 [Juvenile failure](landscape/seasonal/JuvenileFailure.md) · Traced seasonal juvenile growth and recovery. Dry-season cells empty, maintenance meals sit beyond the 16 m range, and depleted animals cannot recover.
+
+## 2026-12-23 · Version 0.2 travel range
+
+[Travel-range sensitivity](landscape/seasonal/TravelRange.md) · Compared 16, 32, 48 and 64 m vision and travel on the two-year lifecycle. No range produced a surviving herd or a maturation. The 16 m default remains.
