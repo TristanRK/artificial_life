@@ -113,3 +113,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Floor occupancy](../docs/landscape/seasonal/FloorOccupancy.md) finds that after the tissue floor the founder stays in a different cell from the one that later holds a meal.
 
 [Later meal range](../docs/landscape/seasonal/LaterMealRange.md) finds that the first grazed meals lie outside 64 m of the trapped cell, and that meals enter 16 m only after death.
+
+[Starvation duration](../docs/landscape/seasonal/StarvationDuration.md) finds that windows of 7 to 42 days still leave every two-year herd extinct.

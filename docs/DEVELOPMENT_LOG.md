@@ -364,3 +364,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 later meal range
 
 [Later meal range](landscape/seasonal/LaterMealRange.md) · Measured later meal cells from each trapped cell against 64 m and the 16 m default. No meal exists while the founders live. The first grazed meals lie outside 64 m.
+
+## 2026-12-23 · Version 0.2 starvation duration
+
+[Starvation duration](landscape/seasonal/StarvationDuration.md) · Compared 7, 14, 28 and 42 day starvation windows on the two-year lifecycle. No duration produced a surviving herd or a maturation. The 14-day default remains.

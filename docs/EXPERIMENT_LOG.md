@@ -417,3 +417,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 later meal range
 
 [Later meal range](landscape/seasonal/LaterMealRange.md) · While the founders lived, neither branch held a meal cell. The first grazed meals on days 404 and 400 lay 68 m and 79 m from the trap, outside 64 m. Seed 1's first stopped meals lay 18 m and 40 m away, within 64 m and outside 16 m. Grazed meals first entered 16 m on days 414 and 411, after death.
+
+## 2026-12-23 · Version 0.2 starvation duration
+
+[Starvation duration](landscape/seasonal/StarvationDuration.md) · Across 192 matched runs, 7, 14, 28 and 42 day windows all left year-2 survivors, maturations and second-generation births at 0. Birth and death totals stayed the same at every duration. The latest extinction was day 738.

@@ -34,7 +34,10 @@ finds that those peaks gain about 0.09 kg a day and cross a meal only after
 the founders die. The [floor-occupancy check](landscape/seasonal/FloorOccupancy.md)
 finds that after the tissue floor the founder stays in a different cell from
 the one that later holds a meal. The [later-meal range check](landscape/seasonal/LaterMealRange.md)
-finds that the first grazed meals lie outside 64 m of the trapped cell.
+finds that the first grazed meals lie outside 64 m of the trapped cell. The
+[starvation-duration check](landscape/seasonal/StarvationDuration.md) finds
+that windows of 7 to 42 days still leave every two-year herd extinct. The
+14-day default stays.
 
 The earlier chronology below is retained.
 
@@ -343,3 +346,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 later meal range
 
 [Later meal range](landscape/seasonal/LaterMealRange.md) · While the founders live, no meal cell exists. The first grazed meals lie outside 64 m of the trapped cell. Seed 1's first stopped meals lie within 64 m and outside 16 m. Meals enter both ranges only after death. The remaining decision is whether to keep the current experimental rules or choose which experimental parameter to revisit.
+
+## 2026-12-23 · Version 0.2 starvation duration
+
+[Starvation duration](landscape/seasonal/StarvationDuration.md) · Windows of 7, 14, 28 and 42 days all leave every two-year herd extinct, with no maturation. A longer window delays some extinctions and can end some reproduction runs earlier. Keep the 14-day default. Next run a matched intake-ceiling sensitivity.
