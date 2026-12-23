@@ -95,3 +95,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Forage recovery](../docs/landscape/seasonal/ForageRecovery.md) finds that the longer step strips maintenance meals from the landscape.
 
 [Dry-season budget](../docs/landscape/seasonal/DrySeasonBudget.md) finds no shoot regrowth to offset grazing. Herds still die while ungrazed controls hold meals.
+
+[Wet-season budget](../docs/landscape/seasonal/WetSeasonBudget.md) finds that four founders on the 96 m landscape eat through the seasonal shoot stock before the dry season.

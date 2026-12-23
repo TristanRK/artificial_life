@@ -16,7 +16,9 @@ herd extinct. The 16 m default is unchanged. The [forage recovery
 diagnosis](landscape/seasonal/ForageRecovery.md) finds that the longer step
 strips maintenance meals from the landscape. The [dry-season
 budget](landscape/seasonal/DrySeasonBudget.md) finds no shoot regrowth to
-offset that grazing.
+offset that grazing. The [wet-season
+budget](landscape/seasonal/WetSeasonBudget.md) finds that four founders on
+the 96 m landscape eat through the seasonal shoot stock before day 180.
 
 The earlier chronology below is retained.
 
@@ -289,3 +291,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 dry-season budget
 
 [Dry-season budget](landscape/seasonal/DrySeasonBudget.md) · Ungrazed shoots fall through the dry season on every landscape. On 192 m, four founders eat about 1.2 t while ungrazed shoots lose about 3.8 t, and herds still die while ungrazed controls hold meals. Next budget wet-season consumption against shoot production on the 96 m landscape.
+
+## 2026-12-23 · Version 0.2 wet-season budget
+
+[Wet-season budget](landscape/seasonal/WetSeasonBudget.md) · On 96 m, four founders eat a median 1,478 kg after day 60, more than the opening shoot stock, and meal cells collapse while the herd is still intact. The 192 m founders all reach day 180. Next compare one founder with four on the same landscapes.

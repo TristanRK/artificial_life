@@ -381,3 +381,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 dry-season budget
 
 [Dry-season budget](landscape/seasonal/DrySeasonBudget.md) · With reproduction off, all 48 runs went extinct. Ungrazed shoots fell from day 180 to day 365 on every landscape. On 192 m at 16 m, median dry intake was 1,193 kg against an ungrazed shoot loss of 3,836 kg. Median grazed meal cells on day 300 were 3, against 40 on the ungrazed branch.
+
+## 2026-12-23 · Version 0.2 wet-season budget
+
+[Wet-season budget](landscape/seasonal/WetSeasonBudget.md) · With reproduction off, 96 m founders at 16 m ate a median 1,478 kg from day 60 to day 180. Median grazed meal cells fell from 144 to 4.5 by day 150 while all four were still alive. All 192 m founders reached day 180.

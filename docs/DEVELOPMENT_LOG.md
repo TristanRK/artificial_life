@@ -328,3 +328,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 dry-season budget
 
 [Dry-season budget](landscape/seasonal/DrySeasonBudget.md) · Compared dry-season intake with shoot change on grazed and ungrazed branches. Shoots fall through the dry season even without grazers. Herds still die while ungrazed controls hold maintenance meals.
+
+## 2026-12-23 · Version 0.2 wet-season budget
+
+[Wet-season budget](landscape/seasonal/WetSeasonBudget.md) · Compared wet-season intake with shoot change after day 60. On 96 m, four founders consume the seasonal shoot stock and meal cells collapse before the dry season. The 192 m founders all survive that window.
