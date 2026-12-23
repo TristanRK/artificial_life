@@ -15,6 +15,6 @@ The [seasonal sweep](maturation_trials.csv) reuses the four-grazer experiment fr
 | 96 m | 7 | 55 | 0 | 0 |
 | 192 m | 46 | 92 | 0 | 2 |
 
-Neither landscape supported maturation during this window. Even under replenished forage the tested juvenile needed 347 days from birth to maturity. The annual runs leave less time after birth, and seasonal shortages can halt growth. These results establish a working lifecycle under a controlled food supply. Multiyear population persistence and field calibration remain open. The growth cost, appetite multiplier, scaling and starvation threshold are experimental choices.
+Neither landscape supported maturation during this window. Even under replenished forage the tested juvenile needed 347 days from birth to maturity. The annual runs leave less time after birth, and seasonal shortages can halt growth. These results establish a working lifecycle under a controlled food supply. The [two-year follow-up](Multiyear.md) found no maturation and no surviving herd. Field calibration remains open. The growth cost, appetite multiplier, scaling and starvation threshold are experimental choices.
 
 Regenerate the sweep with `python3 -m landscape.reproduction_trials`.

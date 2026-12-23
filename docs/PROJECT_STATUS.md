@@ -5,9 +5,10 @@ Living Landscape.command and follow the
 [Ecosystem starter experiment](landscape/seasonal/EcosystemLab.md).
 The launcher opens `/#ecosystem` on a protocol-6 server and skips older
 local processes. Seasonal grazer populations are not yet self-regulating.
-Starvation, reproduction and maturation remain experimental. Version 0.1
-still needs its whole-release acceptance check. Version 0.2 covers
-self-regulation and multiyear calibration.
+Starvation, reproduction and maturation remain experimental. The user
+accepted Version 0.1 on 23 December 2026 after walking the app. Version 0.2
+covers self-regulation and multiyear calibration. A [two-year follow-up](landscape/seasonal/Multiyear.md)
+of the experimental lifecycle left no surviving herd and no maturation.
 
 The earlier chronology below is retained.
 
@@ -256,3 +257,11 @@ Field calibration and long-term persistence checks remain open. H05 covers nutri
 ## 2026-12-23 · Phase 3J
 
 [Ecosystem starter path](landscape/seasonal/EcosystemLab.md) · Shared-cell inspection, starter documentation and launcher checks close the first-release usability pass. Version 0.2 still owns self-regulating populations and multiyear calibration.
+
+## 2026-12-23 · Version 0.1 acceptance
+
+The user accepted Version 0.1 on 23 December 2026 after walking the app.
+
+## 2026-12-23 · Version 0.2
+
+[Two-year persistence](landscape/seasonal/Multiyear.md) · The experimental lifecycle still collapses. Two juveniles survived the first year on the 192 m landscape and died in the second year without maturing. Next diagnose why seasonal growth and recovery still fail before changing parameters or adding species.

@@ -361,3 +361,7 @@ The Ecosystem starter released four grazers, advanced 30 days and compared shoot
 ## 2026-12-23 · Phase 3J
 
 Walked the documented grazing, inspection, drought or clearance, and save-restore path from a current server. Sixteen grazers shared cells after 30 days; map inspection now keeps each animal selectable.
+
+## 2026-12-23 · Version 0.2
+
+[Two-year persistence](landscape/seasonal/Multiyear.md) · Across 48 matched runs, every herd went extinct. Reproduction produced 7 births on the 96 m landscape and 46 on the 192 m landscape. Two juveniles survived year 1 and died on days 713 and 716. Maturations remained 0.

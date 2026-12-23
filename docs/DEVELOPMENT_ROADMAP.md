@@ -36,4 +36,4 @@ optional unless it materially changes an experiment's interpretation.
 
 ## First release integration
 
-[Architecture review and first release plan](FIRST_RELEASE_PLAN.md) defines Version 0.1 and the Phase 3E–3J sequence.
+[Architecture review and first release plan](FIRST_RELEASE_PLAN.md) defines Version 0.1 and the Phase 3E–3J sequence. The user accepted Version 0.1 on 23 December 2026 after walking the app. Version 0.2 continues with self-regulating populations and multiyear calibration.

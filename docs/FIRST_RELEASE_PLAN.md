@@ -12,6 +12,8 @@ Recent seasonal studies exposed a zero-energy movement trap, sensitivity to graz
 
 From the existing launcher, a user can open a seasonal world, release grazers, observe them moving and feeding, and inspect one animal's condition, intake and energy balance. The user can branch a matched control, apply a drought or vegetation clearance, and compare the outcomes. Saving and reloading restores the plants, animals, clock and random state. Existing plant-only saves still load. Include a documented starter experiment and verify it from a fresh launch.
 
+The user accepted Version 0.1 on 23 December 2026 after walking the app.
+
 The review estimated 65–75% completion and 7–12 focused development sessions for this release. These are planning estimates from the review. The largest uncertainty is integration and verification of animal controls and diagnostics.
 
 | Phase | Work and completion check | Initial estimate |
@@ -62,4 +64,4 @@ release, inspection, comparison, save, restore and deterministic replay.
 
 ## Phase 3J usability
 
-The Ecosystem starter path is the first page of the lab guide: release grazers, inspect one animal, compare drought or clearance with the control, then save and restore. The launcher opens a protocol-6 server and skips older local processes. Shared-cell markers fan out so each animal stays selectable, and the inspector names the other grazers in that cell. Starvation and reproduction remain optional experimental rules. Version 0.2 still owns self-regulating populations and multiyear calibration.
+The Ecosystem starter path is the first page of the lab guide: release grazers, inspect one animal, compare drought or clearance with the control, then save and restore. The launcher opens a protocol-6 server and skips older local processes. Shared-cell markers fan out so each animal stays selectable, and the inspector names the other grazers in that cell. Starvation and reproduction remain optional experimental rules. The user accepted Version 0.1 on 23 December 2026 after walking the app. Version 0.2 still owns self-regulating populations and multiyear calibration. The first 0.2 check, a [two-year follow-up](landscape/seasonal/Multiyear.md) of the experimental lifecycle, found no surviving herd and no maturation.

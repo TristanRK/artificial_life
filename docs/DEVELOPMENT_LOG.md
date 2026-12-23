@@ -304,3 +304,11 @@ Added optional starvation mortality, energy-funded births and food-funded matura
 ## 2026-12-23 · Phase 3J
 
 Refined starter documentation, launcher checks and shared-cell grazer inspection. Animals that occupy one cell now fan out, and the inspector can select the other grazers in that cell.
+
+## 2026-12-23 · Version 0.1 acceptance
+
+The user accepted Version 0.1 on 23 December 2026 after walking the app.
+
+## 2026-12-23 · Version 0.2
+
+[Two-year persistence](landscape/seasonal/Multiyear.md) · Followed the experimental grazer lifecycle for a second year. No herd survived, no juvenile matured and the two first-year survivors died without breeding.
