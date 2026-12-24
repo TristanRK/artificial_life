@@ -416,3 +416,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 doubled-growth adults
 
 [Doubled-growth adults](landscape/seasonal/DoubledGrowthAdults.md) · Diagnosed the two adults that mature under double shoot growth. Each holds breeding condition for only 12 or 10 days, then starves without a second-generation birth. The default shoot-growth rates remain.
+
+## 2026-12-24 · Version 0.2 breeding window
+
+[Breeding window](landscape/seasonal/BreedingWindow.md) · Compared 30, 60 and 120 day breeding-condition windows on the two-year lifecycle. No window produced a surviving herd, a maturation or a second-generation birth. The 60-day default remains.

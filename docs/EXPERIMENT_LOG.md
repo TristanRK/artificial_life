@@ -469,3 +469,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 doubled-growth adults
 
 [Doubled-growth adults](landscape/seasonal/DoubledGrowthAdults.md) · Weather 2 seed 1 birth-3 and weather 5 seed 0 birth-7 mature on days 639 and 692. Breeding condition lasts 12 and 10 days, then liquid reserve falls below 75%. Both starve on days 698 and 742, with the nearest meal 80 m and 64 m away at the tissue floor. No second-generation birth occurs.
+
+## 2026-12-24 · Version 0.2 breeding window
+
+[Breeding window](landscape/seasonal/BreedingWindow.md) · Across 144 matched runs, windows of 30, 60 and 120 days all left year-2 survivors, maturations and second-generation births at 0. The 30-day window raised births to 46 and 122. The 120-day window produced 0 births on 96 m and 6 on 192 m. The latest extinction was day 716.

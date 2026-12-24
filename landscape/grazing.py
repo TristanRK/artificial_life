@@ -18,6 +18,7 @@ GROWTH_MJ_PER_KG = 12.
 MAX_GROWTH_KG = .5
 NEWBORN_SCALE = .2
 JUVENILE_APPETITE = 1.4
+BREEDING_DAYS = 60
 
 
 @dataclass(frozen=True)
@@ -192,7 +193,7 @@ def validate_locations(world, animals):
 
 
 class GrazingTrial:
-    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None, reproduction=False, newborn_scale=NEWBORN_SCALE):
+    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None, reproduction=False, newborn_scale=NEWBORN_SCALE, breeding_days=BREEDING_DAYS):
         if world.plants is None:
             raise ValueError('Grazing requires a planted landscape')
         self.world = world
@@ -203,9 +204,12 @@ class GrazingTrial:
             raise ValueError('Starvation threshold must be a positive number of days')
         if not math.isfinite(newborn_scale) or not 0 < newborn_scale < 1:
             raise ValueError('Newborn scale must be between 0 and 1')
+        if type(breeding_days) is not int or breeding_days < 1:
+            raise ValueError('Breeding window must be a positive number of days')
         self.starvation_days = starvation_days
         self.reproduction = reproduction
         self.newborn_scale = newborn_scale
+        self.breeding_days = breeding_days
         self.good_condition_days = {}
         self.births = []
         self.population = []
@@ -262,7 +266,7 @@ class GrazingTrial:
                 healthy = (t.tissue_capacity_mj > 0 and parent.tissue_mj >= .9*t.tissue_capacity_mj
                            and parent.name in paid and parent.reserve_mj >= .75*t.capacity_mj)
                 streak = self.good_condition_days.get(parent.name,0)+1 if healthy else 0
-                if streak >= 60 and len(self.animals)+len(newborns) < 64:
+                if streak >= self.breeding_days and len(self.animals)+len(newborns) < 64:
                     scale = self.newborn_scale
                     traits = replace(t,body_kg=t.body_kg*scale,
                                      maintenance_mj=t.maintenance_mj*scale,
@@ -305,6 +309,7 @@ class GrazingTrial:
                     shortfalls=self.shortfalls,deaths=self.deaths,reproduction=self.reproduction,
                     births=self.births,good_condition_days=self.good_condition_days,population=self.population,
                     newborn_scale=self.newborn_scale,
+                    breeding_days=self.breeding_days,
                     movement=asdict(self.movement),rng=self.rng.bit_generator.state)
         with TemporaryDirectory() as tmp:
             file = Path(tmp)/'world.npz'
@@ -338,7 +343,8 @@ class GrazingTrial:
             trial = cls(Integrated.load(file),animals,data['residual'],
                         starvation_days=data.get('starvation_days'),
                         reproduction=data.get('reproduction',False),
-                        newborn_scale=data.get('newborn_scale', NEWBORN_SCALE))
+                        newborn_scale=data.get('newborn_scale', NEWBORN_SCALE),
+                        breeding_days=data.get('breeding_days', BREEDING_DAYS))
             trial.births = data.get('births',[])
             trial.good_condition_days = data.get('good_condition_days',{})
             trial.population = [tuple(sample) for sample in data.get('population',[])]

@@ -139,3 +139,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Shoot growth](../docs/landscape/seasonal/ShootGrowth.md) finds that half, default and double rates still leave every two-year herd extinct. Double growth produces two maturations and no second-generation birth.
 
 [Doubled-growth adults](../docs/landscape/seasonal/DoubledGrowthAdults.md) finds that those two adults hold breeding condition for only 12 and 10 days, then starve with meals outside 16 m.
+
+[Breeding window](../docs/landscape/seasonal/BreedingWindow.md) finds that windows of 30, 60 and 120 days still leave every two-year herd extinct.

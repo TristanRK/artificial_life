@@ -66,7 +66,10 @@ rates still leave every two-year herd extinct. Double growth produces two
 maturations and no second-generation birth. The default rates stay. The
 [doubled-growth adult diagnosis](landscape/seasonal/DoubledGrowthAdults.md)
 finds that those two adults hold breeding condition for only 12 and 10 days,
-then starve with meals outside 16 m.
+then starve with meals outside 16 m. The [breeding-window
+check](landscape/seasonal/BreedingWindow.md) finds that windows of 30, 60
+and 120 days still leave every two-year herd extinct. The 60-day default
+stays.
 
 The earlier chronology below is retained.
 
@@ -427,3 +430,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 doubled-growth adults
 
 [Doubled-growth adults](landscape/seasonal/DoubledGrowthAdults.md) · The two doubled-growth adults mature alone, hold breeding condition for 12 and 10 days, then starve with meals 80 m and 64 m away. Keep the default shoot-growth rates. Next run a matched sensitivity of the 60-day breeding-condition window.
+
+## 2026-12-24 · Version 0.2 breeding window
+
+[Breeding window](landscape/seasonal/BreedingWindow.md) · Windows of 30, 60 and 120 days all leave every two-year herd extinct. No window produces a maturation or a second-generation birth. Keep the 60-day default. Next run a matched sensitivity of tissue energy density and storage efficiency.
