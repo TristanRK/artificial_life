@@ -404,3 +404,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 residual biomass
 
 [Residual biomass](landscape/seasonal/ResidualBiomass.md) · Compared 5, 10 and 20 g/m² residual floors on the two-year lifecycle. No floor produced a surviving herd or a maturation. The 10 g/m² default remains.
+
+## 2026-12-24 · Version 0.2 residual juveniles
+
+[Residual juveniles](landscape/seasonal/ResidualJuveniles.md) · Diagnosed the three juveniles that remain at day 425 under the 20 g/m² floor. Each survives the first dry season alone, then starves in the second dry season without maturing. The 10 g/m² default remains.

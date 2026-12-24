@@ -133,3 +133,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Growth cap](../docs/landscape/seasonal/GrowthCap.md) finds that caps of 0.25, 0.5 and 1.0 kg/day still leave every two-year herd extinct.
 
 [Residual biomass](../docs/landscape/seasonal/ResidualBiomass.md) finds that floors of 5, 10 and 20 g/m² still leave every two-year herd extinct.
+
+[Residual juveniles](../docs/landscape/seasonal/ResidualJuveniles.md) finds that the three 20 g/m² juveniles survive the first dry season as lone animals and then starve in the second dry season.

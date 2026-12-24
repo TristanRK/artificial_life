@@ -58,6 +58,9 @@ finds that caps of 0.25, 0.5 and 1.0 kg/day still leave every two-year herd
 extinct. The 0.5 kg/day default stays. The [residual-biomass
 check](landscape/seasonal/ResidualBiomass.md) finds that floors of 5, 10 and
 20 g/m² still leave every two-year herd extinct. The 10 g/m² default stays.
+The [residual-juvenile diagnosis](landscape/seasonal/ResidualJuveniles.md)
+finds that the three 20 g/m² juveniles survive the first dry season as lone
+animals and then starve in the second dry season.
 
 The earlier chronology below is retained.
 
@@ -406,3 +409,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 residual biomass
 
 [Residual biomass](landscape/seasonal/ResidualBiomass.md) · Floors of 5, 10 and 20 g/m² all leave every two-year herd extinct, with no maturation. A higher floor leaves three juveniles alive at day 425. Keep the 10 g/m² default. Next diagnose those three juveniles.
+
+## 2026-12-24 · Version 0.2 residual juveniles
+
+[Residual juveniles](landscape/seasonal/ResidualJuveniles.md) · The three 20 g/m² juveniles survive the first dry season as lone animals. They starve in the second dry season, on days 681, 704 and 691, with meals 74 to 80 m away. Keep the 10 g/m² default. Next run a matched shoot-growth sensitivity.

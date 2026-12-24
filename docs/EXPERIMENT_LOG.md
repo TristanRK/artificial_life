@@ -457,3 +457,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 residual biomass
 
 [Residual biomass](landscape/seasonal/ResidualBiomass.md) · Across 144 matched runs, floors of 5, 10 and 20 g/m² all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 0, 2 and 3, and mean extinction moved from day 343 to day 408. The latest extinction was day 716.
+
+## 2026-12-24 · Version 0.2 residual juveniles
+
+[Residual juveniles](landscape/seasonal/ResidualJuveniles.md) · The three 20 g/m² juveniles grow to 126–145 kg and live 510 to 584 days. Each reaches the tissue floor in the second dry season with a meal 74 to 80 m away, then dies of starvation. None matures.
