@@ -53,7 +53,9 @@ a juvenile before day 790. The [appetite follow-up](landscape/seasonal/AppetiteF
 finds that all three die of starvation after day 790, without maturing.
 The [newborn-scale check](landscape/seasonal/NewbornScale.md) finds that
 scales of 10%, 20% and 40% still leave every two-year herd extinct. The
-20% default stays.
+20% default stays. The [growth-cap check](landscape/seasonal/GrowthCap.md)
+finds that caps of 0.25, 0.5 and 1.0 kg/day still leave every two-year herd
+extinct. The 0.5 kg/day default stays.
 
 The earlier chronology below is retained.
 
@@ -394,3 +396,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 newborn scale
 
 [Newborn scale](landscape/seasonal/NewbornScale.md) · Scales of 10%, 20% and 40% all leave every two-year herd extinct, with no maturation. A smaller newborn leaves more animals alive at day 365. Keep the 20% default. Next run a matched daily growth-cap sensitivity.
+
+## 2026-12-24 · Version 0.2 growth cap
+
+[Growth cap](landscape/seasonal/GrowthCap.md) · Caps of 0.25, 0.5 and 1.0 kg/day all leave every two-year herd extinct, with no maturation. A faster cap ends the two late juveniles on days 365 and 330. Keep the 0.5 kg/day default. Next run a matched residual-biomass sensitivity.

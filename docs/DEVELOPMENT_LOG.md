@@ -396,3 +396,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 newborn scale
 
 [Newborn scale](landscape/seasonal/NewbornScale.md) · Compared 10%, 20% and 40% newborn scales on the two-year lifecycle. No scale produced a surviving herd or a maturation. The 20% default remains.
+
+## 2026-12-24 · Version 0.2 growth cap
+
+[Growth cap](landscape/seasonal/GrowthCap.md) · Compared 0.25, 0.5 and 1.0 kg/day growth caps on the two-year lifecycle. No cap produced a surviving herd or a maturation. The 0.5 kg/day default remains.

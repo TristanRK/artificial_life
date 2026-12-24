@@ -129,3 +129,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Appetite follow-up](../docs/landscape/seasonal/AppetiteFollow.md) finds that all three 1.0 survivors die of starvation after day 790, without maturing.
 
 [Newborn scale](../docs/landscape/seasonal/NewbornScale.md) finds that scales of 10%, 20% and 40% still leave every two-year herd extinct.
+
+[Growth cap](../docs/landscape/seasonal/GrowthCap.md) finds that caps of 0.25, 0.5 and 1.0 kg/day still leave every two-year herd extinct.

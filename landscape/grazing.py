@@ -35,6 +35,7 @@ class Physiology:
     storage_efficiency: float = .7
     growth_mj_per_kg: float = GROWTH_MJ_PER_KG
     juvenile_appetite: float = JUVENILE_APPETITE
+    max_growth_kg: float = MAX_GROWTH_KG
 
     @property
     def tissue_capacity_mj(self):
@@ -94,7 +95,7 @@ class Grazer:
     def growth_limit(self):
         if self.adult_body_kg is None:
             return 0.
-        return min(MAX_GROWTH_KG,self.adult_body_kg-self.traits.body_kg)
+        return min(self.traits.max_growth_kg,self.adult_body_kg-self.traits.body_kg)
 
 
 def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
@@ -327,7 +328,9 @@ class GrazingTrial:
                                            growth_mj_per_kg=values['traits'].get(
                                                'growth_mj_per_kg', GROWTH_MJ_PER_KG),
                                            juvenile_appetite=values['traits'].get(
-                                               'juvenile_appetite', JUVENILE_APPETITE)))
+                                               'juvenile_appetite', JUVENILE_APPETITE),
+                                           max_growth_kg=values['traits'].get(
+                                               'max_growth_kg', MAX_GROWTH_KG)))
                 values = dict(values,traits=traits)
                 if data['version']=='grazing-6' and values.get('juvenile'):
                     values.setdefault('adult_body_kg',traits.body_kg/NEWBORN_SCALE)
