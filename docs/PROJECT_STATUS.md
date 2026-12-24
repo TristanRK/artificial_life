@@ -63,7 +63,10 @@ finds that the three 20 g/m² juveniles survive the first dry season as lone
 animals and then starve in the second dry season. The [shoot-growth
 check](landscape/seasonal/ShootGrowth.md) finds that half, default and double
 rates still leave every two-year herd extinct. Double growth produces two
-maturations and no second-generation birth. The default rates stay.
+maturations and no second-generation birth. The default rates stay. The
+[doubled-growth adult diagnosis](landscape/seasonal/DoubledGrowthAdults.md)
+finds that those two adults hold breeding condition for only 12 and 10 days,
+then starve with meals outside 16 m.
 
 The earlier chronology below is retained.
 
@@ -420,3 +423,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 shoot growth
 
 [Shoot growth](landscape/seasonal/ShootGrowth.md) · Half, default and double rates all leave every two-year herd extinct. Double growth produces two maturations and no second-generation birth. Keep the default rates. Next diagnose those two matured adults.
+
+## 2026-12-24 · Version 0.2 doubled-growth adults
+
+[Doubled-growth adults](landscape/seasonal/DoubledGrowthAdults.md) · The two doubled-growth adults mature alone, hold breeding condition for 12 and 10 days, then starve with meals 80 m and 64 m away. Keep the default shoot-growth rates. Next run a matched sensitivity of the 60-day breeding-condition window.

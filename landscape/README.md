@@ -137,3 +137,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Residual juveniles](../docs/landscape/seasonal/ResidualJuveniles.md) finds that the three 20 g/m² juveniles survive the first dry season as lone animals and then starve in the second dry season.
 
 [Shoot growth](../docs/landscape/seasonal/ShootGrowth.md) finds that half, default and double rates still leave every two-year herd extinct. Double growth produces two maturations and no second-generation birth.
+
+[Doubled-growth adults](../docs/landscape/seasonal/DoubledGrowthAdults.md) finds that those two adults hold breeding condition for only 12 and 10 days, then starve with meals outside 16 m.

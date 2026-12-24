@@ -465,3 +465,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 shoot growth
 
 [Shoot growth](landscape/seasonal/ShootGrowth.md) · Across 144 matched runs, half, default and double rates all left year-2 survivors and second-generation births at 0. Double growth produced 2 maturations, on days 639 and 692. Those adults died on days 698 and 742. The latest extinction was day 742.
+
+## 2026-12-24 · Version 0.2 doubled-growth adults
+
+[Doubled-growth adults](landscape/seasonal/DoubledGrowthAdults.md) · Weather 2 seed 1 birth-3 and weather 5 seed 0 birth-7 mature on days 639 and 692. Breeding condition lasts 12 and 10 days, then liquid reserve falls below 75%. Both starve on days 698 and 742, with the nearest meal 80 m and 64 m away at the tissue floor. No second-generation birth occurs.

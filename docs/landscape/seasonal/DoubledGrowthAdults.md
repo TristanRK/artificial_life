@@ -1,0 +1,20 @@
+# Version 0.2 · Why the two doubled-growth adults starve before a second-generation birth
+
+The two adults mature because double shoot growth lets each one finish growth as the lone animal. They still produce no second-generation birth because the breeding streak lasts only 12 and 10 days. The streak ends when liquid reserve falls below 75% of capacity, while tissue is still full and maintenance is still paid. Breeding condition never returns. They then reach the tissue floor with a meal 80 m and 64 m away, and starve. The default shoot-growth rates stay in place.
+
+The check replays the two [shoot-growth](ShootGrowth.md) maturations: weather 2 seed 1 birth-3 and weather 5 seed 0 birth-7, on the 192 m landscape, with shoot growth at twice the default. Vision and travel stayed at 16 m. Starvation stayed at 14 days. Residual stayed at 10 g/m². An adult can breed after 60 consecutive days with at least 90% tissue, 75% liquid capacity and no unpaid maintenance. The maturation day itself does not count. The matched default-rate runs on the same two landscapes provide the default comparison. An ungrazed branch of each landscape provides the forage control.
+
+| Weather | Seed | Adult | Birth day | Lone from | Maturation | Last healthy day | Streak | Streak break | First floor | Floor meal | Death day | Matched default |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 2 | 1 | birth-3 | 169 | 339 | 639 | 651 | 12 | 652 | 685 | 80 m | 698 | not born |
+| 5 | 0 | birth-7 | 201 | 299 | 692 | 702 | 10 | 703 | 729 | 64 m | 742 | not born |
+
+Each adult is already the only grazer by day 339. Weather 2 seed 1 birth-3 matures on day 639 at 99.9% tissue. Weather 5 seed 0 birth-7 matures on day 692 at 99.8% tissue. The matched default-rate landscapes produce neither named juvenile, and those herds are extinct on days 351 and 287.
+
+The breeding streak then runs for 12 days, from day 640 to day 651, and for 10 days, from day 693 to day 702. On the last healthy day the liquid reserve is 88.8 MJ and 87.1 MJ, above the 75.0 MJ threshold, and enough to pay the 34.4 MJ birth cost. The next day the reserve is 62.4 MJ and 74.6 MJ. Tissue is still full, and maintenance is still paid. The occupied cell holds 0.09 kg and 0.00 kg of edible forage. Intake is 0.92 kg and 2.76 kg, below an adult maintenance meal. The landscape still holds 30 and 11 adult meals. The nearest of those meals is 33 m and 24 m away. The streak therefore ends on the liquid-reserve rule, after 12 and 10 days, short of 60.
+
+After that break, neither adult again holds 90% tissue, 75% liquid capacity and paid maintenance. Weather 5 seed 0 birth-7 reaches a meal 11 m away on day 706, and the reserve stays below 75%. The tissue floor falls on days 685 and 729. At those dawns the occupied cell holds 0.00 kg and 0.04 kg of edible forage. The grazed landscape still holds 423 kg and 166 kg of edible forage, against 590 kg and 301 kg on the ungrazed branch. Twenty-three and six cells still hold an adult meal. The nearest of those meals is 80 m and 64 m away. During the following 14-day starvation window the nearest meal stays at least 80 m and 62 m away. Neither adult recovers 90% tissue. Both die of starvation with empty liquid and tissue stores, on days 698 and 742. Weather 5 seed 0 birth-7 dies on the twelfth day of the next wet season. No second-generation birth occurs.
+
+The 59 and 50 calendar days after maturation are therefore a consequence of the forage-access collapse. They are not a near miss of the 60-day rule: the healthy streak had already ended. Double shoot growth remains an experimental setting, and the default rates remain the published baseline. The 16 m default, intake ceiling, tissue reserve, 12 MJ/kg growth cost, 1.4 appetite multiplier, 20% newborn scale, 0.5 kg/day growth cap, 10 g/m² residual, 60-day breeding rule and 14-day starvation rule stay unchanged. The next check is a matched sensitivity of the 60-day breeding-condition window, still without changing the shoot-growth default or adding species.
+
+Regenerate the [adult summaries](doubled_growth_adults.csv) with `python3 -m landscape.doubled_growth_adults`.

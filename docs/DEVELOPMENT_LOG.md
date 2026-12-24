@@ -412,3 +412,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 shoot growth
 
 [Shoot growth](landscape/seasonal/ShootGrowth.md) · Compared half, default and double shoot-growth rates on the two-year lifecycle. No rate produced a surviving herd or a second-generation birth. Double growth produced two maturations. The default rates remain.
+
+## 2026-12-24 · Version 0.2 doubled-growth adults
+
+[Doubled-growth adults](landscape/seasonal/DoubledGrowthAdults.md) · Diagnosed the two adults that mature under double shoot growth. Each holds breeding condition for only 12 or 10 days, then starves without a second-generation birth. The default shoot-growth rates remain.
