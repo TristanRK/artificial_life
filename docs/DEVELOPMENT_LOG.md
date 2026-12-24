@@ -376,3 +376,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 tissue reserve
 
 [Tissue reserve](landscape/seasonal/TissueReserve.md) · Compared 5%, 10% and 15% tissue reserves on the two-year lifecycle. No reserve produced a surviving herd or a maturation. The 10% default remains.
+
+## 2026-12-24 · Version 0.2 maturation cost
+
+[Maturation cost](landscape/seasonal/MaturationCost.md) · Compared 6, 12 and 24 MJ/kg growth costs on the two-year lifecycle. No cost produced a surviving herd or a maturation. The 12 MJ/kg default remains.

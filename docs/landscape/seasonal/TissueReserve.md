@@ -17,6 +17,6 @@ Each row pools 12 runs with mortality and reproduction enabled. With reproductio
 
 The larger reserve mainly buys time after forage becomes scarce. On 192 m with reproduction, year-1 survivors rise from 1 at 5% to 5 at 15%, and mean extinction moves from day 354 to day 500. Those later animals still die before day 790. A larger tissue pool can therefore carry a depleted grazer further into the next dry season without restoring a reachable maintenance meal.
 
-A larger tissue reserve is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 10% reserve remains a scenario choice. The 16 m default, intake ceiling, maturation cost and 14-day starvation rule stay unchanged. The next check is a matched maturation-cost sensitivity, still without adding species.
+A larger tissue reserve is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 10% reserve remains a scenario choice. The 16 m default, intake ceiling, maturation cost and 14-day starvation rule stay unchanged. The [maturation-cost check](MaturationCost.md) later found that costs of 6, 12 and 24 MJ/kg still leave every two-year herd extinct.
 
 Regenerate the [run summaries](tissue_reserve.csv) with `python3 -m landscape.tissue_reserve`.

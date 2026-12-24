@@ -32,6 +32,7 @@ class Physiology:
     tissue_fraction: float = 0.  # zero preserves the short-reserve control
     tissue_mj_per_kg: float = 26.36
     storage_efficiency: float = .7
+    growth_mj_per_kg: float = GROWTH_MJ_PER_KG
 
     @property
     def tissue_capacity_mj(self):
@@ -85,7 +86,7 @@ class Grazer:
         need += self.tissue_loss_mj/t.storage_efficiency
         growth = self.growth_limit
         return min(t.body_kg*t.max_fraction*(1.4 if growth else 1.),
-                   (need+growth*GROWTH_MJ_PER_KG)/(t.yield_mj*quality))
+                   (need+growth*t.growth_mj_per_kg)/(t.yield_mj*quality))
 
     @property
     def growth_limit(self):
@@ -145,8 +146,8 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
             if not abs(error)<1e-10:
                 raise ArithmeticError('Grazer energy mismatch')
             failures = a.failures+1 if request>0 and energy<t.maintenance_mj else 0
-            growth = min(a.growth_limit,max(0.,surplus-rebuilt/t.storage_efficiency)/GROWTH_MJ_PER_KG)
-            growth_energy = growth*GROWTH_MJ_PER_KG
+            growth = min(a.growth_limit,max(0.,surplus-rebuilt/t.storage_efficiency)/t.growth_mj_per_kg)
+            growth_energy = growth*t.growth_mj_per_kg
             heat -= growth_energy
             target = a.adult_body_kg
             juvenile = a.juvenile
@@ -316,7 +317,9 @@ class GrazingTrial:
             file.write_bytes(z.read('world.npz'))
             animals = []
             for values in data['animals']:
-                traits = Physiology(**values['traits'])
+                traits = Physiology(**dict(values['traits'],
+                                           growth_mj_per_kg=values['traits'].get(
+                                               'growth_mj_per_kg', GROWTH_MJ_PER_KG)))
                 values = dict(values,traits=traits)
                 if data['version']=='grazing-6' and values.get('juvenile'):
                     values.setdefault('adult_body_kg',traits.body_kg/NEWBORN_SCALE)

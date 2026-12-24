@@ -41,7 +41,9 @@ that windows of 7 to 42 days still leave every two-year herd extinct. The
 finds that ceilings of 5.18, 5.70 and 6.22 kg/day still leave every two-year
 herd extinct. The 2.8% default stays. The [tissue-reserve check](landscape/seasonal/TissueReserve.md)
 finds that reserves of 5%, 10% and 15% still leave every two-year herd
-extinct. The 10% default stays.
+extinct. The 10% default stays. The [maturation-cost check](landscape/seasonal/MaturationCost.md)
+finds that costs of 6, 12 and 24 MJ/kg still leave every two-year herd
+extinct. The 12 MJ/kg default stays.
 
 The earlier chronology below is retained.
 
@@ -362,3 +364,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 tissue reserve
 
 [Tissue reserve](landscape/seasonal/TissueReserve.md) · Reserves of 5%, 10% and 15% all leave every two-year herd extinct, with no maturation. A larger reserve delays some extinctions and leaves more animals alive at day 365. Keep the 10% default. Next run a matched maturation-cost sensitivity.
+
+## 2026-12-24 · Version 0.2 maturation cost
+
+[Maturation cost](landscape/seasonal/MaturationCost.md) · Costs of 6, 12 and 24 MJ/kg all leave every two-year herd extinct, with no maturation. A cheaper cost ends the two late 192 m juveniles earlier. Keep the 12 MJ/kg default. Next run a matched juvenile appetite-multiplier sensitivity.

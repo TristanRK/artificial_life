@@ -429,3 +429,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 tissue reserve
 
 [Tissue reserve](landscape/seasonal/TissueReserve.md) · Across 144 matched runs, reserves of 5%, 10% and 15% all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 1, 2 and 5, and mean extinction moved from day 354 to day 500. The latest extinction was day 750.
+
+## 2026-12-24 · Version 0.2 maturation cost
+
+[Maturation cost](landscape/seasonal/MaturationCost.md) · Across 144 matched runs, costs of 6, 12 and 24 MJ/kg all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 0, 2 and 3, and mean extinction moved from day 317 to day 427. The latest extinction was day 725.

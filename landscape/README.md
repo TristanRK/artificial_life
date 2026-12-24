@@ -119,3 +119,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Intake ceiling](../docs/landscape/seasonal/IntakeCeiling.md) finds that ceilings of 5.18, 5.70 and 6.22 kg/day still leave every two-year herd extinct.
 
 [Tissue reserve](../docs/landscape/seasonal/TissueReserve.md) finds that reserves of 5%, 10% and 15% still leave every two-year herd extinct.
+
+[Maturation cost](../docs/landscape/seasonal/MaturationCost.md) finds that costs of 6, 12 and 24 MJ/kg still leave every two-year herd extinct.
