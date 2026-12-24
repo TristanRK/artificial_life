@@ -445,3 +445,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 appetite follow-up
 
 [Appetite follow-up](landscape/seasonal/AppetiteFollow.md) · Continued past day 790, the three 1.0 juveniles die of starvation on days 800, 1111 and 1125. Peak reference mass is 65.4 to 68.9 kg. No maturation and no birth occur after day 790.
+
+## 2026-12-24 · Version 0.2 newborn scale
+
+[Newborn scale](landscape/seasonal/NewbornScale.md) · Across 144 matched runs, scales of 10%, 20% and 40% all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 9, 2 and 0, and mean extinction moved from day 552 to day 305. The latest extinction was day 744.

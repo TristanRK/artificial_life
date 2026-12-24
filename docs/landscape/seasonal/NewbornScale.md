@@ -1,0 +1,24 @@
+# Version 0.2 · Newborn-scale sensitivity
+
+A smaller newborn leaves more animals alive at the end of the first year and delays some extinctions. A larger newborn reduces births on the 192 m landscape and brings extinction forward. Neither scale keeps a herd alive for two years, produces a maturation, or produces a second-generation birth. The 20% default stays in place.
+
+The [two-year lifecycle sweep](Multiyear.md) was repeated with newborn reference mass at 10%, 20% and 40% of the parent's adult mass. Those scales are half the experimental default, the default itself, and twice the default. Newborns then weigh 18.5 kg, 37 kg and 74 kg. Vision and travel stayed at 16 m. Starvation stayed at 14 days. Reproduction was compared on and off. Intake, tissue reserves, growth cost, the juvenile appetite multiplier and the travel buffer were unchanged. The 20% rows reproduce the published multiyear census.
+
+| Width | Newborn scale | Births | Deaths | Maturations | Survivors after year 1 | Survivors after year 2 | Mean extinction day |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 96 m | 10% | 7 | 55 | 0 | 3 | 0 | 339.0 |
+| 96 m | 20% | 7 | 55 | 0 | 0 | 0 | 246.4 |
+| 96 m | 40% | 7 | 55 | 0 | 0 | 0 | 210.0 |
+| 192 m | 10% | 45 | 93 | 0 | 9 | 0 | 552.1 |
+| 192 m | 20% | 46 | 94 | 0 | 2 | 0 | 395.7 |
+| 192 m | 40% | 39 | 87 | 0 | 0 | 0 | 304.8 |
+
+Each row pools 12 runs with mortality and reproduction enabled. With reproduction off, every scale still ends with 48 deaths and 0 survivors on both landscapes, and mean extinction stays at day 195.5 on 96 m and day 300.9 on 192 m. Across all 144 runs, year-2 survivors, maturations and second-generation births remain 0. The latest extinction is day 744, still inside the two-year window that ends on day 790.
+
+The smaller newborn mainly delays the collapse. On 96 m with reproduction, the 10% scale leaves one animal alive at day 365 in weather 1 seed 0, weather 1 seed 1 and weather 3 seed 1. Those herds end on days 630, 633 and 680. On 192 m with reproduction, the 10% scale leaves 9 animals alive at day 365, against 2 at the 20% default. Those later animals still die before day 790. The latest of those runs ends on day 744.
+
+The larger 40% scale leaves no year-1 survivor on either landscape. On 192 m with reproduction it reduces births from 46 to 39 and brings mean extinction forward to day 305. Every 40% herd is gone by day 345. A larger newborn therefore starts closer to adult mass without surviving the first dry season.
+
+A change in newborn scale is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 20% scale remains an experimental choice. The 16 m default, intake ceiling, tissue reserve, 12 MJ/kg growth cost, 1.4 appetite multiplier and 14-day starvation rule stay unchanged. The next check is a matched daily growth-cap sensitivity, still without adding species.
+
+Regenerate the [run summaries](newborn_scale.csv) with `python3 -m landscape.newborn_scale`.

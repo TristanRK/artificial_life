@@ -127,3 +127,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Appetite survivors](../docs/landscape/seasonal/AppetiteSurvivors.md) finds that those three juveniles persist as lone animals, and that the 1.0 ceiling cannot mature a juvenile before day 790.
 
 [Appetite follow-up](../docs/landscape/seasonal/AppetiteFollow.md) finds that all three 1.0 survivors die of starvation after day 790, without maturing.
+
+[Newborn scale](../docs/landscape/seasonal/NewbornScale.md) finds that scales of 10%, 20% and 40% still leave every two-year herd extinct.

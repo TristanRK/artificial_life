@@ -392,3 +392,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 appetite follow-up
 
 [Appetite follow-up](landscape/seasonal/AppetiteFollow.md) · Followed the three 1.0 survivors past day 790. None matures. All three die of starvation, on days 800, 1111 and 1125. The 1.4 default remains.
+
+## 2026-12-24 · Version 0.2 newborn scale
+
+[Newborn scale](landscape/seasonal/NewbornScale.md) · Compared 10%, 20% and 40% newborn scales on the two-year lifecycle. No scale produced a surviving herd or a maturation. The 20% default remains.

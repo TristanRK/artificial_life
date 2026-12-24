@@ -51,6 +51,9 @@ diagnosis](landscape/seasonal/AppetiteSurvivors.md) finds that those three
 juveniles persist as lone animals, and that the 1.0 ceiling cannot mature
 a juvenile before day 790. The [appetite follow-up](landscape/seasonal/AppetiteFollow.md)
 finds that all three die of starvation after day 790, without maturing.
+The [newborn-scale check](landscape/seasonal/NewbornScale.md) finds that
+scales of 10%, 20% and 40% still leave every two-year herd extinct. The
+20% default stays.
 
 The earlier chronology below is retained.
 
@@ -387,3 +390,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 appetite follow-up
 
 [Appetite follow-up](landscape/seasonal/AppetiteFollow.md) · None of the three 1.0 juveniles matures. They die of starvation on days 800, 1111 and 1125. Keep the 1.4 default. Next run a matched newborn-scale sensitivity.
+
+## 2026-12-24 · Version 0.2 newborn scale
+
+[Newborn scale](landscape/seasonal/NewbornScale.md) · Scales of 10%, 20% and 40% all leave every two-year herd extinct, with no maturation. A smaller newborn leaves more animals alive at day 365. Keep the 20% default. Next run a matched daily growth-cap sensitivity.
