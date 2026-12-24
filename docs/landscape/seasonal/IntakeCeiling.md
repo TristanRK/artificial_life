@@ -17,6 +17,6 @@ Each row pools 12 runs with mortality and reproduction enabled. With reproductio
 
 The higher ceilings do not give a steady delay. On 96 m with reproduction, the 5.70 kg ceiling raises births from 7 to 13 and leaves one animal alive at day 365; that run ends on day 673. The 6.22 kg ceiling brings mean extinction forward to day 214. On 192 m with reproduction, the 5.70 kg ceiling removes the two year-1 survivors and brings mean extinction forward to day 327. A higher ceiling can therefore increase early intake and grazing pressure without leaving a reachable maintenance meal through the dry season.
 
-A higher intake ceiling is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 2.8% ceiling remains an experimental choice. The 16 m default, maturation cost and 14-day starvation rule stay unchanged. The next check is a matched tissue-reserve sensitivity, still without adding species.
+A higher intake ceiling is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 2.8% ceiling remains an experimental choice. The 16 m default, maturation cost and 14-day starvation rule stay unchanged. The [tissue-reserve check](TissueReserve.md) later found that reserves of 5%, 10% and 15% still leave every two-year herd extinct.
 
 Regenerate the [run summaries](intake_ceiling.csv) with `python3 -m landscape.intake_ceiling`.

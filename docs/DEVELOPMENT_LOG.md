@@ -372,3 +372,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 intake ceiling
 
 [Intake ceiling](landscape/seasonal/IntakeCeiling.md) · Compared 5.18, 5.70 and 6.22 kg/day intake ceilings on the two-year lifecycle. No ceiling produced a surviving herd or a maturation. The 2.8% default remains.
+
+## 2026-12-24 · Version 0.2 tissue reserve
+
+[Tissue reserve](landscape/seasonal/TissueReserve.md) · Compared 5%, 10% and 15% tissue reserves on the two-year lifecycle. No reserve produced a surviving herd or a maturation. The 10% default remains.

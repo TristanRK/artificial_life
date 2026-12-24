@@ -425,3 +425,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 intake ceiling
 
 [Intake ceiling](landscape/seasonal/IntakeCeiling.md) · Across 144 matched runs, ceilings of 5.18, 5.70 and 6.22 kg/day all left year-2 survivors, maturations and second-generation births at 0. With reproduction off, mean extinction stayed near day 196 on 96 m and day 300 on 192 m. The latest extinction was day 716.
+
+## 2026-12-24 · Version 0.2 tissue reserve
+
+[Tissue reserve](landscape/seasonal/TissueReserve.md) · Across 144 matched runs, reserves of 5%, 10% and 15% all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 1, 2 and 5, and mean extinction moved from day 354 to day 500. The latest extinction was day 750.

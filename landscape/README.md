@@ -117,3 +117,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Starvation duration](../docs/landscape/seasonal/StarvationDuration.md) finds that windows of 7 to 42 days still leave every two-year herd extinct.
 
 [Intake ceiling](../docs/landscape/seasonal/IntakeCeiling.md) finds that ceilings of 5.18, 5.70 and 6.22 kg/day still leave every two-year herd extinct.
+
+[Tissue reserve](../docs/landscape/seasonal/TissueReserve.md) finds that reserves of 5%, 10% and 15% still leave every two-year herd extinct.
