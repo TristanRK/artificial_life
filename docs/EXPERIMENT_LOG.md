@@ -441,3 +441,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 appetite survivors
 
 [Appetite survivors](landscape/seasonal/AppetiteSurvivors.md) · The three 1.0 juveniles grow 13.5 to 31.9 kg of the 148 kg needed, and none reaches 0.5 kg of growth in a day. A replenished 1.0 juvenile needs 949 days to mature. The matched 1.4 juveniles on the same landscapes die on days 303 to 351.
+
+## 2026-12-24 · Version 0.2 appetite follow-up
+
+[Appetite follow-up](landscape/seasonal/AppetiteFollow.md) · Continued past day 790, the three 1.0 juveniles die of starvation on days 800, 1111 and 1125. Peak reference mass is 65.4 to 68.9 kg. No maturation and no birth occur after day 790.

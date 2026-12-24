@@ -125,3 +125,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Juvenile appetite](../docs/landscape/seasonal/JuvenileAppetite.md) finds that multipliers of 1.0, 1.4 and 1.8 still produce no maturation. Multiplier 1.0 leaves three juveniles alive at day 790.
 
 [Appetite survivors](../docs/landscape/seasonal/AppetiteSurvivors.md) finds that those three juveniles persist as lone animals, and that the 1.0 ceiling cannot mature a juvenile before day 790.
+
+[Appetite follow-up](../docs/landscape/seasonal/AppetiteFollow.md) finds that all three 1.0 survivors die of starvation after day 790, without maturing.

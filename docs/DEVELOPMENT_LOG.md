@@ -388,3 +388,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 appetite survivors
 
 [Appetite survivors](landscape/seasonal/AppetiteSurvivors.md) · Diagnosed the three juveniles that remain at day 790 under multiplier 1.0. Each is left alone after the rest of the herd dies. The 1.0 ceiling cannot mature a juvenile before day 790. The 1.4 default remains.
+
+## 2026-12-24 · Version 0.2 appetite follow-up
+
+[Appetite follow-up](landscape/seasonal/AppetiteFollow.md) · Followed the three 1.0 survivors past day 790. None matures. All three die of starvation, on days 800, 1111 and 1125. The 1.4 default remains.

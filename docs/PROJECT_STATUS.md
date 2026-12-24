@@ -49,7 +49,8 @@ check](landscape/seasonal/JuvenileAppetite.md) finds that multipliers of
 juveniles alive at day 790. The 1.4 default stays. The [appetite-survivor
 diagnosis](landscape/seasonal/AppetiteSurvivors.md) finds that those three
 juveniles persist as lone animals, and that the 1.0 ceiling cannot mature
-a juvenile before day 790.
+a juvenile before day 790. The [appetite follow-up](landscape/seasonal/AppetiteFollow.md)
+finds that all three die of starvation after day 790, without maturing.
 
 The earlier chronology below is retained.
 
@@ -382,3 +383,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 appetite survivors
 
 [Appetite survivors](landscape/seasonal/AppetiteSurvivors.md) · The three 1.0 juveniles persist as lone animals after the rest of the herd dies. The 1.0 ceiling cannot mature a juvenile before day 790, even with replenished forage. Keep the 1.4 default. Next follow these three survivors past day 790.
+
+## 2026-12-24 · Version 0.2 appetite follow-up
+
+[Appetite follow-up](landscape/seasonal/AppetiteFollow.md) · None of the three 1.0 juveniles matures. They die of starvation on days 800, 1111 and 1125. Keep the 1.4 default. Next run a matched newborn-scale sensitivity.
