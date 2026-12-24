@@ -437,3 +437,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 juvenile appetite
 
 [Juvenile appetite](landscape/seasonal/JuvenileAppetite.md) · Across 144 matched runs, multipliers of 1.0, 1.4 and 1.8 all left maturations and second-generation births at 0. Multiplier 1.0 left 3 juveniles alive at day 790 on 192 m. Multipliers 1.4 and 1.8 left year-2 survivors at 0. The latest extinction was day 766.
+
+## 2026-12-24 · Version 0.2 appetite survivors
+
+[Appetite survivors](landscape/seasonal/AppetiteSurvivors.md) · The three 1.0 juveniles grow 13.5 to 31.9 kg of the 148 kg needed, and none reaches 0.5 kg of growth in a day. A replenished 1.0 juvenile needs 949 days to mature. The matched 1.4 juveniles on the same landscapes die on days 303 to 351.

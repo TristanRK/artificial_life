@@ -46,7 +46,10 @@ finds that costs of 6, 12 and 24 MJ/kg still leave every two-year herd
 extinct. The 12 MJ/kg default stays. The [juvenile appetite
 check](landscape/seasonal/JuvenileAppetite.md) finds that multipliers of
 1.0, 1.4 and 1.8 still produce no maturation. Multiplier 1.0 leaves three
-juveniles alive at day 790. The 1.4 default stays.
+juveniles alive at day 790. The 1.4 default stays. The [appetite-survivor
+diagnosis](landscape/seasonal/AppetiteSurvivors.md) finds that those three
+juveniles persist as lone animals, and that the 1.0 ceiling cannot mature
+a juvenile before day 790.
 
 The earlier chronology below is retained.
 
@@ -375,3 +378,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 juvenile appetite
 
 [Juvenile appetite](landscape/seasonal/JuvenileAppetite.md) · Multipliers of 1.0, 1.4 and 1.8 all produce no maturation and no second-generation birth. Multiplier 1.0 leaves three juveniles alive at day 790. Keep the 1.4 default. Next diagnose why those three juveniles persist without maturing.
+
+## 2026-12-24 · Version 0.2 appetite survivors
+
+[Appetite survivors](landscape/seasonal/AppetiteSurvivors.md) · The three 1.0 juveniles persist as lone animals after the rest of the herd dies. The 1.0 ceiling cannot mature a juvenile before day 790, even with replenished forage. Keep the 1.4 default. Next follow these three survivors past day 790.

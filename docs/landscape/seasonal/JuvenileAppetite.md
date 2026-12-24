@@ -19,6 +19,6 @@ The adult ceiling changes which juveniles remain. On 96 m with reproduction, mul
 
 The higher 1.8 multiplier raises 192 m births from 46 to 48 and brings mean extinction forward to day 345. The two late juveniles that survive the first year at 1.4, in weather 0 seed 1 and weather 1 seed 1, die on days 340 and 322. A higher juvenile ceiling therefore increases early intake without leaving a surviving herd.
 
-Removing the juvenile appetite bonus is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The three remaining animals are still juveniles and have not matured. The 1.4 multiplier remains an experimental choice. The 16 m default, intake ceiling, tissue reserve, 12 MJ/kg growth cost and 14-day starvation rule stay unchanged. The next check is to diagnose why those three 1.0 juveniles persist without maturing, still without adding species.
+Removing the juvenile appetite bonus is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The three remaining animals are still juveniles and have not matured. The 1.4 multiplier remains an experimental choice. The 16 m default, intake ceiling, tissue reserve, 12 MJ/kg growth cost and 14-day starvation rule stay unchanged. The [appetite-survivor diagnosis](AppetiteSurvivors.md) later found that those three juveniles persist as lone animals, and that the 1.0 ceiling cannot mature a juvenile before day 790.
 
 Regenerate the [run summaries](juvenile_appetite.csv) with `python3 -m landscape.juvenile_appetite`.

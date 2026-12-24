@@ -123,3 +123,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Maturation cost](../docs/landscape/seasonal/MaturationCost.md) finds that costs of 6, 12 and 24 MJ/kg still leave every two-year herd extinct.
 
 [Juvenile appetite](../docs/landscape/seasonal/JuvenileAppetite.md) finds that multipliers of 1.0, 1.4 and 1.8 still produce no maturation. Multiplier 1.0 leaves three juveniles alive at day 790.
+
+[Appetite survivors](../docs/landscape/seasonal/AppetiteSurvivors.md) finds that those three juveniles persist as lone animals, and that the 1.0 ceiling cannot mature a juvenile before day 790.
