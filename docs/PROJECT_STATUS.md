@@ -69,7 +69,10 @@ finds that those two adults hold breeding condition for only 12 and 10 days,
 then starve with meals outside 16 m. The [breeding-window
 check](landscape/seasonal/BreedingWindow.md) finds that windows of 30, 60
 and 120 days still leave every two-year herd extinct. The 60-day default
-stays.
+stays. The [tissue-energy check](landscape/seasonal/TissueEnergy.md) finds
+that tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage
+efficiencies of 0.35, 0.7 and 1.0 still leave every two-year herd extinct.
+The 26.36 MJ/kg density and 0.7 efficiency stay.
 
 The earlier chronology below is retained.
 
@@ -434,3 +437,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 breeding window
 
 [Breeding window](landscape/seasonal/BreedingWindow.md) · Windows of 30, 60 and 120 days all leave every two-year herd extinct. No window produces a maturation or a second-generation birth. Keep the 60-day default. Next run a matched sensitivity of tissue energy density and storage efficiency.
+
+## 2026-12-24 · Version 0.2 tissue energy
+
+[Tissue energy](landscape/seasonal/TissueEnergy.md) · Tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage efficiencies of 0.35, 0.7 and 1.0 all leave every two-year herd extinct. No setting produces a maturation or a second-generation birth. Keep the 26.36 MJ/kg density and 0.7 efficiency. Next run a matched sensitivity of plant rates other than shoot growth.

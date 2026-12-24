@@ -473,3 +473,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 breeding window
 
 [Breeding window](landscape/seasonal/BreedingWindow.md) · Across 144 matched runs, windows of 30, 60 and 120 days all left year-2 survivors, maturations and second-generation births at 0. The 30-day window raised births to 46 and 122. The 120-day window produced 0 births on 96 m and 6 on 192 m. The latest extinction was day 716.
+
+## 2026-12-24 · Version 0.2 tissue energy
+
+[Tissue energy](landscape/seasonal/TissueEnergy.md) · Across 240 matched runs, tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage efficiencies of 0.35, 0.7 and 1.0 all left year-2 survivors, maturations and second-generation births at 0. The latest extinction was day 749, at efficiency 0.35.

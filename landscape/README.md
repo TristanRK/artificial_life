@@ -141,3 +141,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Doubled-growth adults](../docs/landscape/seasonal/DoubledGrowthAdults.md) finds that those two adults hold breeding condition for only 12 and 10 days, then starve with meals outside 16 m.
 
 [Breeding window](../docs/landscape/seasonal/BreedingWindow.md) finds that windows of 30, 60 and 120 days still leave every two-year herd extinct.
+
+[Tissue energy](../docs/landscape/seasonal/TissueEnergy.md) finds that tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage efficiencies of 0.35, 0.7 and 1.0 still leave every two-year herd extinct.
