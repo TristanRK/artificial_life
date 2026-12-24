@@ -1,0 +1,29 @@
+parameter,model,model_unit,field,field_unit,source,outcome,note
+body_kg,185.0,kg,185.0,kg,Shepstone et al. 2025 Appendix 2 female,match,Stocking-model female mass. Etosha non-pregnant cows were 183 kg.
+maintenance_mj,33.35,MJ/day,33.35,MJ/day,Shepstone et al. 2025 Appendix 2 female,match,Stocking-model metabolisable-energy requirement.
+reference_intake_pct,2.39,% body mass,2.39,% body mass,Shepstone et al. 2025 Appendix 2 female,match,Reference intake is derived from this stocking estimate.
+digestibility,51.0,%,51.0,%,Shepstone et al. 2025 Appendix 2 female,match,Apparent dry-season digestibility in the stocking table.
+male_body_kg,,kg,235.0,kg,Shepstone et al. 2025 Appendix 2 male,not_modelled,The model uses one 185 kg grazer.
+etosha_nonpregnant_cow_kg,185.0,kg,183.0,kg,Berry 1980 Table 5.1,near,Immobilised non-pregnant adult cows. Pregnant cows were 223 kg.
+pregnancy_mass,185.0,kg,223.0,kg,Berry 1980 Table 5.1,not_modelled,Body mass stays at the adult reference during the breeding rule.
+etosha_intake_kg,4.4215,kg/day,4.36,kg/day,Berry 1980 population estimate,scale_check,"4.36 kg is a population average, not a female measurement."
+etosha_digestibility,51.0,%,53.5,%,Berry 1980 intake and faeces estimate,near,Different method from the stocking-table 51%.
+intake_ceiling_pct,2.8,% body mass,2.39,% body mass,Shepstone et al. 2025 Appendix 2 female,experimental,The 2.8% ceiling sits above the 2.39% reference intake.
+newborn_kg,37.0,kg,21.74,kg,Berry 1980 citing Braack 1973,mismatch,Berry did not weigh Etosha newborns. Zululand births were cited as 24-25 kg. Berry assumed 23 kg.
+yearling_target_kg,185.0,kg,107.0,kg,Berry 1980 immobilised yearlings,not_comparable,"The model matures at the adult reference mass, not at yearling mass."
+growth_cap_kg,0.5,kg/day,0.23,kg/day,Berry 1980 applied first-year gain,mismatch,The cap is a daily maximum. Berry applied 0.230 kg/day and cited Kruger 0.247/0.265 and Zululand 0.242/0.248.
+growth_cost_mj_per_kg,12.0,MJ/kg,,MJ/kg,no like-for-like wildebeest measurement,missing_field,Berry growth energy uses domestic formulae and is not the model growth debit.
+juvenile_appetite,1.4,multiplier,,multiplier,no field source retrieved,missing_field,No wildebeest juvenile intake multiplier was found.
+breeding_days,60,days,260.0,days,Berry 1980 one marked cow,not_comparable,The 60-day rule is a condition streak. Gestation is not modelled.
+starvation_days,14,days,,days,no survival-duration source retrieved,missing_field,Real survival evidence for the unpaid-day window remains missing.
+tissue_mj_per_kg,26.36,MJ/kg,,MJ/kg,National Academies cattle chapter,missing_source,The cattle page could not be retrieved. Wildebeest tissue composition is missing.
+storage_efficiency,0.7,fraction,,fraction,no field source retrieved,missing_field,The 0.7 efficiency remains a scenario.
+tissue_fraction,0.1,fraction,,fraction,no field source retrieved,missing_field,The 10% mobilisable pool is an experimental choice.
+travel_m,16.0,m,,m,no daily feeding-distance value extracted,missing_field,"The 16 m step is a local feeding decision. Berry reports a bull 15 km from water, a different movement."
+travel_cost_220kg,0.44,MJ/km,,MJ/km,wildebeest locomotion study,missing_source,The locomotion PDF could not be retrieved. Earlier notes quote 0.379 MJ/km at 220 kg.
+residual_g_m2,10.0,g/m2,,g/m2,no residual-after-grazing source retrieved,missing_field,"Hatfield harvests measure cut biomass, not an ungrazed remainder."
+hatfield_harvest_mae_current,58.9,g/m2,0.0,g/m2,Magandana et al. 2020 Table 5,mismatch,Mean absolute error across 16 treatment means. Ambient field means exceed the model maxima.
+hatfield_harvest_mae_access,56.8,g/m2,0.0,g/m2,Magandana et al. 2020 Table 5,mismatch,Mean absolute error across 16 treatment means.
+hatfield_rain_mae_current,51.2,g/m2,0.0,g/m2,Magandana et al. 2020 Table 5 with daily grid rain,mismatch,Daily rain lowers harvest error and still misses the field means.
+plant_species,fast/saver,,,,no measured species identity,missing_field,Neither density strategy has been matched to a measured grass species.
+fast_demand,0.8,coefficient,,,no field demand coefficient,missing_field,"Plant demand, stress loss and reserve allocation remain experimental."

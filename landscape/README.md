@@ -145,3 +145,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Tissue energy](../docs/landscape/seasonal/TissueEnergy.md) finds that tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage efficiencies of 0.35, 0.7 and 1.0 still leave every two-year herd extinct.
 
 [Plant rates](../docs/landscape/seasonal/PlantRates.md) finds that half, default and double water demand, stress loss and reserve allocation still leave every two-year herd extinct.
+
+[Field calibration](../docs/landscape/seasonal/FieldCalibration.md) finds that the female stocking estimates match the reference grazer, while newborn mass, the growth cap and the Hatfield harvests do not match the retrieved field quantities.

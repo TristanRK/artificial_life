@@ -428,3 +428,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 plant rates
 
 [Plant rates](landscape/seasonal/PlantRates.md) · Compared water demand, stress loss and reserve allocation on the two-year lifecycle. No tested rate produced a surviving herd, a maturation or a second-generation birth. The default plant rates remain.
+
+## 2026-12-24 · Version 0.2 field calibration
+
+[Field calibration](landscape/seasonal/FieldCalibration.md) · Compared the kept experimental defaults with retrieved stocking and field sources. Female mass, maintenance, reference intake and digestibility match the stocking table. Newborn mass, the growth cap and the Hatfield harvests do not match. The defaults remain.

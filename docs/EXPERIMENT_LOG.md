@@ -481,3 +481,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 plant rates
 
 [Plant rates](landscape/seasonal/PlantRates.md) · Across 336 matched runs, half, default and double water demand, stress loss and reserve allocation all left year-2 survivors, maturations and second-generation births at 0. The latest extinction was day 716.
+
+## 2026-12-24 · Version 0.2 field calibration
+
+[Field calibration](landscape/seasonal/FieldCalibration.md) · Female mass, maintenance, reference intake and digestibility match Shepstone et al. 2025. Newborn mass 37 kg does not match cited births of 21.74–25 kg. The 0.5 kg/day growth cap does not match cited first-year gains of 0.230–0.265 kg/day. Hatfield harvest mean absolute errors remain 58.9 and 56.8 g/m².
