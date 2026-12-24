@@ -453,3 +453,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 growth cap
 
 [Growth cap](landscape/seasonal/GrowthCap.md) · Across 144 matched runs, caps of 0.25, 0.5 and 1.0 kg/day all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 1, 2 and 0, and mean extinction moved from day 358 to day 332. The latest extinction was day 716.
+
+## 2026-12-24 · Version 0.2 residual biomass
+
+[Residual biomass](landscape/seasonal/ResidualBiomass.md) · Across 144 matched runs, floors of 5, 10 and 20 g/m² all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 0, 2 and 3, and mean extinction moved from day 343 to day 408. The latest extinction was day 716.

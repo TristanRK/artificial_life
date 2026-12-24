@@ -19,6 +19,6 @@ The smaller newborn mainly delays the collapse. On 96 m with reproduction, the 1
 
 The larger 40% scale leaves no year-1 survivor on either landscape. On 192 m with reproduction it reduces births from 46 to 39 and brings mean extinction forward to day 305. Every 40% herd is gone by day 345. A larger newborn therefore starts closer to adult mass without surviving the first dry season.
 
-A change in newborn scale is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 20% scale remains an experimental choice. The 16 m default, intake ceiling, tissue reserve, 12 MJ/kg growth cost, 1.4 appetite multiplier and 14-day starvation rule stay unchanged. The [growth-cap check](GrowthCap.md) later found that caps of 0.25, 0.5 and 1.0 kg/day still leave every two-year herd extinct.
+A change in newborn scale is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 20% scale remains an experimental choice. The 16 m default, intake ceiling, tissue reserve, 12 MJ/kg growth cost, 1.4 appetite multiplier and 14-day starvation rule stay unchanged. The [growth-cap check](GrowthCap.md) later found that caps of 0.25, 0.5 and 1.0 kg/day still leave every two-year herd extinct. The [residual-biomass check](ResidualBiomass.md) later found that floors of 5, 10 and 20 g/m² still leave every two-year herd extinct.
 
 Regenerate the [run summaries](newborn_scale.csv) with `python3 -m landscape.newborn_scale`.
