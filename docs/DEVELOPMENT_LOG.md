@@ -408,3 +408,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 residual juveniles
 
 [Residual juveniles](landscape/seasonal/ResidualJuveniles.md) · Diagnosed the three juveniles that remain at day 425 under the 20 g/m² floor. Each survives the first dry season alone, then starves in the second dry season without maturing. The 10 g/m² default remains.
+
+## 2026-12-24 · Version 0.2 shoot growth
+
+[Shoot growth](landscape/seasonal/ShootGrowth.md) · Compared half, default and double shoot-growth rates on the two-year lifecycle. No rate produced a surviving herd or a second-generation birth. Double growth produced two maturations. The default rates remain.

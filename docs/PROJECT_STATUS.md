@@ -60,7 +60,10 @@ check](landscape/seasonal/ResidualBiomass.md) finds that floors of 5, 10 and
 20 g/m² still leave every two-year herd extinct. The 10 g/m² default stays.
 The [residual-juvenile diagnosis](landscape/seasonal/ResidualJuveniles.md)
 finds that the three 20 g/m² juveniles survive the first dry season as lone
-animals and then starve in the second dry season.
+animals and then starve in the second dry season. The [shoot-growth
+check](landscape/seasonal/ShootGrowth.md) finds that half, default and double
+rates still leave every two-year herd extinct. Double growth produces two
+maturations and no second-generation birth. The default rates stay.
 
 The earlier chronology below is retained.
 
@@ -413,3 +416,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 residual juveniles
 
 [Residual juveniles](landscape/seasonal/ResidualJuveniles.md) · The three 20 g/m² juveniles survive the first dry season as lone animals. They starve in the second dry season, on days 681, 704 and 691, with meals 74 to 80 m away. Keep the 10 g/m² default. Next run a matched shoot-growth sensitivity.
+
+## 2026-12-24 · Version 0.2 shoot growth
+
+[Shoot growth](landscape/seasonal/ShootGrowth.md) · Half, default and double rates all leave every two-year herd extinct. Double growth produces two maturations and no second-generation birth. Keep the default rates. Next diagnose those two matured adults.

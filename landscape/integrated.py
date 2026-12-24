@@ -23,6 +23,7 @@ class Integrated(Catchment):
                 raise ValueError('Movement requires vegetation')
             self.set_movement(movement)
         if planted:
+            self.shoot_growth = 1.
             self.strategies = tuple(strategies)
             self.plants = density.establish(self.z.shape, self.strategies)
 
@@ -93,6 +94,8 @@ class Integrated(Catchment):
             if 'movement' in meta:
                 w.set_movement(meta['movement'],meta['barrier'])
                 meta['barrier'] = w.barrier
+            if planted:
+                meta.setdefault('shoot_growth', 1.)
             if set(meta) != set(vars(w))-set(FIELDS):
                 raise ValueError('Incomplete catchment state')
             for key in FIELDS:

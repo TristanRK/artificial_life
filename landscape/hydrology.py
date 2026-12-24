@@ -203,7 +203,8 @@ class Catchment:
         elif self.density_model:
             from .density import advance
             next_plants, evap, top, bottom, metrics = advance(
-                self.plants, u, v, demand, canopy, self.strategies)
+                self.plants, u, v, demand, canopy, self.strategies,
+                growth_scale=getattr(self, 'shoot_growth', 1.))
             u -= evap
             u -= top
             v -= bottom

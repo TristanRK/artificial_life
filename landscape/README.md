@@ -135,3 +135,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Residual biomass](../docs/landscape/seasonal/ResidualBiomass.md) finds that floors of 5, 10 and 20 g/m² still leave every two-year herd extinct.
 
 [Residual juveniles](../docs/landscape/seasonal/ResidualJuveniles.md) finds that the three 20 g/m² juveniles survive the first dry season as lone animals and then starve in the second dry season.
+
+[Shoot growth](../docs/landscape/seasonal/ShootGrowth.md) finds that half, default and double rates still leave every two-year herd extinct. Double growth produces two maturations and no second-generation birth.

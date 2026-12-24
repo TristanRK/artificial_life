@@ -461,3 +461,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 residual juveniles
 
 [Residual juveniles](landscape/seasonal/ResidualJuveniles.md) · The three 20 g/m² juveniles grow to 126–145 kg and live 510 to 584 days. Each reaches the tissue floor in the second dry season with a meal 74 to 80 m away, then dies of starvation. None matures.
+
+## 2026-12-24 · Version 0.2 shoot growth
+
+[Shoot growth](landscape/seasonal/ShootGrowth.md) · Across 144 matched runs, half, default and double rates all left year-2 survivors and second-generation births at 0. Double growth produced 2 maturations, on days 639 and 692. Those adults died on days 698 and 742. The latest extinction was day 742.
