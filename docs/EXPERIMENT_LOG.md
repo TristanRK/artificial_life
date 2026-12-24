@@ -433,3 +433,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 maturation cost
 
 [Maturation cost](landscape/seasonal/MaturationCost.md) · Across 144 matched runs, costs of 6, 12 and 24 MJ/kg all left year-2 survivors, maturations and second-generation births at 0. On 192 m with reproduction, year-1 survivors were 0, 2 and 3, and mean extinction moved from day 317 to day 427. The latest extinction was day 725.
+
+## 2026-12-24 · Version 0.2 juvenile appetite
+
+[Juvenile appetite](landscape/seasonal/JuvenileAppetite.md) · Across 144 matched runs, multipliers of 1.0, 1.4 and 1.8 all left maturations and second-generation births at 0. Multiplier 1.0 left 3 juveniles alive at day 790 on 192 m. Multipliers 1.4 and 1.8 left year-2 survivors at 0. The latest extinction was day 766.

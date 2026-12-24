@@ -19,6 +19,6 @@ The cheaper cost does not produce a seasonal maturation. On 192 m with reproduct
 
 The costlier 24 MJ/kg runs leave three year-1 survivors on 192 m, in weather 1, 2 and 4, all at seed 0. Those later animals still die before day 790. Weather 0 seed 1 and weather 1 seed 1 then end on days 341 and 361. Extra growth time for some juveniles therefore still does not close the lifecycle.
 
-A change in maturation cost is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 12 MJ/kg cost remains an experimental choice. The 16 m default, intake ceiling, tissue reserve and 14-day starvation rule stay unchanged. The next check is a matched juvenile appetite-multiplier sensitivity, still without adding species.
+A change in maturation cost is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 12 MJ/kg cost remains an experimental choice. The 16 m default, intake ceiling, tissue reserve and 14-day starvation rule stay unchanged. The [juvenile appetite check](JuvenileAppetite.md) later found that multipliers of 1.0, 1.4 and 1.8 still leave every two-year herd without a maturation.
 
 Regenerate the [run summaries](maturation_cost.csv) with `python3 -m landscape.maturation_cost`.

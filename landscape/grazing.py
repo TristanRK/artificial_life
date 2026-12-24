@@ -17,6 +17,7 @@ REVISION = 'grazing-7'
 GROWTH_MJ_PER_KG = 12.
 MAX_GROWTH_KG = .5
 NEWBORN_SCALE = .2
+JUVENILE_APPETITE = 1.4
 
 
 @dataclass(frozen=True)
@@ -33,6 +34,7 @@ class Physiology:
     tissue_mj_per_kg: float = 26.36
     storage_efficiency: float = .7
     growth_mj_per_kg: float = GROWTH_MJ_PER_KG
+    juvenile_appetite: float = JUVENILE_APPETITE
 
     @property
     def tissue_capacity_mj(self):
@@ -85,7 +87,7 @@ class Grazer:
         need = t.maintenance_mj + t.capacity_mj - self.reserve_mj
         need += self.tissue_loss_mj/t.storage_efficiency
         growth = self.growth_limit
-        return min(t.body_kg*t.max_fraction*(1.4 if growth else 1.),
+        return min(t.body_kg*t.max_fraction*(t.juvenile_appetite if growth else 1.),
                    (need+growth*t.growth_mj_per_kg)/(t.yield_mj*quality))
 
     @property
@@ -319,7 +321,9 @@ class GrazingTrial:
             for values in data['animals']:
                 traits = Physiology(**dict(values['traits'],
                                            growth_mj_per_kg=values['traits'].get(
-                                               'growth_mj_per_kg', GROWTH_MJ_PER_KG)))
+                                               'growth_mj_per_kg', GROWTH_MJ_PER_KG),
+                                           juvenile_appetite=values['traits'].get(
+                                               'juvenile_appetite', JUVENILE_APPETITE)))
                 values = dict(values,traits=traits)
                 if data['version']=='grazing-6' and values.get('juvenile'):
                     values.setdefault('adult_body_kg',traits.body_kg/NEWBORN_SCALE)

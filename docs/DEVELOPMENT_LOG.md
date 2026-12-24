@@ -380,3 +380,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 maturation cost
 
 [Maturation cost](landscape/seasonal/MaturationCost.md) · Compared 6, 12 and 24 MJ/kg growth costs on the two-year lifecycle. No cost produced a surviving herd or a maturation. The 12 MJ/kg default remains.
+
+## 2026-12-24 · Version 0.2 juvenile appetite
+
+[Juvenile appetite](landscape/seasonal/JuvenileAppetite.md) · Compared 1.0, 1.4 and 1.8 juvenile appetite multipliers on the two-year lifecycle. No multiplier produced a maturation. Multiplier 1.0 left three juveniles alive at day 790. The 1.4 default remains.

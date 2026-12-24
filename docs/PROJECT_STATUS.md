@@ -43,7 +43,10 @@ herd extinct. The 2.8% default stays. The [tissue-reserve check](landscape/seaso
 finds that reserves of 5%, 10% and 15% still leave every two-year herd
 extinct. The 10% default stays. The [maturation-cost check](landscape/seasonal/MaturationCost.md)
 finds that costs of 6, 12 and 24 MJ/kg still leave every two-year herd
-extinct. The 12 MJ/kg default stays.
+extinct. The 12 MJ/kg default stays. The [juvenile appetite
+check](landscape/seasonal/JuvenileAppetite.md) finds that multipliers of
+1.0, 1.4 and 1.8 still produce no maturation. Multiplier 1.0 leaves three
+juveniles alive at day 790. The 1.4 default stays.
 
 The earlier chronology below is retained.
 
@@ -368,3 +371,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 maturation cost
 
 [Maturation cost](landscape/seasonal/MaturationCost.md) · Costs of 6, 12 and 24 MJ/kg all leave every two-year herd extinct, with no maturation. A cheaper cost ends the two late 192 m juveniles earlier. Keep the 12 MJ/kg default. Next run a matched juvenile appetite-multiplier sensitivity.
+
+## 2026-12-24 · Version 0.2 juvenile appetite
+
+[Juvenile appetite](landscape/seasonal/JuvenileAppetite.md) · Multipliers of 1.0, 1.4 and 1.8 all produce no maturation and no second-generation birth. Multiplier 1.0 leaves three juveniles alive at day 790. Keep the 1.4 default. Next diagnose why those three juveniles persist without maturing.

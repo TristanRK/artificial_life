@@ -121,3 +121,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Tissue reserve](../docs/landscape/seasonal/TissueReserve.md) finds that reserves of 5%, 10% and 15% still leave every two-year herd extinct.
 
 [Maturation cost](../docs/landscape/seasonal/MaturationCost.md) finds that costs of 6, 12 and 24 MJ/kg still leave every two-year herd extinct.
+
+[Juvenile appetite](../docs/landscape/seasonal/JuvenileAppetite.md) finds that multipliers of 1.0, 1.4 and 1.8 still produce no maturation. Multiplier 1.0 leaves three juveniles alive at day 790.
