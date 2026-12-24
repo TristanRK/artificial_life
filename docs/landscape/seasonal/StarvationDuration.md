@@ -19,6 +19,6 @@ Each row pools 12 runs with mortality and reproduction enabled. Birth and death 
 
 On the 192 m landscape with reproduction, a longer window does not always delay extinction. Weather 0 seed 1 dies on day 713 at 14 days and on day 345 at 28 days. That run is the main reason the 28-day mean extinction is earlier than the 14-day mean. Year-1 survivors are 3, 2, 1 and 2 across the four durations. Extra days at the tissue floor therefore change which animals remain, and they can leave the herd grazing for longer, without creating a surviving herd.
 
-A longer starvation window is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 14-day threshold remains an illustrative assumption. The 16 m default, maturation cost and intake ceiling stay unchanged. The next check is a matched intake-ceiling sensitivity, still without adding species.
+A longer starvation window is therefore not sufficient for seasonal self-regulation under the current lifecycle rules. The 14-day threshold remains an illustrative assumption. The 16 m default, maturation cost and intake ceiling stay unchanged. The [intake-ceiling check](IntakeCeiling.md) later found that ceilings of 5.18, 5.70 and 6.22 kg/day still leave every two-year herd extinct.
 
 Regenerate the [run summaries](starvation_duration.csv) with `python3 -m landscape.starvation_duration`.

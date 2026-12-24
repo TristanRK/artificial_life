@@ -37,7 +37,9 @@ the one that later holds a meal. The [later-meal range check](landscape/seasonal
 finds that the first grazed meals lie outside 64 m of the trapped cell. The
 [starvation-duration check](landscape/seasonal/StarvationDuration.md) finds
 that windows of 7 to 42 days still leave every two-year herd extinct. The
-14-day default stays.
+14-day default stays. The [intake-ceiling check](landscape/seasonal/IntakeCeiling.md)
+finds that ceilings of 5.18, 5.70 and 6.22 kg/day still leave every two-year
+herd extinct. The 2.8% default stays.
 
 The earlier chronology below is retained.
 
@@ -350,3 +352,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 starvation duration
 
 [Starvation duration](landscape/seasonal/StarvationDuration.md) · Windows of 7, 14, 28 and 42 days all leave every two-year herd extinct, with no maturation. A longer window delays some extinctions and can end some reproduction runs earlier. Keep the 14-day default. Next run a matched intake-ceiling sensitivity.
+
+## 2026-12-24 · Version 0.2 intake ceiling
+
+[Intake ceiling](landscape/seasonal/IntakeCeiling.md) · Ceilings of 5.18, 5.70 and 6.22 kg/day all leave every two-year herd extinct, with no maturation. A higher ceiling changes births and extinction timing without creating a surviving herd. Keep the 2.8% default. Next run a matched tissue-reserve sensitivity.

@@ -421,3 +421,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-23 · Version 0.2 starvation duration
 
 [Starvation duration](landscape/seasonal/StarvationDuration.md) · Across 192 matched runs, 7, 14, 28 and 42 day windows all left year-2 survivors, maturations and second-generation births at 0. Birth and death totals stayed the same at every duration. The latest extinction was day 738.
+
+## 2026-12-24 · Version 0.2 intake ceiling
+
+[Intake ceiling](landscape/seasonal/IntakeCeiling.md) · Across 144 matched runs, ceilings of 5.18, 5.70 and 6.22 kg/day all left year-2 survivors, maturations and second-generation births at 0. With reproduction off, mean extinction stayed near day 196 on 96 m and day 300 on 192 m. The latest extinction was day 716.

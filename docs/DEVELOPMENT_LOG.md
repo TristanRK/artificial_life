@@ -368,3 +368,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-23 · Version 0.2 starvation duration
 
 [Starvation duration](landscape/seasonal/StarvationDuration.md) · Compared 7, 14, 28 and 42 day starvation windows on the two-year lifecycle. No duration produced a surviving herd or a maturation. The 14-day default remains.
+
+## 2026-12-24 · Version 0.2 intake ceiling
+
+[Intake ceiling](landscape/seasonal/IntakeCeiling.md) · Compared 5.18, 5.70 and 6.22 kg/day intake ceilings on the two-year lifecycle. No ceiling produced a surviving herd or a maturation. The 2.8% default remains.
