@@ -24,6 +24,9 @@ class Integrated(Catchment):
             self.set_movement(movement)
         if planted:
             self.shoot_growth = 1.
+            self.demand_scale = 1.
+            self.stress_scale = 1.
+            self.storage_scale = 1.
             self.strategies = tuple(strategies)
             self.plants = density.establish(self.z.shape, self.strategies)
 
@@ -96,6 +99,9 @@ class Integrated(Catchment):
                 meta['barrier'] = w.barrier
             if planted:
                 meta.setdefault('shoot_growth', 1.)
+                meta.setdefault('demand_scale', 1.)
+                meta.setdefault('stress_scale', 1.)
+                meta.setdefault('storage_scale', 1.)
             if set(meta) != set(vars(w))-set(FIELDS):
                 raise ValueError('Incomplete catchment state')
             for key in FIELDS:

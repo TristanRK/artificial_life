@@ -424,3 +424,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 tissue energy
 
 [Tissue energy](landscape/seasonal/TissueEnergy.md) · Compared tissue energy density and storage efficiency on the two-year lifecycle. No tested value produced a surviving herd, a maturation or a second-generation birth. The 26.36 MJ/kg density and 0.7 efficiency remain.
+
+## 2026-12-24 · Version 0.2 plant rates
+
+[Plant rates](landscape/seasonal/PlantRates.md) · Compared water demand, stress loss and reserve allocation on the two-year lifecycle. No tested rate produced a surviving herd, a maturation or a second-generation birth. The default plant rates remain.

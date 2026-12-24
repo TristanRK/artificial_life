@@ -28,16 +28,21 @@ def establish(shape, strategies=('fast',)):
                            (4, len(strategies), *shape)).copy()/len(strategies)
 
 
-def advance(state, upper, lower, demand, canopy, strategies=('fast',), growth_scale=1.):
+def advance(state, upper, lower, demand, canopy, strategies=('fast',), growth_scale=1.,
+            demand_scale=1., stress_scale=1., storage_scale=1.):
     """Return new pools and source debits. The catchment applies debits once."""
     shoot, reserve, tissue, litter = state
     if shoot.shape != (len(strategies), *upper.shape):
         raise ValueError('Strategy count does not match plant pools')
-    if not np.isfinite(growth_scale) or growth_scale <= 0:
-        raise ValueError('Shoot-growth scale must be positive')
+    if any(not np.isfinite(scale) or scale <= 0
+           for scale in (growth_scale, demand_scale, stress_scale, storage_scale)):
+        raise ValueError('Plant-rate scales must be positive')
     rate, root_u, root_v, efficiency, stress_loss, storage = np.array(
         [TRAITS[name] for name in strategies]).T[:,:,None,None]
+    rate = rate * demand_scale
     efficiency = efficiency * growth_scale
+    stress_loss = stress_loss * stress_scale
+    storage = storage * storage_scale
     total = shoot.sum(axis=0)
     fraction = np.divide(shoot,total,out=np.zeros_like(shoot),where=total>0)
     requests = rate*demand*canopy*fraction

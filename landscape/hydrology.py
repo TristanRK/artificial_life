@@ -204,7 +204,10 @@ class Catchment:
             from .density import advance
             next_plants, evap, top, bottom, metrics = advance(
                 self.plants, u, v, demand, canopy, self.strategies,
-                growth_scale=getattr(self, 'shoot_growth', 1.))
+                growth_scale=getattr(self, 'shoot_growth', 1.),
+                demand_scale=getattr(self, 'demand_scale', 1.),
+                stress_scale=getattr(self, 'stress_scale', 1.),
+                storage_scale=getattr(self, 'storage_scale', 1.))
             u -= evap
             u -= top
             v -= bottom

@@ -72,7 +72,10 @@ and 120 days still leave every two-year herd extinct. The 60-day default
 stays. The [tissue-energy check](landscape/seasonal/TissueEnergy.md) finds
 that tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage
 efficiencies of 0.35, 0.7 and 1.0 still leave every two-year herd extinct.
-The 26.36 MJ/kg density and 0.7 efficiency stay.
+The 26.36 MJ/kg density and 0.7 efficiency stay. The [plant-rate
+check](landscape/seasonal/PlantRates.md) finds that half, default and double
+water demand, stress loss and reserve allocation still leave every two-year
+herd extinct. Those default plant rates stay.
 
 The earlier chronology below is retained.
 
@@ -441,3 +444,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 tissue energy
 
 [Tissue energy](landscape/seasonal/TissueEnergy.md) · Tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage efficiencies of 0.35, 0.7 and 1.0 all leave every two-year herd extinct. No setting produces a maturation or a second-generation birth. Keep the 26.36 MJ/kg density and 0.7 efficiency. Next run a matched sensitivity of plant rates other than shoot growth.
+
+## 2026-12-24 · Version 0.2 plant rates
+
+[Plant rates](landscape/seasonal/PlantRates.md) · Half, default and double water demand, stress loss and reserve allocation all leave every two-year herd extinct. No rate produces a maturation or a second-generation birth. Keep the default plant rates. Next calibrate the kept experimental defaults against field observations.

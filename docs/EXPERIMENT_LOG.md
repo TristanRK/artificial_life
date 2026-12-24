@@ -477,3 +477,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 tissue energy
 
 [Tissue energy](landscape/seasonal/TissueEnergy.md) · Across 240 matched runs, tissue densities of 13.18, 26.36 and 52.72 MJ/kg and storage efficiencies of 0.35, 0.7 and 1.0 all left year-2 survivors, maturations and second-generation births at 0. The latest extinction was day 749, at efficiency 0.35.
+
+## 2026-12-24 · Version 0.2 plant rates
+
+[Plant rates](landscape/seasonal/PlantRates.md) · Across 336 matched runs, half, default and double water demand, stress loss and reserve allocation all left year-2 survivors, maturations and second-generation births at 0. The latest extinction was day 716.
