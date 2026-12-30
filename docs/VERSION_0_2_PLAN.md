@@ -6,7 +6,7 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
-**Current work · 30 December 2026** — [C1 resource feasibility is ready for independent review](landscape/seasonal/MilestoneC1.md). Keep one bout as default and two experimental. Do not change the lifecycle until that review.
+**Current work · 30 December 2026** — [C1 reviewed](landscape/seasonal/MilestoneC1Review.md). C2 will test access, meal size and seasonal depletion. Keep one bout as default and two experimental. Hold lifecycle changes.
 
 ### B0 · Correct the comparator first
 
@@ -49,13 +49,20 @@ Mduma, Sinclair and Hilborn linked mortality to dry-season food availability in 
 
 Implement a selectable one- or two-bout policy. Start with the same 16 m daily path, independent of sight radius. Charge actual path length. Bound the sum of both meals by one daily physiological allowance. Ration simultaneous claims fairly in each bout. Pay maintenance once, update tissue, reproduction, death and plants once, and preserve one history row per animal-day. Make the second decision on remaining shoots. Keep the original zero-energy rule and cross the policy with the existing travel buffer on/off. Include deterministic tie-breaking and replay tests. Run baseline and new policies with identical seed blocks. If benefit is small, publish the null result and keep the simpler default.
 
-### C1 · Next Cursor assignment
+### C1 · Discovery complete
 
 Start with one bout, baseline plant traits, no births, and the existing mortality control. Compare 1 and 4 adults on 96 m and 192 m squares, plus 16 on 192 m for equal-density comparisons. Keep 8 m cells. Pair terrain, placement and weather across treatments and reserve fresh weather seeds for confirmation. Parameterise founder count, demand and placement consistently in scenario construction, manifests and withdrawal references. Preserve B0's original seeds and census.
 
 Run at least two full years including after extinction. In parallel with actual grazing, track ungrazed stock, the depletion-aware global withdrawal policy and a replenished positive control. Report first shortage, longest shortage, daily edible balance, zero-energy versus mobile access, net plant losses and end-of-dry-season carryover per hectare and per founder. Separate fixed demand from live demand. Retain all pairs for fixed-day stock comparisons, and show both-alive counts separately. Label post-extinction recovery. Report by density and weather block. Treat failed global withdrawal as policy-specific.
 
 Decision: if low-density supply can sustain the fixed schedule but animals fail, isolate access and mobility. If even low-density supply fails, examine the seasonal budget and evidence for standing dry forage before changing physiology. Return one replayable example of each observed failure, tests and a compact table. Preserve the original experimental defaults.
+
+### C2 · Next Cursor assignment
+
+1. Correct C1 reporting and decision tests. Distinguish ungrazed stock, replenishment and sustained withdrawal. Keep mixed survival explicit. Separate mixed herds from fully mobile herds. Preserve original data and link the review.
+2. Reproduce the [review table](landscape/seasonal/MilestoneC1Review.md) on the same 12 discovery cases. Pair baseline with directed zero exploration at 16 m, then free travel at 16 m, then free travel and vision at 272 m. Keep other rules fixed. Log first deficit, first zero energy, extinction, requested and actual intake, travel cost and maintenance. Classify dawn opportunities by total stock, best cell anywhere, best within range and best affordable cell. Separate zero-energy dawns.
+3. Compare the free whole-grid single-cell arm with a diagnostic that takes the same animal request across multiple cells, richest first with deterministic ties. Debit real shoots above stubble, settle energy once and step plants once. Test mass and energy closure, partial meals and no double withdrawal. Keep this outside app defaults. Track separate fixed maintenance withdrawals under richest-first and proportional removal through day 790 even after death. Report unmet kg, longest shortage and dry-season carryover by weather.
+4. If pooling rescues survival, investigate feasible local routes next. If both withdrawal policies fail, quantify seasonal deficits and review standing-dry evidence. Report mixed results by weather and distinguish early mortality from later shortages. Return for review before using weather 6–7, changing physiology, adding forage or enabling births. The scenario constructor currently accepts only weather 0–5.
 
 ### C · Establish a defensible resource regime and lifecycle
 
@@ -71,4 +78,4 @@ Decision: if low-density supply can sustain the fixed schedule but animals fail,
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. C1 is ready for review. Return before changing lifecycle rules.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Return after C2 before changing lifecycle rules.
