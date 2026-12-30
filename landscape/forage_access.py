@@ -57,7 +57,10 @@ def _better(candidate, best):
                     first < best_first or (first == best_first and second < best_second))))))
 
 
-def allocate_two_stop(stock, animals, movement=Movement('directed'), demand_each=MEAL_KG):
+def allocate_stops(stock, animals, movement=Movement('directed'), demand_each=MEAL_KG, stops=2):
+    """Shared mobile search. stops=1 disables the second search."""
+    if stops not in (1, 2):
+        raise ValueError('Mobile allocation uses one or two stops')
     remaining = np.array(stock, dtype=float, copy=True)
     taken = 0.
     shape = remaining.shape
@@ -73,7 +76,7 @@ def allocate_two_stop(stock, animals, movement=Movement('directed'), demand_each
             if _better(candidate, best):
                 best = candidate
             leftover = demand_each - first
-            if leftover <= 1e-12:
+            if stops == 1 or leftover <= 1e-12:
                 continue
             for next_row, next_col, step in destinations(row, col, movement.travel_m - distance, shape):
                 route = distance + step
@@ -92,18 +95,55 @@ def allocate_two_stop(stock, animals, movement=Movement('directed'), demand_each
             bite += rest
         taken += bite
         if not math.isfinite(taken):
-            raise ArithmeticError('Two-stop allocation failed')
+            raise ArithmeticError('Mobile allocation failed')
     return taken, remaining
+
+
+def allocate_one_stop(stock, animals, movement=Movement('directed'), demand_each=MEAL_KG):
+    return allocate_stops(stock, animals, movement, demand_each, stops=1)
+
+
+def allocate_two_stop(stock, animals, movement=Movement('directed'), demand_each=MEAL_KG):
+    return allocate_stops(stock, animals, movement, demand_each, stops=2)
+
+
+def living_demand(animals, demand_each=MEAL_KG):
+    return demand_each * len(animals)
 
 
 def compare_day(plants, animals, residual=10., movement=Movement('directed')):
     stock = edible_stock(plants, residual)
     local, _ = allocate_local(stock, animals)
+    one_stop, _ = allocate_one_stop(stock, animals, movement)
     two_stop, _ = allocate_two_stop(stock, animals, movement)
     return dict(
         edible_kg=float(stock.sum()),
         global_kg=global_optimistic(stock),
         local_kg=local,
+        one_stop_kg=one_stop,
         two_stop_kg=two_stop,
         demand_kg=DEMAND_KG,
+        living_demand_kg=living_demand(animals),
     )
+
+
+def withdraw_global(plants, demand, residual=10.):
+    """Remove edible stock in proportion to each cell's edible mass.
+
+    This global reference ignores location, travel and shared-cell conflict.
+    It records whether a daily withdrawal is stock-feasible. It does not
+    establish that a herd could reach that food.
+    """
+    stock = edible_stock(plants, residual)
+    available = float(stock.sum())
+    taken = min(available, demand)
+    if taken <= 0 or available <= 0:
+        return 0.
+    scale = taken / available
+    edible_density = np.maximum(0., plants[0].sum(axis=0) - residual)
+    debit = edible_density * scale
+    total = plants[0].sum(axis=0)
+    for index in range(plants.shape[1]):
+        share = np.divide(plants[0, index], total, out=np.zeros_like(total), where=total > 0)
+        plants[0, index] = np.maximum(0., plants[0, index] - debit * share)
+    return taken

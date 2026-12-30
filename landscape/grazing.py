@@ -186,6 +186,78 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
     return updated, records
 
 
+def bite(world, animals, residual, caps, resting=()):
+    """Debit shoots for one bout and return intake without paying maintenance."""
+    groups = {}
+    for animal in animals:
+        groups.setdefault((animal.row, animal.col), []).append(animal)
+    taken_by_name, changes = {}, []
+    for (row, col), group in sorted(groups.items()):
+        group.sort(key=lambda animal: animal.name)
+        shoots = world.plants[0, :, row, col]
+        total = shoots.sum()
+        available = max(0., total - residual) * CELL_M2 / 1000
+        requests = [0. if animal.name in resting else min(animal.request(), caps[animal.name])
+                    for animal in group]
+        demand = math.fsum(requests)
+        taken = min(available, demand)
+        fractions = shoots / total if total else np.zeros_like(shoots)
+        remaining = np.maximum(0., shoots - fractions * taken * 1000 / CELL_M2)
+        if not abs((shoots - remaining).sum() * CELL_M2 / 1000 - taken) < 1e-10:
+            raise ArithmeticError('Plant debit mismatch')
+        changes.append((row, col, remaining))
+        for animal, request in zip(group, requests):
+            intake = taken * (request / demand) if demand else 0.
+            taken_by_name[animal.name] = dict(
+                intake_kg=intake, request_kg=request, accessible_kg=available,
+                fractions=fractions,
+                strategy_kg=tuple(float(intake * fraction) for fraction in fractions))
+    for row, col, remaining in changes:
+        world.plants[0, :, row, col] = remaining
+    return taken_by_name
+
+
+def settle(animal, intake_kg, movement):
+    """Pay maintenance once from the day's assimilated intake."""
+    traits = animal.traits
+    digested = intake_kg * traits.digestibility
+    energy = digested * traits.mj_per_kg_digested
+    protected = min(animal.reserve_mj + energy, movement.travel_buffer_mj)
+    spent = min(traits.maintenance_mj, animal.reserve_mj + energy - protected)
+    liquid = animal.reserve_mj + energy - spent
+    end = min(traits.capacity_mj, liquid)
+    surplus = liquid - end
+    rebuilt = min(animal.tissue_loss_mj, surplus * traits.storage_efficiency)
+    heat = surplus - rebuilt
+    draw = min(animal.tissue_mj, traits.maintenance_mj - spent)
+    spent += draw
+    loss = min(traits.tissue_capacity_mj, animal.tissue_loss_mj + draw - rebuilt)
+    error = animal.reserve_mj + energy + loss - animal.tissue_loss_mj - spent - end - heat
+    if not abs(error) < 1e-10:
+        raise ArithmeticError('Grazer energy mismatch')
+    failures = animal.failures + 1 if intake_kg > 0 and energy < traits.maintenance_mj else 0
+    growth = min(animal.growth_limit, max(0., surplus - rebuilt / traits.storage_efficiency) / traits.growth_mj_per_kg)
+    growth_energy = growth * traits.growth_mj_per_kg
+    heat -= growth_energy
+    target = animal.adult_body_kg
+    juvenile = animal.juvenile
+    if growth:
+        body_kg = traits.body_kg + growth
+        scale = body_kg / traits.body_kg
+        traits = replace(traits, body_kg=body_kg, maintenance_mj=traits.maintenance_mj * scale,
+                         capacity_mj=traits.capacity_mj * scale)
+        loss += traits.tissue_capacity_mj - animal.traits.tissue_capacity_mj
+        if body_kg >= target:
+            target, juvenile = None, False
+    updated = Grazer(animal.name, animal.row, animal.col, end, traits, failures, loss, juvenile, target)
+    return updated, dict(
+        digested_kg=digested, assimilated_mj=energy, spent_mj=spent, unmet_mj=animal.traits.maintenance_mj - spent,
+        reserve_mj=end, tissue_mj=updated.tissue_mj, mobilised_mj=draw, rebuilt_mj=rebuilt,
+        heat_mj=heat, body_kg=updated.mass_kg,
+        condition=(updated.tissue_mj / traits.tissue_capacity_mj if traits.tissue_capacity_mj else None),
+        growth_kg=growth, growth_mj=growth_energy, matured=animal.juvenile and not juvenile)
+
+
 def validate_locations(world, animals):
     rows,cols = world.z.shape
     if any(a.row>=rows or a.col>=cols for a in animals):
@@ -193,7 +265,7 @@ def validate_locations(world, animals):
 
 
 class GrazingTrial:
-    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None, reproduction=False, newborn_scale=NEWBORN_SCALE, breeding_days=BREEDING_DAYS, record_ledger=False):
+    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None, reproduction=False, newborn_scale=NEWBORN_SCALE, breeding_days=BREEDING_DAYS, record_ledger=False, bouts=1):
         if world.plants is None:
             raise ValueError('Grazing requires a planted landscape')
         self.world = world
@@ -206,6 +278,8 @@ class GrazingTrial:
             raise ValueError('Newborn scale must be between 0 and 1')
         if type(breeding_days) is not int or breeding_days < 1:
             raise ValueError('Breeding window must be a positive number of days')
+        if bouts not in (1, 2):
+            raise ValueError('Feeding uses one or two bouts')
         self.starvation_days = starvation_days
         self.reproduction = reproduction
         self.newborn_scale = newborn_scale
@@ -221,6 +295,7 @@ class GrazingTrial:
         self.record_ledger = record_ledger
         self.ledger = []
         self.scenario = None
+        self.bouts = bouts
 
     def branch(self):
         return deepcopy(self)
@@ -231,10 +306,13 @@ class GrazingTrial:
             before = w.plants.sum(axis=(0,2,3))*CELL_M2/1000
             dawn_plants = w.plants.copy() if self.record_ledger else None
             dawn_animals = list(self.animals) if self.record_ledger else None
-            arrivals,trips = move(w,self.animals,self.residual,self.movement,self.rng)
-            resting = {name for name,trip in trips.items() if trip['resting']}
-            self.animals, records = feed(w,arrivals,self.residual,
-                                         movement=self.movement,resting=resting)
+            if self.bouts == 1:
+                arrivals,trips = move(w,self.animals,self.residual,self.movement,self.rng)
+                resting = {name for name,trip in trips.items() if trip['resting']}
+                self.animals, records = feed(w,arrivals,self.residual,
+                                             movement=self.movement,resting=resting)
+            else:
+                self.animals, records, trips = self._two_bouts()
             grazed_plants = w.plants.copy() if self.record_ledger else None
             for r in records:
                 r.update(trips[r['name']])
@@ -262,6 +340,69 @@ class GrazingTrial:
                 self.ledger.append(self._ledger_row(
                     dawn_plants, grazed_plants, dawn_animals, records, w.history[-1]))
         return self
+
+    def _two_bouts(self):
+        """Two feeding decisions on one 16 m path, with maintenance paid once."""
+        world = self.world
+        dawn = {animal.name: animal for animal in self.animals}
+        allowances = {animal.name: animal.request() for animal in self.animals}
+        arrivals, trips = move(world, self.animals, self.residual, self.movement, self.rng,
+                               reach_m=self.movement.travel_m)
+        resting = {name for name, trip in trips.items() if trip['resting']}
+        first = bite(world, arrivals, self.residual, allowances, resting)
+        remaining_caps = {animal.name: max(0., allowances[animal.name] - first[animal.name]['intake_kg'])
+                          for animal in arrivals}
+        leftover = {animal.name: max(0., self.movement.travel_m - trips[animal.name]['distance_m'])
+                    for animal in arrivals}
+        second_arrivals, second_trips = [], {}
+        for animal in sorted(arrivals, key=lambda item: item.name):
+            moved, trip = move(world, [animal], self.residual, self.movement, self.rng,
+                               reach_m=leftover[animal.name])
+            second_arrivals.extend(moved)
+            second_trips[animal.name] = trip[animal.name]
+        resting = {name for name, trip in second_trips.items() if trip['resting']}
+        second = bite(world, second_arrivals, self.residual, remaining_caps, resting)
+        updated, records = [], []
+        for animal in second_arrivals:
+            intake = first[animal.name]['intake_kg'] + second[animal.name]['intake_kg']
+            if intake - allowances[animal.name] > 1e-9:
+                raise ArithmeticError('Daily allowance exceeded')
+            settled, paid = settle(animal, intake, self.movement)
+            updated.append(settled)
+            travel = trips[animal.name]['travel_mj'] + second_trips[animal.name]['travel_mj']
+            distance = trips[animal.name]['distance_m'] + second_trips[animal.name]['distance_m']
+            record = dict(
+                day=world.day + 1, name=animal.name, row=settled.row, col=settled.col,
+                intake_kg=intake, request_kg=allowances[animal.name],
+                accessible_kg=first[animal.name]['accessible_kg'],
+                faeces_kg=intake - paid['digested_kg'],
+                initial_mj=dawn[animal.name].reserve_mj,
+                from_row=trips[animal.name]['from_row'], from_col=trips[animal.name]['from_col'],
+                distance_m=distance, travel_mj=travel,
+                dawn_mj=dawn[animal.name].reserve_mj,
+                dawn_tissue_mj=trips[animal.name]['dawn_tissue_mj'],
+                travel_tissue_mj=trips[animal.name]['travel_tissue_mj'] + second_trips[animal.name]['travel_tissue_mj'],
+                explored=trips[animal.name]['explored'] or second_trips[animal.name]['explored'],
+                resting=trips[animal.name]['resting'],
+                hunger=trips[animal.name]['hunger'],
+                failures_before=trips[animal.name]['failures_before'],
+                bout_intake_kg=first[animal.name]['intake_kg'],
+                second_intake_kg=second[animal.name]['intake_kg'],
+                second_distance_m=second_trips[animal.name]['distance_m'],
+            )
+            record.update(paid)
+            for index, tag in enumerate(world.strategies):
+                fraction = first[animal.name]['fractions'][index]
+                record[tag + '_present'] = int(fraction > 0)
+                record[tag + '_accessible_kg'] = first[animal.name]['accessible_kg'] * fraction
+                record[tag + '_kg'] = (first[animal.name]['strategy_kg'][index]
+                                       + second[animal.name]['strategy_kg'][index])
+            records.append(record)
+        combined = {}
+        for name, trip in trips.items():
+            combined[name] = dict(trip, distance_m=trip['distance_m'] + second_trips[name]['distance_m'],
+                                  travel_mj=trip['travel_mj'] + second_trips[name]['travel_mj'])
+        return updated, records, combined
 
     def _ledger_row(self, dawn_plants, grazed_plants, dawn_animals, records, day):
         area = self.world.z.size * CELL_M2
@@ -397,6 +538,8 @@ class GrazingTrial:
                     movement=asdict(self.movement),rng=self.rng.bit_generator.state)
         if self.scenario is not None:
             data['scenario'] = self.scenario
+        if self.bouts != 1:
+            data['bouts'] = self.bouts
         with TemporaryDirectory() as tmp:
             file = Path(tmp)/'world.npz'
             self.world.save(file)
@@ -430,7 +573,8 @@ class GrazingTrial:
                         starvation_days=data.get('starvation_days'),
                         reproduction=data.get('reproduction',False),
                         newborn_scale=data.get('newborn_scale', NEWBORN_SCALE),
-                        breeding_days=data.get('breeding_days', BREEDING_DAYS))
+                        breeding_days=data.get('breeding_days', BREEDING_DAYS),
+                        bouts=data.get('bouts', 1))
             trial.births = data.get('births',[])
             trial.good_condition_days = data.get('good_condition_days',{})
             trial.population = [tuple(sample) for sample in data.get('population',[])]

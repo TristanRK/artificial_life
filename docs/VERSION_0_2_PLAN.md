@@ -4,6 +4,8 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Independent review · 30 December 2026 · 9580149** — Proceed to B on the 192 m patch. Keep 96 m as the harsh comparison. A establishes scenario parity and a reproducible depletion problem. Its allocation diagnostic needs a mobile one-stop comparator before drawing conclusions about a second bite. See [A results](landscape/seasonal/MilestoneA.md) and [original handoff](landscape/seasonal/MilestoneAHandoff.md).
 
+**Current milestone · 30 December 2026** — B0 matched the independent comparator totals, and B1 found no survival gain from a second bout. See [B0](landscape/seasonal/MilestoneB0.md), [B1](landscape/seasonal/MilestoneB1.md) and the [handoff](landscape/seasonal/MilestoneBHandoff.md). Do not start C until that review.
+
 ### B0 · Correct the comparator first
 
 - In landscape/forage_access.py, retain allocate_local as a stationary baseline. Add a one-stop mode to the same deterministic shared-stock search as allocate_two_stop. Keep reach, energy, stubble, daily allowance, name order and tie-breaking identical. Use a shared implementation with the second search disabled for one stop. Test a rich neighbouring cell, complementary partial cells, competing claims and zero energy.
@@ -59,4 +61,4 @@ Implement a selectable one- or two-bout policy. Start with the same 16 m daily p
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is B0, then B1 if the baseline checks pass.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is the B review. Do not start C until that review.
