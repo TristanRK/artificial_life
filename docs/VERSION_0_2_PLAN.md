@@ -6,7 +6,7 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
-**Current work · 30 December 2026** — [Corrected B1 passed independent review](landscape/seasonal/MilestoneB1Correction.md). Start C1, resource feasibility. Keep one bout as default and two experimental.
+**Current work · 30 December 2026** — [C1 resource feasibility is ready for independent review](landscape/seasonal/MilestoneC1.md). Keep one bout as default and two experimental. Do not change the lifecycle until that review.
 
 ### B0 · Correct the comparator first
 
@@ -71,4 +71,4 @@ Decision: if low-density supply can sustain the fixed schedule but animals fail,
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is C1 only. Return for review before changing lifecycle rules.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. C1 is ready for review. Return before changing lifecycle rules.

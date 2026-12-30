@@ -134,16 +134,35 @@ def withdraw_global(plants, demand, residual=10.):
     It records whether a daily withdrawal is stock-feasible. It does not
     establish that a herd could reach that food.
     """
+    taken, _ = withdraw_shoots(plants, demand, residual)
+    return taken
+
+
+def withdraw_shoots(plants, demand, residual=10.):
+    """Withdraw edible stock and return the shoot debit used by that removal."""
     stock = edible_stock(plants, residual)
     available = float(stock.sum())
     taken = min(available, demand)
+    debit = np.zeros_like(plants[0])
     if taken <= 0 or available <= 0:
-        return 0.
+        return 0., debit
     scale = taken / available
     edible_density = np.maximum(0., plants[0].sum(axis=0) - residual)
-    debit = edible_density * scale
+    cell_debit = edible_density * scale
     total = plants[0].sum(axis=0)
     for index in range(plants.shape[1]):
         share = np.divide(plants[0, index], total, out=np.zeros_like(total), where=total > 0)
-        plants[0, index] = np.maximum(0., plants[0, index] - debit * share)
-    return taken
+        debit[index] = cell_debit * share
+        plants[0, index] = np.maximum(0., plants[0, index] - debit[index])
+    return taken, debit
+
+
+def restore_shoots(plants, debit):
+    """Return a recorded shoot debit after the plant update.
+
+    The replenished positive control uses this external return. It is not a
+    plant process. Adding the dawn debit does not recreate the ungrazed path,
+    because growth saw the depleted shoots.
+    """
+    plants[0] += debit
+    return float(debit.sum() * CELL_M2 / 1000)

@@ -5,6 +5,7 @@ import numpy as np
 
 from .annual_grazing import ENTRY_DAY
 from .foraging import CELL_M, Movement
+from .forage_access import MEAL_KG
 from .grazing import BREEDING_DAYS, NEWBORN_SCALE, Grazer, GrazingTrial, Physiology
 from .integrated import Integrated
 
@@ -54,6 +55,8 @@ class Scenario:
             area_ha=self.area_ha,
             placement_rng=200 + self.placement_seed,
             decision_rng=self.decision_seed + self.placement_seed,
+            demand_kg=self.founders * MEAL_KG,
+            density_per_ha=self.founders / self.area_ha,
             units=dict(length='m', area='m2', mass='kg', shoot_density='g/m2',
                        energy='MJ', time='day'),
             rules=dict(feeding='one bout before the plant update',
@@ -63,12 +66,15 @@ class Scenario:
         return values
 
 
-def scenario(n=12, weather_seed=0, placement_seed=0, reproduction=False, shoot_growth=1.):
+def scenario(n=12, weather_seed=0, placement_seed=0, reproduction=False, shoot_growth=1.,
+             founders=4):
     if n not in (12, 24) or placement_seed not in (0, 1) or weather_seed not in range(6):
         raise ValueError('Lifecycle scenario uses widths 12 or 24, weather 0–5 and placement seeds 0–1')
+    if (n, founders) not in ((12, 1), (12, 4), (24, 1), (24, 4), (24, 16)):
+        raise ValueError('Founder count must be 1 or 4, or 16 on the 192 m square')
     return Scenario(n=n, weather_seed=weather_seed, placement_seed=placement_seed,
                     decision_seed=100, reproduction=reproduction, shoot_growth=shoot_growth,
-                    width_m=n * CELL_M)
+                    width_m=n * CELL_M, founders=founders)
 
 
 def build(spec):
