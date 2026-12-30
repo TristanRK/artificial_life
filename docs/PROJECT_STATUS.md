@@ -1,6 +1,6 @@
 # Project status · 23 December 2026
 
-**Current work · 30 December 2026** — [B1 correction](landscape/seasonal/MilestoneB1CorrectionHandoff.md) is ready for independent review. Do not start C until that review.
+**Current work · 30 December 2026** — [Corrected B1 passed independent review](landscape/seasonal/MilestoneB1Correction.md). Start C1, resource feasibility. Keep one bout as default and two experimental.
 
 Phase 3J usability work is in place on phase-3d/body-condition. Start
 Living Landscape.command and follow the

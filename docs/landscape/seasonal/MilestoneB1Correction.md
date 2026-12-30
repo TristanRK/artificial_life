@@ -27,9 +27,19 @@ The new tests cover a full first meal beside a richer cell, two equally sufficie
 
 Across 48 pairs, two bouts delayed extinction in 17, advanced it in 30, and left 1 unchanged. Mean extinction moved from day 248.0 to day 243.6. Mean second intake was 122 kg and mean second travel was 898 m. Survivors remained zero at days 425 and 790.
 
-Edible stock on matched live days was recorded only while that herd was still alive. Day 180 means were 1,696 kg for one bout and 1,736 kg for two bouts. Day 300 means were 311 kg and 246 kg. The earlier final-stock figure at day 790 included ungrazed recovery after extinction and is kept only as `edible_790_kg`.
+## Independent review of 81e2f71
 
-The corrected second bout still does not keep a herd alive, and mean extinction is earlier. The null result stands. The one-bout rule remains the default. The second-bout mechanism stays experimental pending review.
+B1 passes for the tested directed, adult-only policy. Replaying all 48 two-bout treatments to extinction reproduced each extinction day. Across 33,188 animal-days there were 5,323 second moves, of which 5,262 yielded food. Travel after a saturated first meal was zero. The 48 historical one-bout controls matched the corrected table for extinction, travel, intake and unmet maintenance. All 45 focused tests passed.
+
+The earlier summary averaged each arm's surviving runs separately. At day 180 that compared 41 one-bout runs against 39 two-bout runs, reversing the direction of the paired difference. The table below uses only rows of milestone_b1_corrected_pairs.csv where both stock fields for that date are populated.
+
+| Model day | Both herds alive, pairs of 48 | One bout, mean edible kg | Two bouts, mean edible kg |
+|---|---:|---:|---:|
+| 180 | 36 | 1,916.1 | 1,872.9 |
+| 240 | 24 | 808.1 | 779.2 |
+| 300 | 11 | 310.5 | 266.3 |
+
+These conditional comparisons describe the surviving pairs. The composition changes over time. Day 790 includes ungrazed recovery after extinction. All pairs contribute to the extinction comparison. The survival result supports keeping one bout as default and two bouts experimental. Reproduction was disabled, so these trials leave recruitment effects open.
 
 ## Command
 

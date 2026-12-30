@@ -6,7 +6,7 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
-**Current milestone · 30 December 2026** — The B1 correction is ready for independent review. See [B1 correction](landscape/seasonal/MilestoneB1Correction.md) and the [handoff](landscape/seasonal/MilestoneB1CorrectionHandoff.md). Do not start C until that review.
+**Current work · 30 December 2026** — [Corrected B1 passed independent review](landscape/seasonal/MilestoneB1Correction.md). Start C1, resource feasibility. Keep one bout as default and two experimental.
 
 ### B0 · Correct the comparator first
 
@@ -49,6 +49,14 @@ Mduma, Sinclair and Hilborn linked mortality to dry-season food availability in 
 
 Implement a selectable one- or two-bout policy. Start with the same 16 m daily path, independent of sight radius. Charge actual path length. Bound the sum of both meals by one daily physiological allowance. Ration simultaneous claims fairly in each bout. Pay maintenance once, update tissue, reproduction, death and plants once, and preserve one history row per animal-day. Make the second decision on remaining shoots. Keep the original zero-energy rule and cross the policy with the existing travel buffer on/off. Include deterministic tie-breaking and replay tests. Run baseline and new policies with identical seed blocks. If benefit is small, publish the null result and keep the simpler default.
 
+### C1 · Next Cursor assignment
+
+Start with one bout, baseline plant traits, no births, and the existing mortality control. Compare 1 and 4 adults on 96 m and 192 m squares, plus 16 on 192 m for equal-density comparisons. Keep 8 m cells. Pair terrain, placement and weather across treatments and reserve fresh weather seeds for confirmation. Parameterise founder count, demand and placement consistently in scenario construction, manifests and withdrawal references. Preserve B0's original seeds and census.
+
+Run at least two full years including after extinction. In parallel with actual grazing, track ungrazed stock, the depletion-aware global withdrawal policy and a replenished positive control. Report first shortage, longest shortage, daily edible balance, zero-energy versus mobile access, net plant losses and end-of-dry-season carryover per hectare and per founder. Separate fixed demand from live demand. Retain all pairs for fixed-day stock comparisons, and show both-alive counts separately. Label post-extinction recovery. Report by density and weather block. Treat failed global withdrawal as policy-specific.
+
+Decision: if low-density supply can sustain the fixed schedule but animals fail, isolate access and mobility. If even low-density supply fails, examine the seasonal budget and evidence for standing dry forage before changing physiology. Return one replayable example of each observed failure, tests and a compact table. Preserve the original experimental defaults.
+
 ### C · Establish a defensible resource regime and lifecycle
 
 - Run a small factorial design crossing grazing density, area and seasonal carryover. Include a low-density larger landscape, equal-density pairs, ungrazed and replenished controls. Test a measured standing-dry pool separately if data support it. Define edible fraction, energy, decay, trampling and litter transfers before implementation. Avoid converting all litter to food. Use the actual density engine for harvest comparisons, with held-out years or treatments and seasonal errors.
@@ -63,4 +71,4 @@ Implement a selectable one- or two-bout policy. Start with the same 16 m daily p
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is the B1 correction review. Do not start C until that review.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is C1 only. Return for review before changing lifecycle rules.
