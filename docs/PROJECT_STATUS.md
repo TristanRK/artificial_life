@@ -1,6 +1,6 @@
 # Project status · 23 December 2026
 
-**Current work · 30 December 2026** — [Independent B review](landscape/seasonal/MilestoneBReview.md). B0 passed. Correct second-bout decisions and rerun B1. Resource accounting can proceed with the one-bout control.
+**Current work · 30 December 2026** — [B1 correction](landscape/seasonal/MilestoneB1CorrectionHandoff.md) is ready for independent review. Do not start C until that review.
 
 Phase 3J usability work is in place on phase-3d/body-condition. Start
 Living Landscape.command and follow the

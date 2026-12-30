@@ -61,7 +61,7 @@ def diet(supply, amount, values, selective):
     return fractions
 
 
-def move(world, animals, residual, movement, rng, reach_m=None):
+def move(world, animals, residual, movement, rng, reach_m=None, requests=None):
     """All choices see the same dawn forage. Pay travel before feeding."""
     shoots = world.plants[0]
     total = shoots.sum(axis=0)
@@ -83,14 +83,14 @@ def move(world, animals, residual, movement, rng, reach_m=None):
             movement.policy in ('directed','adaptive') and rng.random()<probability))
         reach = movement.travel_m if search else min(movement.travel_m,movement.vision_m)
         if reach_m is not None:
-            reach = 0. if movement.policy=='stationary' or rest else reach_m
+            reach = reach_m if search else min(reach_m, movement.vision_m)
         if movement.policy=='stationary' or rest:
             reach = 0.
         travel_energy = a.reserve_mj+a.tissue_mj
         candidates = [(r,c,d) for r,c,d in destinations(a.row,a.col,reach,world.z.shape)
                       if d*unit_cost <= travel_energy]
         if not search and not rest and len(candidates)>1:
-            request = a.request(best_quality)
+            request = requests[a.name] if requests is not None else a.request(best_quality)
             yield_mj = a.traits.yield_mj
             if adaptive:
                 scores = []

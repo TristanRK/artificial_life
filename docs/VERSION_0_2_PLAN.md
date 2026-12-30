@@ -6,6 +6,8 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
+**Current milestone · 30 December 2026** — The B1 correction is ready for independent review. See [B1 correction](landscape/seasonal/MilestoneB1Correction.md) and the [handoff](landscape/seasonal/MilestoneB1CorrectionHandoff.md). Do not start C until that review.
+
 ### B0 · Correct the comparator first
 
 - In landscape/forage_access.py, retain allocate_local as a stationary baseline. Add a one-stop mode to the same deterministic shared-stock search as allocate_two_stop. Keep reach, energy, stubble, daily allowance, name order and tie-breaking identical. Use a shared implementation with the second search disabled for one stop. Test a rich neighbouring cell, complementary partial cells, competing claims and zero energy.
@@ -61,4 +63,4 @@ Implement a selectable one- or two-bout policy. Start with the same 16 m daily p
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is the B review. Do not start C until that review.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is the B1 correction review. Do not start C until that review.

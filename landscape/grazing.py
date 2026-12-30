@@ -186,8 +186,10 @@ def feed(world, animals, residual=10., *, movement=Movement(), resting=()):
     return updated, records
 
 
-def bite(world, animals, residual, caps, resting=()):
+def bite(world, animals, residual, caps, resting=(), movement=Movement()):
     """Debit shoots for one bout and return intake without paying maintenance."""
+    values = food_values(world, movement)
+    best_quality = float(values.max())
     groups = {}
     for animal in animals:
         groups.setdefault((animal.row, animal.col), []).append(animal)
@@ -197,12 +199,14 @@ def bite(world, animals, residual, caps, resting=()):
         shoots = world.plants[0, :, row, col]
         total = shoots.sum()
         available = max(0., total - residual) * CELL_M2 / 1000
-        requests = [0. if animal.name in resting else min(animal.request(), caps[animal.name])
+        requests = [0. if animal.name in resting else min(animal.request(best_quality), caps[animal.name])
                     for animal in group]
         demand = math.fsum(requests)
         taken = min(available, demand)
         fractions = shoots / total if total else np.zeros_like(shoots)
-        remaining = np.maximum(0., shoots - fractions * taken * 1000 / CELL_M2)
+        mix = diet(fractions * available, taken, values, True) if (
+            movement.policy == 'adaptive' and movement.quality) else fractions
+        remaining = np.maximum(0., shoots - mix * taken * 1000 / CELL_M2)
         if not abs((shoots - remaining).sum() * CELL_M2 / 1000 - taken) < 1e-10:
             raise ArithmeticError('Plant debit mismatch')
         changes.append((row, col, remaining))
@@ -210,18 +214,22 @@ def bite(world, animals, residual, caps, resting=()):
             intake = taken * (request / demand) if demand else 0.
             taken_by_name[animal.name] = dict(
                 intake_kg=intake, request_kg=request, accessible_kg=available,
-                fractions=fractions,
-                strategy_kg=tuple(float(intake * fraction) for fraction in fractions))
+                fractions=fractions, mix=mix, values=values,
+                strategy_kg=tuple(float(intake * share) for share in mix))
     for row, col, remaining in changes:
         world.plants[0, :, row, col] = remaining
     return taken_by_name
 
 
-def settle(animal, intake_kg, movement):
+def settle(animal, intake_kg, movement, quality=1., request_kg=None):
     """Pay maintenance once from the day's assimilated intake."""
     traits = animal.traits
     digested = intake_kg * traits.digestibility
     energy = digested * traits.mj_per_kg_digested
+    if movement.quality:
+        energy *= quality
+    if request_kg is None:
+        request_kg = intake_kg
     protected = min(animal.reserve_mj + energy, movement.travel_buffer_mj)
     spent = min(traits.maintenance_mj, animal.reserve_mj + energy - protected)
     liquid = animal.reserve_mj + energy - spent
@@ -235,7 +243,7 @@ def settle(animal, intake_kg, movement):
     error = animal.reserve_mj + energy + loss - animal.tissue_loss_mj - spent - end - heat
     if not abs(error) < 1e-10:
         raise ArithmeticError('Grazer energy mismatch')
-    failures = animal.failures + 1 if intake_kg > 0 and energy < traits.maintenance_mj else 0
+    failures = animal.failures + 1 if request_kg > 0 and energy < traits.maintenance_mj else 0
     growth = min(animal.growth_limit, max(0., surplus - rebuilt / traits.storage_efficiency) / traits.growth_mj_per_kg)
     growth_energy = growth * traits.growth_mj_per_kg
     heat -= growth_energy
@@ -315,7 +323,12 @@ class GrazingTrial:
                 self.animals, records, trips = self._two_bouts()
             grazed_plants = w.plants.copy() if self.record_ledger else None
             for r in records:
+                kept = {key: r[key] for key in (
+                    'distance_m', 'travel_mj', 'travel_tissue_mj', 'explored',
+                    'second_distance_m', 'second_intake_kg', 'bout_intake_kg')
+                    if key in r}
                 r.update(trips[r['name']])
+                r.update(kept)
                 error = r['dawn_mj']+r['assimilated_mj']-r['travel_mj']-r['spent_mj']-r['reserve_mj']
                 error += r['dawn_tissue_mj']-r['tissue_mj']-r['heat_mj']-r.get('growth_mj',0.)
                 if not abs(error)<1e-10:
@@ -345,32 +358,55 @@ class GrazingTrial:
         """Two feeding decisions on one 16 m path, with maintenance paid once."""
         world = self.world
         dawn = {animal.name: animal for animal in self.animals}
-        allowances = {animal.name: animal.request() for animal in self.animals}
+        values = food_values(world, self.movement)
+        best_quality = float(values.max())
+        allowances = {animal.name: animal.request(best_quality) for animal in self.animals}
         arrivals, trips = move(world, self.animals, self.residual, self.movement, self.rng,
-                               reach_m=self.movement.travel_m)
+                               reach_m=self.movement.travel_m, requests=allowances)
         resting = {name for name, trip in trips.items() if trip['resting']}
-        first = bite(world, arrivals, self.residual, allowances, resting)
+        first = bite(world, arrivals, self.residual, allowances, resting, self.movement)
         remaining_caps = {animal.name: max(0., allowances[animal.name] - first[animal.name]['intake_kg'])
                           for animal in arrivals}
         leftover = {animal.name: max(0., self.movement.travel_m - trips[animal.name]['distance_m'])
                     for animal in arrivals}
         second_arrivals, second_trips = [], {}
+        movers = []
         for animal in sorted(arrivals, key=lambda item: item.name):
-            moved, trip = move(world, [animal], self.residual, self.movement, self.rng,
-                               reach_m=leftover[animal.name])
+            trip = trips[animal.name]
+            if remaining_caps[animal.name] <= 1e-9 or trip['resting']:
+                second_arrivals.append(animal)
+                second_trips[animal.name] = dict(
+                    from_row=animal.row, from_col=animal.col, distance_m=0.,
+                    travel_tissue_mj=0., dawn_tissue_mj=animal.tissue_mj, travel_mj=0.,
+                    dawn_mj=animal.reserve_mj, explored=False, resting=trip['resting'],
+                    hunger=trip['hunger'], failures_before=animal.failures)
+            else:
+                movers.append(animal)
+        if movers:
+            moved, moved_trips = [], {}
+            for animal in movers:
+                one, trip = move(world, [animal], self.residual, self.movement, self.rng,
+                                 reach_m=leftover[animal.name],
+                                 requests={animal.name: remaining_caps[animal.name]})
+                moved.extend(one)
+                moved_trips[animal.name] = trip[animal.name]
             second_arrivals.extend(moved)
-            second_trips[animal.name] = trip[animal.name]
+            second_trips.update(moved_trips)
+        second_arrivals.sort(key=lambda animal: animal.name)
         resting = {name for name, trip in second_trips.items() if trip['resting']}
-        second = bite(world, second_arrivals, self.residual, remaining_caps, resting)
+        second = bite(world, second_arrivals, self.residual, remaining_caps, resting, self.movement)
         updated, records = [], []
         for animal in second_arrivals:
             intake = first[animal.name]['intake_kg'] + second[animal.name]['intake_kg']
             if intake - allowances[animal.name] > 1e-9:
                 raise ArithmeticError('Daily allowance exceeded')
-            settled, paid = settle(animal, intake, self.movement)
+            energy_quality = self._bout_quality(first[animal.name], second[animal.name], intake)
+            settled, paid = settle(animal, intake, self.movement, energy_quality, allowances[animal.name])
             updated.append(settled)
             travel = trips[animal.name]['travel_mj'] + second_trips[animal.name]['travel_mj']
             distance = trips[animal.name]['distance_m'] + second_trips[animal.name]['distance_m']
+            tissue = trips[animal.name]['travel_tissue_mj'] + second_trips[animal.name]['travel_tissue_mj']
+            explored = trips[animal.name]['explored'] or second_trips[animal.name]['explored']
             record = dict(
                 day=world.day + 1, name=animal.name, row=settled.row, col=settled.col,
                 intake_kg=intake, request_kg=allowances[animal.name],
@@ -381,8 +417,8 @@ class GrazingTrial:
                 distance_m=distance, travel_mj=travel,
                 dawn_mj=dawn[animal.name].reserve_mj,
                 dawn_tissue_mj=trips[animal.name]['dawn_tissue_mj'],
-                travel_tissue_mj=trips[animal.name]['travel_tissue_mj'] + second_trips[animal.name]['travel_tissue_mj'],
-                explored=trips[animal.name]['explored'] or second_trips[animal.name]['explored'],
+                travel_tissue_mj=tissue,
+                explored=explored,
                 resting=trips[animal.name]['resting'],
                 hunger=trips[animal.name]['hunger'],
                 failures_before=trips[animal.name]['failures_before'],
@@ -400,9 +436,21 @@ class GrazingTrial:
             records.append(record)
         combined = {}
         for name, trip in trips.items():
-            combined[name] = dict(trip, distance_m=trip['distance_m'] + second_trips[name]['distance_m'],
-                                  travel_mj=trip['travel_mj'] + second_trips[name]['travel_mj'])
+            combined[name] = dict(
+                trip,
+                distance_m=trip['distance_m'] + second_trips[name]['distance_m'],
+                travel_mj=trip['travel_mj'] + second_trips[name]['travel_mj'],
+                travel_tissue_mj=trip['travel_tissue_mj'] + second_trips[name]['travel_tissue_mj'],
+                explored=trip['explored'] or second_trips[name]['explored'],
+            )
         return updated, records, combined
+
+    def _bout_quality(self, first, second, intake):
+        if not self.movement.quality or intake <= 0:
+            return 1.
+        weighted = (first['intake_kg'] * float(first['mix'] @ first['values'])
+                    + second['intake_kg'] * float(second['mix'] @ second['values']))
+        return weighted / intake
 
     def _ledger_row(self, dawn_plants, grazed_plants, dawn_animals, records, day):
         area = self.world.z.size * CELL_M2
