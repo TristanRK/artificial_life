@@ -1,5 +1,7 @@
 # Project status · 23 December 2026
 
+**Current work · 30 December 2026** — [Version 0.2 review and implementation plan](VERSION_0_2_PLAN.md). Start at A, scenario parity and forage accounting.
+
 Phase 3J usability work is in place on phase-3d/body-condition. Start
 Living Landscape.command and follow the
 [Ecosystem starter experiment](landscape/seasonal/EcosystemLab.md).

@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Current work · 30 December 2026** — [Version 0.2 review and implementation plan](VERSION_0_2_PLAN.md). Start at A, scenario parity and forage accounting.
+
 | Phase | Exit condition |
 | --- | --- |
 | 0A · Technology | Comparable workloads pass and engine choice is recorded |

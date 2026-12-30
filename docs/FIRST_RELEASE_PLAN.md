@@ -1,5 +1,7 @@
 # Living Landscape first release
 
+**Current work · 30 December 2026** — [Version 0.2 review and implementation plan](VERSION_0_2_PLAN.md). Start at A, scenario parity and forage accounting.
+
 ## Architecture review · December 2026
 
 The project is on track toward a spatial ecological laboratory. The usable plant-and-water app already offers seasonal weather, competing plant strategies, dispersal, interventions and paired checkpoints. Grazer experiments established movement, feeding, tissue reserves and energy accounting. The next release brings those capabilities together in the existing Ecosystem view.
