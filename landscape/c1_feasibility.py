@@ -412,26 +412,26 @@ def compare_four_founder_controls(summaries):
 
 def decide(summaries):
     low = [row for row in summaries if row['founders'] == 1 and row['n'] == 24]
-    low_cover = sum(row['ungrazed_covers_fixed'] for row in low)
+    ungrazed = sum(row['ungrazed_covers_fixed'] for row in low)
+    replenished = sum(row['replenished_covers_fixed'] for row in low)
+    withdrawal = sum(row['withdrawal_covers_fixed'] for row in low)
     low_alive = sum(row['survivors_730'] > 0 for row in low)
     low_extinct = sum(row['extinction_day'] != '' for row in low)
-    if low_cover == len(low) and low_extinct:
-        decision = 'isolate_access_and_mobility'
-        reason = ('Low-density ungrazed supply covered the one-founder schedule, '
-                  'and the animals still failed.')
-    elif low_cover < len(low):
-        decision = 'examine_seasonal_budget_and_standing_dry_forage'
-        reason = ('Even the lowest-density ungrazed supply failed the fixed schedule '
-                  'on at least one run.')
-    else:
-        decision = 'review_mixed_low_density_outcomes'
-        reason = 'Low-density supply and survival did not fall into one decision branch.'
+    mixed = 0 < low_alive < len(low)
+    decision = 'sustained_supply_unresolved'
+    reason = ('Ungrazed daily stock and replenishment do not establish a consumptive schedule. '
+              'Proportional withdrawal is one removal policy.')
+    if mixed:
+        reason += ' Low-density survival was mixed.'
     return dict(
         decision=decision, reason=reason,
         low_density_runs=len(low),
-        low_density_ungrazed_cover=low_cover,
+        low_density_ungrazed_daily_stock=ungrazed,
+        low_density_replenished_cover=replenished,
+        low_density_withdrawal_cover=withdrawal,
         low_density_survivors=low_alive,
         low_density_extinctions=low_extinct,
+        mixed_survival=mixed,
     )
 
 

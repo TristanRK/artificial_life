@@ -1,6 +1,6 @@
 # Project status · 23 December 2026
 
-**Current work · 30 December 2026** — [C1 reviewed](landscape/seasonal/MilestoneC1Review.md). C2 will test access, meal size and seasonal depletion. Keep one bout as default and two experimental. Hold lifecycle changes.
+**Current work · 30 December 2026** — [C2 access diagnostics are ready for independent review](landscape/seasonal/MilestoneC2.md). Keep one bout as default and two experimental. Hold lifecycle changes.
 
 Phase 3J usability work is in place on phase-3d/body-condition. Start
 Living Landscape.command and follow the

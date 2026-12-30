@@ -3,7 +3,7 @@ from unittest import TestCase
 import numpy as np
 
 from landscape.c1_feasibility import (
-    CONFIRMATION_WEATHER, DISCOVERY_WEATHER, demand_kg, first_true, longest_streak)
+    CONFIRMATION_WEATHER, DISCOVERY_WEATHER, decide, demand_kg, first_true, longest_streak)
 from landscape.forage_access import MEAL_KG, edible_stock, restore_shoots, withdraw_shoots
 from landscape.grazing import GrazingTrial
 from landscape.scenario import build, scenario
@@ -63,3 +63,12 @@ class C1FeasibilityTests(TestCase):
         self.assertTrue(set(DISCOVERY_WEATHER).isdisjoint(CONFIRMATION_WEATHER))
         with self.assertRaises(ValueError):
             scenario(weather_seed=6)
+
+    def test_decision_does_not_treat_ungrazed_stock_as_sustained_supply(self):
+        rows = [dict(n=24, founders=1, ungrazed_covers_fixed=True, replenished_covers_fixed=True,
+                     withdrawal_covers_fixed=False, survivors_730=0, extinction_day=300)]
+        decision = decide(rows)
+        self.assertEqual(decision['decision'], 'sustained_supply_unresolved')
+        self.assertFalse(decision['mixed_survival'])
+        mixed = decide(rows + [dict(rows[0], survivors_730=1, extinction_day='')])
+        self.assertTrue(mixed['mixed_survival'])

@@ -1,0 +1,13 @@
+weather,placement,baseline_extinction,free_travel_extinction,first_withdrawal_shortage,free_travel_no_full_cell,baseline_match,free_match,withdrawal_match,no_cell_match
+0,0,372,382,719,52,True,True,True,True
+0,1,350,379,719,58,True,True,True,True
+1,0,336,366,715,54,True,True,True,True
+1,1,322,363,715,54,True,True,True,True
+2,0,342,378,722,60,True,True,True,True
+2,1,321,380,722,61,True,True,True,True
+3,0,300,321,333,45,True,True,True,True
+3,1,306,319,333,47,True,True,True,True
+4,0,315,328,331,50,True,True,True,True
+4,1,290,331,331,55,True,True,True,True
+5,0,291,336,337,55,True,True,True,True
+5,1,298,333,337,55,True,True,True,True
