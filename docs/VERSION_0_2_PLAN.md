@@ -4,7 +4,7 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Independent review · 30 December 2026 · 9580149** — Proceed to B on the 192 m patch. Keep 96 m as the harsh comparison. A establishes scenario parity and a reproducible depletion problem. Its allocation diagnostic needs a mobile one-stop comparator before drawing conclusions about a second bite. See [A results](landscape/seasonal/MilestoneA.md) and [original handoff](landscape/seasonal/MilestoneAHandoff.md).
 
-**Current milestone · 30 December 2026** — B0 matched the independent comparator totals, and B1 found no survival gain from a second bout. See [B0](landscape/seasonal/MilestoneB0.md), [B1](landscape/seasonal/MilestoneB1.md) and the [handoff](landscape/seasonal/MilestoneBHandoff.md). Do not start C until that review.
+**Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
 ### B0 · Correct the comparator first
 
