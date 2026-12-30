@@ -6,7 +6,7 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
-**Current work · 30 December 2026** — [C2 reviewed](landscape/seasonal/MilestoneC2Review.md). C3 will test feeding limits and seasonal deficits. Preserve app defaults and hold lifecycle changes.
+**Current work · 30 December 2026** — [C3 feeding diagnostics are ready for independent review](landscape/seasonal/MilestoneC3.md). Preserve app defaults and hold lifecycle changes.
 
 ### B0 · Correct the comparator first
 
@@ -64,7 +64,7 @@ Decision: if low-density supply can sustain the fixed schedule but animals fail,
 3. Compare the free whole-grid single-cell arm with a diagnostic that takes the same animal request across multiple cells, richest first with deterministic ties. Debit real shoots above stubble, settle energy once and step plants once. Test mass and energy closure, partial meals and no double withdrawal. Keep this outside app defaults. Track separate fixed maintenance withdrawals under richest-first and proportional removal through day 790 even after death. Report unmet kg, longest shortage and dry-season carryover by weather.
 4. If pooling rescues survival, investigate feasible local routes next. If both withdrawal policies fail, quantify seasonal deficits and review standing-dry evidence. Report mixed results by weather and distinguish early mortality from later shortages. Return for review before using weather 6–7, changing physiology, adding forage or enabling births. The scenario constructor currently accepts only weather 0–5.
 
-### C3 · Next Cursor assignment
+### C3 · Diagnostics complete, awaiting review
 
 1. Apply the [C2 review corrections](landscape/seasonal/MilestoneC2Review.md) with regression tests. Keep original results traceable. Replay the six weather blocks and two placements, one adult on 192 m, through day 790 or death. Report duplicate placement histories explicitly.
 2. Compare free global richest-first caps of 1, 2, 3 and unlimited with identical tie rules. Reproduce the review table. Record cells used, daily stock, request, intake, paid and unpaid maintenance, reserve, tissue, starvation streak and recovery. Keep fixed withdrawals going after death.
@@ -85,4 +85,4 @@ Decision: if low-density supply can sustain the fixed schedule but animals fail,
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Return after C3 before changing lifecycle rules.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. C3 is ready for review. Return before changing lifecycle rules.

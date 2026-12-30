@@ -200,8 +200,10 @@ def run_arm(task):
             best_affordable_covers=opp['best_affordable_kg'] + 1e-9 >= MEAL_KG,
             request_kg=request, intake_kg=intake,
             travel_mj=record.get('travel_mj', 0.),
-            maintenance_mj=record.get('spent_mj', 0.),
+            paid_maintenance_mj=record.get('spent_mj', 0.),
             unmet_mj=record.get('unmet_mj', 0.),
+            required_maintenance_mj=record.get('spent_mj', 0.) + record.get('unmet_mj', 0.),
+            maintenance_mj=record.get('spent_mj', 0.) + record.get('unmet_mj', 0.),
         ))
     full = census(trial, ['0'])
     mobile = [row for row in days if not row['zero_energy']]
@@ -215,14 +217,17 @@ def run_arm(task):
         request_kg=sum(row['request_kg'] for row in days),
         intake_kg=sum(row['intake_kg'] for row in days),
         travel_mj=sum(row['travel_mj'] for row in days),
-        maintenance_mj=sum(row['maintenance_mj'] for row in days),
+        paid_maintenance_mj=sum(row['paid_maintenance_mj'] for row in days),
+        required_maintenance_mj=sum(row['required_maintenance_mj'] for row in days),
+        maintenance_mj=sum(row['required_maintenance_mj'] for row in days),
         unmet_mj=sum(row['unmet_mj'] for row in days),
         mobile_total_short=sum(not row['total_covers'] for row in mobile),
         mobile_best_cell_short=sum(row['total_covers'] and not row['best_cell_covers'] for row in mobile),
         mobile_range_short=sum(row['best_cell_covers'] and not row['best_range_covers'] for row in mobile),
         mobile_affordable_short=sum(
             row['best_range_covers'] and not row['best_affordable_covers'] for row in mobile),
-        mobile_no_full_cell=sum(not row['best_cell_covers'] for row in days),
+        all_dawn_no_full_cell=sum(not row['best_cell_covers'] for row in days),
+        mobile_no_full_cell=sum(not row['best_cell_covers'] for row in mobile),
         bouts=1, founders=1, n=24,
     )
     return dict(config=config, summary=summary, days=days)
@@ -314,7 +319,7 @@ def review_table(summaries, withdrawals):
             baseline_extinction=base['extinction_day'],
             free_travel_extinction=free['extinction_day'],
             first_withdrawal_shortage=withdrawal[weather, placement]['first_shortage'],
-            free_travel_no_full_cell=free['mobile_no_full_cell'],
+            free_travel_no_full_cell=free['all_dawn_no_full_cell'],
             baseline_match=str(base['extinction_day']) == str(REVIEW_BASE[weather, placement]),
             free_match=str(free['extinction_day']) == str(REVIEW_FREE[weather, placement]),
             withdrawal_match=str(withdrawal[weather, placement]['first_shortage']) == str(
@@ -331,10 +336,16 @@ def decide(summaries, withdrawals):
     free_survivors = sum(row['survivors'] > 0 for row in free)
     richest_fail = sum(not row['covers'] for row in withdrawals if row['policy'] == 'richest')
     proportional_fail = sum(not row['covers'] for row in withdrawals if row['policy'] == 'proportional')
-    if pooled_survivors:
+    paired_rescue = pooled_survivors > 0
+    withdrawal_failure = bool(richest_fail and proportional_fail)
+    if paired_rescue and withdrawal_failure:
+        decision = 'report_rescue_and_withdrawal_failure_separately'
+        reason = ('Pooling rescued survival on at least one case, and both fixed '
+                  'withdrawal policies also failed.')
+    elif paired_rescue:
         decision = 'investigate_feasible_local_routes'
         reason = 'Pooling the request across cells rescued survival on at least one discovery case.'
-    elif richest_fail and proportional_fail:
+    elif withdrawal_failure:
         decision = 'quantify_seasonal_deficits_and_review_standing_dry_evidence'
         reason = 'Pooling did not rescue survival, and both fixed withdrawal policies failed.'
     else:
@@ -342,6 +353,7 @@ def decide(summaries, withdrawals):
         reason = 'Pooling and withdrawal outcomes did not fall into one decision branch.'
     return dict(
         decision=decision, reason=reason,
+        paired_rescue=paired_rescue, withdrawal_failure=withdrawal_failure,
         pooled_survivors=pooled_survivors, free_grid_survivors=free_survivors,
         richest_failed_runs=richest_fail, proportional_failed_runs=proportional_fail,
         pooled_extinctions=sum(row['extinction_day'] != '' for row in pooled),

@@ -1,0 +1,7 @@
+weather,peak_cells,days_above_three,unlimited_outcome,three_cell_extinction,peak_match,above_match,unlimited_match,three_match
+0,131,134,alive,741,True,True,True,True
+1,133,188,alive,389,True,True,True,True
+2,115,155,alive,745,True,True,True,True
+3,61,67,355,343,True,True,True,True
+4,70,71,356,341,True,True,True,True
+5,64,73,357,340,True,True,True,True

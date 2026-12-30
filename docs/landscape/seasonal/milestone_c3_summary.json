@@ -1,0 +1,303 @@
+{
+  "version": "c3-feeding-1",
+  "review_matches": true,
+  "review_table": [
+    {
+      "weather": 0,
+      "peak_cells": 131,
+      "days_above_three": 134,
+      "unlimited_outcome": "alive",
+      "three_cell_extinction": 741,
+      "peak_match": true,
+      "above_match": true,
+      "unlimited_match": true,
+      "three_match": true
+    },
+    {
+      "weather": 1,
+      "peak_cells": 133,
+      "days_above_three": 188,
+      "unlimited_outcome": "alive",
+      "three_cell_extinction": 389,
+      "peak_match": true,
+      "above_match": true,
+      "unlimited_match": true,
+      "three_match": true
+    },
+    {
+      "weather": 2,
+      "peak_cells": 115,
+      "days_above_three": 155,
+      "unlimited_outcome": "alive",
+      "three_cell_extinction": 745,
+      "peak_match": true,
+      "above_match": true,
+      "unlimited_match": true,
+      "three_match": true
+    },
+    {
+      "weather": 3,
+      "peak_cells": 61,
+      "days_above_three": 67,
+      "unlimited_outcome": 355,
+      "three_cell_extinction": 343,
+      "peak_match": true,
+      "above_match": true,
+      "unlimited_match": true,
+      "three_match": true
+    },
+    {
+      "weather": 4,
+      "peak_cells": 70,
+      "days_above_three": 71,
+      "unlimited_outcome": 356,
+      "three_cell_extinction": 341,
+      "peak_match": true,
+      "above_match": true,
+      "unlimited_match": true,
+      "three_match": true
+    },
+    {
+      "weather": 5,
+      "peak_cells": 64,
+      "days_above_three": 73,
+      "unlimited_outcome": 357,
+      "three_cell_extinction": 340,
+      "peak_match": true,
+      "above_match": true,
+      "unlimited_match": true,
+      "three_match": true
+    }
+  ],
+  "duplicate_placements": [
+    {
+      "weather": 0,
+      "arm": "cap_1",
+      "placements_match": true,
+      "extinction_0": 378,
+      "extinction_1": 378
+    },
+    {
+      "weather": 0,
+      "arm": "cap_2",
+      "placements_match": true,
+      "extinction_0": 733,
+      "extinction_1": 733
+    },
+    {
+      "weather": 0,
+      "arm": "cap_3",
+      "placements_match": true,
+      "extinction_0": 741,
+      "extinction_1": 741
+    },
+    {
+      "weather": 0,
+      "arm": "unlimited",
+      "placements_match": true,
+      "extinction_0": "",
+      "extinction_1": ""
+    },
+    {
+      "weather": 0,
+      "arm": "local_route",
+      "placements_match": false,
+      "extinction_0": 345,
+      "extinction_1": 382
+    },
+    {
+      "weather": 1,
+      "arm": "cap_1",
+      "placements_match": true,
+      "extinction_0": 358,
+      "extinction_1": 358
+    },
+    {
+      "weather": 1,
+      "arm": "cap_2",
+      "placements_match": true,
+      "extinction_0": 375,
+      "extinction_1": 375
+    },
+    {
+      "weather": 1,
+      "arm": "cap_3",
+      "placements_match": true,
+      "extinction_0": 389,
+      "extinction_1": 389
+    },
+    {
+      "weather": 1,
+      "arm": "unlimited",
+      "placements_match": true,
+      "extinction_0": "",
+      "extinction_1": ""
+    },
+    {
+      "weather": 1,
+      "arm": "local_route",
+      "placements_match": false,
+      "extinction_0": 346,
+      "extinction_1": 369
+    },
+    {
+      "weather": 2,
+      "arm": "cap_1",
+      "placements_match": true,
+      "extinction_0": 382,
+      "extinction_1": 382
+    },
+    {
+      "weather": 2,
+      "arm": "cap_2",
+      "placements_match": true,
+      "extinction_0": 393,
+      "extinction_1": 393
+    },
+    {
+      "weather": 2,
+      "arm": "cap_3",
+      "placements_match": true,
+      "extinction_0": 745,
+      "extinction_1": 745
+    },
+    {
+      "weather": 2,
+      "arm": "unlimited",
+      "placements_match": true,
+      "extinction_0": "",
+      "extinction_1": ""
+    },
+    {
+      "weather": 2,
+      "arm": "local_route",
+      "placements_match": false,
+      "extinction_0": 353,
+      "extinction_1": 377
+    },
+    {
+      "weather": 3,
+      "arm": "cap_1",
+      "placements_match": true,
+      "extinction_0": 315,
+      "extinction_1": 315
+    },
+    {
+      "weather": 3,
+      "arm": "cap_2",
+      "placements_match": true,
+      "extinction_0": 331,
+      "extinction_1": 331
+    },
+    {
+      "weather": 3,
+      "arm": "cap_3",
+      "placements_match": true,
+      "extinction_0": 343,
+      "extinction_1": 343
+    },
+    {
+      "weather": 3,
+      "arm": "unlimited",
+      "placements_match": true,
+      "extinction_0": 355,
+      "extinction_1": 355
+    },
+    {
+      "weather": 3,
+      "arm": "local_route",
+      "placements_match": false,
+      "extinction_0": 301,
+      "extinction_1": 336
+    },
+    {
+      "weather": 4,
+      "arm": "cap_1",
+      "placements_match": true,
+      "extinction_0": 311,
+      "extinction_1": 311
+    },
+    {
+      "weather": 4,
+      "arm": "cap_2",
+      "placements_match": true,
+      "extinction_0": 327,
+      "extinction_1": 327
+    },
+    {
+      "weather": 4,
+      "arm": "cap_3",
+      "placements_match": true,
+      "extinction_0": 341,
+      "extinction_1": 341
+    },
+    {
+      "weather": 4,
+      "arm": "unlimited",
+      "placements_match": true,
+      "extinction_0": 356,
+      "extinction_1": 356
+    },
+    {
+      "weather": 4,
+      "arm": "local_route",
+      "placements_match": false,
+      "extinction_0": 335,
+      "extinction_1": 311
+    },
+    {
+      "weather": 5,
+      "arm": "cap_1",
+      "placements_match": true,
+      "extinction_0": 311,
+      "extinction_1": 311
+    },
+    {
+      "weather": 5,
+      "arm": "cap_2",
+      "placements_match": true,
+      "extinction_0": 326,
+      "extinction_1": 326
+    },
+    {
+      "weather": 5,
+      "arm": "cap_3",
+      "placements_match": true,
+      "extinction_0": 340,
+      "extinction_1": 340
+    },
+    {
+      "weather": 5,
+      "arm": "unlimited",
+      "placements_match": true,
+      "extinction_0": 357,
+      "extinction_1": 357
+    },
+    {
+      "weather": 5,
+      "arm": "local_route",
+      "placements_match": false,
+      "extinction_0": 316,
+      "extinction_1": 228
+    }
+  ],
+  "decision": {
+    "decision": "review_movement_scale_and_seasonal_edible_forage",
+    "reason": "The local route did not rescue survival. Review movement scale and seasonal edible forage before selecting a mechanism.",
+    "local_survivors": 0,
+    "unlimited_survivors": 6,
+    "withdrawal_failure": true,
+    "paired_local_rescues": 0
+  },
+  "tie_rule": "highest immediate net energy, then shorter path, then lexicographic cells",
+  "reserved_weather": [
+    6,
+    7
+  ],
+  "defaults": {
+    "bouts": 1,
+    "travel_m": 16,
+    "vision_m": 16,
+    "exploration": 0.1
+  }
+}
