@@ -2,6 +2,8 @@
 
 Review of commit 4106a49, 30 December 2026. Start with **A** below. Keep the accepted 0.1 app and published scenarios reproducible. This is a proposed release contract for Cursor, subject to review at each milestone.
 
+**Current milestone · 30 December 2026** — A is implemented and waiting for independent review. See [Milestone A](landscape/seasonal/MilestoneA.md) and the [handoff](landscape/seasonal/MilestoneAHandoff.md). Do not start B until that review.
+
 ## Where we stand
 
 The owner accepted 0.1 on 23 December. The paired lab supports plants, grazing, optional starvation, births, maturation, inspection and replay. The [two-year census](landscape/seasonal/Multiyear.md) and subsequent sensitivity work establish repeatable collapse in the tested closed patches. Even the [harvest comparison](landscape/seasonal/HarvestRecovery.md) ends with zero survivors in 96 runs. The new results narrow the questions. They do not establish that a wildebeest population should persist on a patch this small.

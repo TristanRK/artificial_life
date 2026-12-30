@@ -193,7 +193,7 @@ def validate_locations(world, animals):
 
 
 class GrazingTrial:
-    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None, reproduction=False, newborn_scale=NEWBORN_SCALE, breeding_days=BREEDING_DAYS):
+    def __init__(self, world, animals, residual=10., *, movement=Movement(), seed=0, starvation_days=None, reproduction=False, newborn_scale=NEWBORN_SCALE, breeding_days=BREEDING_DAYS, record_ledger=False):
         if world.plants is None:
             raise ValueError('Grazing requires a planted landscape')
         self.world = world
@@ -218,6 +218,9 @@ class GrazingTrial:
         self.history = []
         self.movement = movement
         self.rng = np.random.default_rng(seed)
+        self.record_ledger = record_ledger
+        self.ledger = []
+        self.scenario = None
 
     def branch(self):
         return deepcopy(self)
@@ -226,10 +229,13 @@ class GrazingTrial:
         w = self.world
         for _ in range(days):
             before = w.plants.sum(axis=(0,2,3))*CELL_M2/1000
+            dawn_plants = w.plants.copy() if self.record_ledger else None
+            dawn_animals = list(self.animals) if self.record_ledger else None
             arrivals,trips = move(w,self.animals,self.residual,self.movement,self.rng)
             resting = {name for name,trip in trips.items() if trip['resting']}
             self.animals, records = feed(w,arrivals,self.residual,
                                          movement=self.movement,resting=resting)
+            grazed_plants = w.plants.copy() if self.record_ledger else None
             for r in records:
                 r.update(trips[r['name']])
                 error = r['dawn_mj']+r['assimilated_mj']-r['travel_mj']-r['spent_mj']-r['reserve_mj']
@@ -252,7 +258,85 @@ class GrazingTrial:
                 self.apply_births(records)
             if self.animals or self.births or self.deaths:
                 self.population.append((w.day,len(self.animals)))
+            if self.record_ledger:
+                self.ledger.append(self._ledger_row(
+                    dawn_plants, grazed_plants, dawn_animals, records, w.history[-1]))
         return self
+
+    def _ledger_row(self, dawn_plants, grazed_plants, dawn_animals, records, day):
+        area = self.world.z.size * CELL_M2
+        def pool_kg(plants, index):
+            return float(plants[index].sum() * CELL_M2 / 1000)
+        def edible_map(plants):
+            return np.maximum(0., plants[0].sum(axis=0) - self.residual) * CELL_M2 / 1000
+        dawn_edible = edible_map(dawn_plants)
+        grazed_edible = edible_map(grazed_plants)
+        next_edible = edible_map(self.world.plants)
+        removals = math.fsum(record['intake_kg'] for record in records)
+        growth = float(day.get('growth', 0.) * area / 1000)
+        regrowth = float(day.get('regrowth', 0.) * area / 1000)
+        respiration = float(day.get('respiration', 0.) * area / 1000)
+        mortality = float(day.get('mortality', 0.) * area / 1000)
+        grazed_shoot = pool_kg(grazed_plants, 0)
+        next_shoot = pool_kg(self.world.plants, 0)
+        reserve_change = pool_kg(self.world.plants, 1) - pool_kg(grazed_plants, 1)
+        dormant_change = pool_kg(self.world.plants, 2) - pool_kg(grazed_plants, 2)
+        litter_change = pool_kg(self.world.plants, 3) - pool_kg(grazed_plants, 3)
+        allocation = reserve_change + dormant_change
+        senescence = mortality
+        dispersal = litter_change - mortality
+        grazed_mass = float(grazed_plants.sum() * CELL_M2 / 1000)
+        next_mass = float(self.world.plants.sum() * CELL_M2 / 1000)
+        mass_closure = next_mass - grazed_mass - growth + respiration
+        shoot_closure = (next_shoot - grazed_shoot - growth + respiration
+                         + allocation + litter_change)
+        meal = Physiology(tissue_fraction=.1)
+        meal_kg = meal.maintenance_mj / meal.yield_mj
+        removal_closure = float(dawn_edible.sum() - grazed_edible.sum() - removals)
+        adults = [animal for animal in dawn_animals if not animal.juvenile]
+        juveniles = [animal for animal in dawn_animals if animal.juvenile]
+        zero_energy = sum(animal.reserve_mj + animal.tissue_mj <= 1e-8 for animal in dawn_animals)
+        if abs(removal_closure) > 1e-6 or abs(mass_closure) > 1e-6 or abs(shoot_closure) > 1e-6:
+            raise ArithmeticError('Forage ledger failed')
+        return dict(
+            day=self.world.day,
+            dawn_shoot_kg=pool_kg(dawn_plants, 0),
+            dawn_edible_kg=float(dawn_edible.sum()),
+            removals_kg=removals,
+            grazed_edible_kg=float(grazed_edible.sum()),
+            next_dawn_shoot_kg=next_shoot,
+            next_dawn_edible_kg=float(next_edible.sum()),
+            growth_kg=growth,
+            allocation_kg=allocation,
+            senescence_kg=senescence,
+            dispersal_kg=dispersal,
+            litter_change_kg=litter_change,
+            mortality_kg=mortality,
+            regrowth_kg=regrowth,
+            respiration_kg=respiration,
+            reserve_change_kg=reserve_change,
+            dormant_change_kg=dormant_change,
+            net_edible_change_kg=float(next_edible.sum() - dawn_edible.sum()),
+            gross_production_kg=growth,
+            removal_closure_kg=removal_closure,
+            mass_closure_kg=mass_closure,
+            shoot_closure_kg=shoot_closure,
+            meal_cells_dawn=int(np.count_nonzero(dawn_edible >= meal_kg)),
+            meal_cells_next=int(np.count_nonzero(next_edible >= meal_kg)),
+            meal_crossings=int(np.count_nonzero(
+                (dawn_edible >= meal_kg) != (next_edible >= meal_kg))),
+            residual_crossings=int(np.count_nonzero(
+                (dawn_plants[0].sum(axis=0) > self.residual)
+                != (self.world.plants[0].sum(axis=0) > self.residual))),
+            adult_demand_mj=math.fsum(animal.traits.maintenance_mj for animal in adults),
+            juvenile_demand_mj=math.fsum(animal.traits.maintenance_mj for animal in juveniles),
+            reserve_change_mj=math.fsum(
+                (record['reserve_mj'] + record['tissue_mj'])
+                - (record['dawn_mj'] + record['dawn_tissue_mj'])
+                for record in records),
+            zero_movement_energy_days=zero_energy,
+            deaths=sum(death['day'] == self.world.day for death in self.deaths),
+        )
 
     def apply_births(self, records):
         """Transfer reserve energy to a smaller, nonbreeding juvenile."""
@@ -311,6 +395,8 @@ class GrazingTrial:
                     newborn_scale=self.newborn_scale,
                     breeding_days=self.breeding_days,
                     movement=asdict(self.movement),rng=self.rng.bit_generator.state)
+        if self.scenario is not None:
+            data['scenario'] = self.scenario
         with TemporaryDirectory() as tmp:
             file = Path(tmp)/'world.npz'
             self.world.save(file)
@@ -354,4 +440,5 @@ class GrazingTrial:
                 trial.movement = Movement(**data['movement'])
                 trial.rng.bit_generator.state = data['rng']
             trial.history = data['history']
+            trial.scenario = data.get('scenario')
             return trial

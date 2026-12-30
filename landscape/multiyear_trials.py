@@ -2,12 +2,8 @@
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 
-import numpy as np
-
-from .annual_grazing import DAYS, ENTRY_DAY
-from .foraging import Movement
-from .grazing import Grazer, GrazingTrial, Physiology
-from .integrated import Integrated
+from .annual_grazing import DAYS
+from .scenario import build, scenario
 from .spatial_check import write
 
 YEAR_DAYS = DAYS
@@ -31,19 +27,11 @@ def census(trial, founders):
 
 def run(task):
     n, weather = task
-    world = Integrated(n=n, strategies=('fast', 'saver'), movement='both')
-    world.configure(dict(weather='seasonal', climate_seed=weather))
-    world.run(ENTRY_DAY)
-    traits = Physiology(tissue_fraction=.1)
     rows = []
     for seed, reproduction in product(range(2), (False, True)):
-        cells = np.random.default_rng(200 + seed).choice(n * n, 12 if n == 12 else 16, replace=False)
-        founders = [str(i) for i in range(4)]
-        animals = [Grazer(name, *divmod(int(cell), n), traits.capacity_mj, traits)
-                   for name, cell in zip(founders, cells[:4])]
-        trial = GrazingTrial(world.branch(), animals, seed=100 + seed,
-                             movement=Movement('directed'), starvation_days=14,
-                             reproduction=reproduction)
+        spec = scenario(n, weather, seed, reproduction)
+        trial, _, _ = build(spec)
+        founders = [str(i) for i in range(spec.founders)]
         trial.run(YEAR_DAYS)
         year = census(trial, founders)
         trial.run(FOLLOW_DAYS - YEAR_DAYS)

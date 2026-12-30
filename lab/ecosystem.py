@@ -10,6 +10,7 @@ import numpy as np
 from landscape.integrated import Integrated
 from landscape.foraging import Movement
 from landscape.grazing import Grazer, GrazingTrial, Physiology
+from landscape.scenario import PRESET, build, scenario
 from landscape.weather import calendar
 
 SAVES = Path(__file__).parent/'saves'/'ecosystem'
@@ -83,6 +84,20 @@ class EcosystemLab:
         self.active_trial = GrazingTrial(w,[],movement=Movement('directed'),seed=seed)
         self.control_trial = self.active_trial.branch()
         self.fork = day
+        self.scenario = None
+
+    def load_preset(self, name, seed=0, n=12, placement=0, reproduction=False):
+        if name != PRESET:
+            raise ValueError('Unknown ecosystem preset')
+        spec = scenario(n, seed, placement, reproduction)
+        trial, control, config = build(spec)
+        self.active_trial = trial
+        self.control_trial = GrazingTrial(control, [], residual=spec.residual_g_m2,
+                                          movement=trial.movement,
+                                          seed=spec.decision_seed + spec.placement_seed)
+        self.control_trial.scenario = config
+        self.fork = trial.world.day
+        self.scenario = config
 
     def saves(self):
         return sorted((p.stem for p in SAVES.glob('Day *.zip')),reverse=True)
@@ -95,6 +110,8 @@ class EcosystemLab:
             with ZipFile(root/'pair.zip','w') as archive:
                 archive.writestr('fork',str(self.fork))
                 archive.writestr('format','grazing-pair-1')
+                if getattr(self, 'scenario', None) is not None:
+                    archive.writestr('scenario', json.dumps(self.scenario, allow_nan=False))
                 for key,trial in [('active',self.active_trial),('control',self.control_trial)]:
                     trial.save(root/key)
                     archive.write(root/key,key)
@@ -119,12 +136,15 @@ class EcosystemLab:
                     world = Integrated.load(path)
                     trials.append(GrazingTrial(world,[],movement=Movement('directed'),
                                                seed=world.settings['climate_seed']))
+            saved_scenario = (json.loads(archive.read('scenario'))
+                              if 'scenario' in archive.namelist() else None)
         w,c = (trial.world for trial in trials)
         if (w.day!=c.day or not 0<=fork<=w.day or w.z.shape!=c.z.shape
                 or w.strategies!=('fast','saver') or c.strategies!=w.strategies):
             raise ValueError('Incompatible ecosystem pair')
         self.active_trial,self.control_trial = trials
         self.fork = fork
+        self.scenario = saved_scenario if saved_scenario is not None else trials[0].scenario
 
     def handle(self,msg):
         w,op = self.world,msg['op']
@@ -141,6 +161,9 @@ class EcosystemLab:
                         trial.world.step()
         elif op=='reset':
             self.reset(msg['seed'],msg['n'],msg['day'])
+        elif op=='preset':
+            self.load_preset(msg.get('name'), msg.get('seed',0), msg.get('n',12),
+                             msg.get('placement',0), msg.get('reproduction',False))
         elif op=='branch':
             self.control_trial,self.fork = self.active_trial.branch(),w.day
             note = 'Control copied from the experiment'
@@ -200,7 +223,7 @@ class EcosystemLab:
 
     def frame(self,note=''):
         w = self.world
-        return dict(reproduction_enabled=self.active_trial.reproduction,
+        frame = dict(reproduction_enabled=self.active_trial.reproduction,
                     starvation_enabled=self.active_trial.starvation_days is not None,
                     travel_protected=self.active_trial.movement.travel_buffer_mj>0,
                     n=len(w.z),day=w.day,date=calendar(w.day),fork=self.fork,
@@ -211,3 +234,6 @@ class EcosystemLab:
                     control=snapshot(self.control,self.control_trial.animals,self.control_trial.history,
                                      self.control_trial.deaths,self.control_trial.shortfalls,
                                      self.control_trial.births,self.control_trial.population))
+        if getattr(self, 'scenario', None) is not None:
+            frame['scenario'] = self.scenario
+        return frame
