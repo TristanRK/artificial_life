@@ -2,7 +2,7 @@
 
 Status: ready for independent review. Milestone B has not started.
 
-Commit: 6c3bd4f Reproduce the lifecycle scenario and diagnose forage before changing defaults
+Commit: a1231e7 Reproduce the lifecycle scenario and diagnose forage before changing defaults. A following commit records this hash in the handoff.
 
 ## Done
 
