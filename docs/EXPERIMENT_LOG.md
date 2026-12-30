@@ -485,3 +485,7 @@ Walked the documented grazing, inspection, drought or clearance, and save-restor
 ## 2026-12-24 · Version 0.2 field calibration
 
 [Field calibration](landscape/seasonal/FieldCalibration.md) · Female mass, maintenance, reference intake and digestibility match Shepstone et al. 2025. Newborn mass 37 kg does not match cited births of 21.74–25 kg. The 0.5 kg/day growth cap does not match cited first-year gains of 0.230–0.265 kg/day. Hatfield harvest mean absolute errors remain 58.9 and 56.8 g/m².
+
+## 2026-12-30 · Version 0.2 harvest recovery
+
+[Harvest recovery](landscape/seasonal/HarvestRecovery.md) · Doubling plant growth matches the current-rule Hatfield harvest mean. Across 96 two-year runs, year-2 survivors and second-generation births remain 0. Floor meals stay mostly outside 16 m.

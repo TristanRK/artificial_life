@@ -79,7 +79,12 @@ herd extinct. Those default plant rates stay. The [field
 calibration](landscape/seasonal/FieldCalibration.md) finds that the female
 stocking estimates match the reference grazer, while newborn mass, the
 growth cap and the Hatfield harvests do not match the retrieved field
-quantities. The kept defaults stay.
+quantities. The kept defaults stay. A [harvest-recovery
+check](landscape/seasonal/HarvestRecovery.md) doubles plant growth so the
+current-rule Hatfield mean matches 94.8 g/m². Dry-season recovery stays at
+0.12 because raising it does not move that harvest mean. At the tissue
+floor a meal is still usually outside 16 m, and every two-year herd still
+goes extinct. The kept defaults stay.
 
 The earlier chronology below is retained.
 
@@ -456,3 +461,7 @@ The user accepted Version 0.1 on 23 December 2026 after walking the app.
 ## 2026-12-24 · Version 0.2 field calibration
 
 [Field calibration](landscape/seasonal/FieldCalibration.md) · The female stocking estimates match the reference grazer. Newborn mass, the growth cap and the Hatfield harvests do not match the retrieved field quantities. Several lifecycle observations are missing. Keep the defaults. Next decide the judgment calls, starting with newborn mass and the daily growth cap.
+
+## 2026-12-30 · Version 0.2 harvest recovery
+
+[Harvest recovery](landscape/seasonal/HarvestRecovery.md) · Growth scale 2.00 brings the current-rule Hatfield mean from 37.1 to 94.9 g/m². Restart rates of 0.24 and 0.48 leave that mean near 37 g/m², so recovery stays at 0.12. Across 96 matched lifecycle runs, year-2 survivors and second-generation births remain 0. Two maturations occur, both at the harvest-matched rate. At the tissue floor a meal is still usually outside 16 m. Keep the defaults.

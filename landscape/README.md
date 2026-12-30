@@ -147,3 +147,5 @@ opt-in mixed stand, per-strategy water and mass records and recovery controls.
 [Plant rates](../docs/landscape/seasonal/PlantRates.md) finds that half, default and double water demand, stress loss and reserve allocation still leave every two-year herd extinct.
 
 [Field calibration](../docs/landscape/seasonal/FieldCalibration.md) finds that the female stocking estimates match the reference grazer, while newborn mass, the growth cap and the Hatfield harvests do not match the retrieved field quantities.
+
+[Harvest recovery](../docs/landscape/seasonal/HarvestRecovery.md) finds that doubling plant growth matches the Hatfield harvest mean and still leaves every two-year herd extinct.
