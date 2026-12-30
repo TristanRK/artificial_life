@@ -1,8 +1,16 @@
 # Version 0.2 · From a grazing experiment to population feedback
 
-Review of commit 4106a49, 30 December 2026. Start with **A** below. Keep the accepted 0.1 app and published scenarios reproducible. This is a proposed release contract for Cursor, subject to review at each milestone.
+Review of commit 4106a49, 30 December 2026. Follow the current milestone below. Keep the accepted 0.1 app and published scenarios reproducible. This is a proposed release contract for Cursor, subject to review at each milestone.
 
-**Current milestone · 30 December 2026** — A is implemented and waiting for independent review. See [Milestone A](landscape/seasonal/MilestoneA.md) and the [handoff](landscape/seasonal/MilestoneAHandoff.md). Do not start B until that review.
+**Independent review · 30 December 2026 · 9580149** — Proceed to B on the 192 m patch. Keep 96 m as the harsh comparison. A establishes scenario parity and a reproducible depletion problem. Its allocation diagnostic needs a mobile one-stop comparator before drawing conclusions about a second bite. See [A results](landscape/seasonal/MilestoneA.md) and [original handoff](landscape/seasonal/MilestoneAHandoff.md).
+
+### B0 · Correct the comparator first
+
+- In landscape/forage_access.py, retain allocate_local as a stationary baseline. Add a one-stop mode to the same deterministic shared-stock search as allocate_two_stop. Keep reach, energy, stubble, daily allowance, name order and tie-breaking identical. Use a shared implementation with the second search disabled for one stop. Test a rich neighbouring cell, complementary partial cells, competing claims and zero energy.
+- Independent check on the 24 original no-birth trajectories up to day 425 or extinction, summed across all live-herd dawns. At 192 m two stops beat one mobile stop on 1,109 of 2,891 days, adding 1,781.22 kg to 40,211.79 kg (+4.43%). At 96 m the result was 780 of 1,626 days, adding 1,300.83 kg to 19,452.25 kg (+6.69%). One 96 m day had lower two-stop intake due to sequential claims. Compare totals with a tolerance and report losses too. These are optimistic same-dawn opportunities, with no counterfactual depletion propagated. The realized treatment can behave differently.
+- In landscape/milestone_a.py classify seasons by dawn day before step. Entry on day 60 gives 120 wet feeding days through dawn 179. The current 1,428 wet rows per width reflect a one-day shift. Keep completed-day event labels separately. Compare access against living dawn demand. Retain four-founder demand for the resource benchmark. On 432 of 2,891 larger-patch days and 342 of 1,626 smaller-patch days fewer than four founders remained. Report complete-herd and survivor results separately.
+- The ungrazed positive-gains account is a stock index. Its total cannot establish that daily withdrawals are feasible through the dry season. Add a daily depletion-aware global reference with explicit withdrawal policy before claiming carrying capacity. State the policy's limits. Treat the two ledger closures as related identities because shoot closure uses observed changes of all other pools. Label allocation as net reserve and dormant change, and dispersal as residual litter change. Persist each run's scenario config or a keyed manifest in the CLI output. diagnose currently returns config but the writer drops it.
+- Regenerate the A diagnostic tables with clear version labels. Preserve the historical outputs and require identical original census keys and values. The independent review reran the 28 focused tests successfully. Review the B0 comparison against the counts above, then implement B1 using section B below. Carry the controls through both widths. Report first-year and two-year survival, cumulative unmet demand per live animal-day, travel, ingestion and remaining forage by paired run. Review before starting C.
 
 ## Where we stand
 
@@ -51,4 +59,4 @@ Implement a selectable one- or two-bout policy. Start with the same 16 m daily p
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is A only.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Next Cursor task is B0, then B1 if the baseline checks pass.

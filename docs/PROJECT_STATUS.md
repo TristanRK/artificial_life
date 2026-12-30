@@ -1,6 +1,6 @@
 # Project status · 23 December 2026
 
-**Current work · 30 December 2026** — [Milestone A](landscape/seasonal/MilestoneA.md) is ready for independent review. See the [Version 0.2 plan](VERSION_0_2_PLAN.md). Do not start B until that review.
+**Current work · 30 December 2026** — Independent review supports moving to B. Start with the mobile one-stop baseline in [B0](VERSION_0_2_PLAN.md) before implementing two feeding bouts.
 
 Phase 3J usability work is in place on phase-3d/body-condition. Start
 Living Landscape.command and follow the
