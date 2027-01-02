@@ -6,7 +6,7 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
-**Current work · 2 January 2027** — [C3 feeding reviewed](landscape/seasonal/MilestoneC3Review.md). Correct seasonal timing in C3.1 before C4 evidence review. Preserve defaults and hold lifecycle changes.
+**Current work · 2 January 2027** — [C3.1 seasonal timing handed off](landscape/seasonal/MilestoneC3.1Handoff.md). Review that correction before the C4 evidence review. Preserve defaults and hold lifecycle changes.
 
 ### B0 · Correct the comparator first
 
@@ -71,7 +71,7 @@ Decision: if low-density supply can sustain the fixed schedule but animals fail,
 3. Test one local comparator using the origin and a cumulative 16 m path within dawn vision, with existing travel costs. Enumerate affordable paths, maximize immediate net energy and document ties. Use one capped request, real debits, one settlement and one plant step. Test distance, affordability, stubble, no duplicate consumption, mass and energy closure.
 4. For each weather and season explain the timing of shortages under both withdrawal policies and the animal arms. Include day 362 on weather 1. Quantify unmet kg, longest streak, dry-season carryover and condition at 790. If local feeding fails, review evidence for movement scale and seasonal edible forage before selecting a mechanism. Keep weather 6–7 reserved. Return for review before tuning, adding pools, enabling births or changing app defaults.
 
-### C3.1 · Next Cursor assignment
+### C3.1 · Seasonal timing handed off
 
 - Fix season labels using the forcing calendar and configured wet days. Keep year and phase separate. Test both sides of dawns 180, 365, 545 and 730. Retain original artifacts and publish corrected daily animal and withdrawal data. Reconcile the [independent counts](landscape/seasonal/MilestoneC3Review.md), unmet kg, longest continuous shortages across boundaries and carryover. Correct the C3 report. Confirm identical survival, intake and trajectories.
 - For each shortage show its timing relative to actual rainfall, shoot recovery above stubble and sustained return to maintenance. Distinguish the first paid day from reserve and tissue recovery. Show unfinished episodes. Trace weather 5 placement 1 before day 228 using local and global edible stock, affordable paths, energy and intake. Contrast with weather 3 global depletion.

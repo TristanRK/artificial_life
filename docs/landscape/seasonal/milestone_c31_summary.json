@@ -1,0 +1,281 @@
+{
+  "version": "c3.1-seasonal-1",
+  "review_matches": true,
+  "review": [
+    {
+      "weather": 0,
+      "policy": "richest",
+      "counts": [
+        0,
+        0,
+        0,
+        15,
+        14
+      ],
+      "match": true,
+      "unmet_kg": 110.66759744642808,
+      "longest": 29,
+      "carryover_365": 80.32248708218296,
+      "carryover_730": 0.38580325025847945
+    },
+    {
+      "weather": 0,
+      "policy": "proportional",
+      "counts": [
+        0,
+        0,
+        0,
+        11,
+        15
+      ],
+      "match": true,
+      "unmet_kg": 94.07645088780714,
+      "longest": 26,
+      "carryover_365": 131.373275458283,
+      "carryover_730": 0.47095315796596005
+    },
+    {
+      "weather": 1,
+      "policy": "richest",
+      "counts": [
+        0,
+        3,
+        2,
+        12,
+        12
+      ],
+      "match": true,
+      "unmet_kg": 107.62181001412836,
+      "longest": 24,
+      "carryover_365": 0.44685941632447046,
+      "carryover_730": 0.38700709169815845
+    },
+    {
+      "weather": 1,
+      "policy": "proportional",
+      "counts": [
+        0,
+        0,
+        0,
+        15,
+        13
+      ],
+      "match": true,
+      "unmet_kg": 105.23404262008164,
+      "longest": 28,
+      "carryover_365": 20.30052366733424,
+      "carryover_730": 0.3349757362778571
+    },
+    {
+      "weather": 2,
+      "policy": "richest",
+      "counts": [
+        0,
+        0,
+        0,
+        11,
+        15
+      ],
+      "match": true,
+      "unmet_kg": 94.97933834874718,
+      "longest": 26,
+      "carryover_365": 55.54477797091083,
+      "carryover_730": 0.4115839429378906
+    },
+    {
+      "weather": 2,
+      "policy": "proportional",
+      "counts": [
+        0,
+        0,
+        0,
+        8,
+        16
+      ],
+      "match": true,
+      "unmet_kg": 84.73185727933412,
+      "longest": 24,
+      "carryover_365": 87.28889808541668,
+      "carryover_730": 0.599867232780018
+    },
+    {
+      "weather": 3,
+      "policy": "richest",
+      "counts": [
+        0,
+        43,
+        60,
+        0,
+        0
+      ],
+      "match": true,
+      "unmet_kg": 383.0703276680603,
+      "longest": 102,
+      "carryover_365": 0.4365599918440847,
+      "carryover_730": 361.41972639163606
+    },
+    {
+      "weather": 3,
+      "policy": "proportional",
+      "counts": [
+        0,
+        32,
+        59,
+        0,
+        0
+      ],
+      "match": true,
+      "unmet_kg": 331.10183141321215,
+      "longest": 90,
+      "carryover_365": 0.33980710503522454,
+      "carryover_730": 364.24101623186874
+    },
+    {
+      "weather": 4,
+      "policy": "richest",
+      "counts": [
+        0,
+        43,
+        14,
+        0,
+        0
+      ],
+      "match": true,
+      "unmet_kg": 215.228668698196,
+      "longest": 57,
+      "carryover_365": 0.4498976389945041,
+      "carryover_730": 246.9580830699622
+    },
+    {
+      "weather": 4,
+      "policy": "proportional",
+      "counts": [
+        0,
+        34,
+        13,
+        0,
+        0
+      ],
+      "match": true,
+      "unmet_kg": 182.2469567445706,
+      "longest": 47,
+      "carryover_365": 0.3463920845219876,
+      "carryover_730": 150.07398613387613
+    },
+    {
+      "weather": 5,
+      "policy": "richest",
+      "counts": [
+        0,
+        42,
+        10,
+        0,
+        0
+      ],
+      "match": true,
+      "unmet_kg": 193.31105636668227,
+      "longest": 52,
+      "carryover_365": 0.6179982668680506,
+      "carryover_730": 421.1150664392969
+    },
+    {
+      "weather": 5,
+      "policy": "proportional",
+      "counts": [
+        0,
+        28,
+        10,
+        0,
+        0
+      ],
+      "match": true,
+      "unmet_kg": 141.25459738227497,
+      "longest": 38,
+      "carryover_365": 0.35449646335256274,
+      "carryover_730": 223.09969606531658
+    }
+  ],
+  "run_mismatches": [],
+  "day_mismatches": 0,
+  "withdrawal_mismatches": [],
+  "stranding_mismatches": [],
+  "global_daily_duplicates": true,
+  "local_daily_duplicates": false,
+  "first_shortage_phases": [
+    "dry"
+  ],
+  "stranding_last": {
+    "version": "c3.1-seasonal-1",
+    "weather": 5,
+    "seed": 1,
+    "dawn_day": 227,
+    "year": 1,
+    "phase": "dry",
+    "rain_mm": 0.0,
+    "row": 0,
+    "col": 0,
+    "end_row": 0,
+    "end_col": 0,
+    "global_edible_kg": 1474.11012614271,
+    "local_edible_kg": 0.0,
+    "best_local_cell_kg": 0.0,
+    "affordable_paths": 1,
+    "path_length_m": 0,
+    "path": "0:0",
+    "dawn_energy_mj": 0.0,
+    "dawn_reserve_mj": 0.0,
+    "dawn_tissue_mj": 0.0,
+    "intake_kg": 0.0,
+    "request_kg": 5.18,
+    "cells_used": 0,
+    "unpaid_maintenance_mj": 33.35,
+    "reserve_mj": 0.0,
+    "tissue_mj": 0.0
+  },
+  "stranding_dawn_227": {
+    "version": "c3.1-seasonal-1",
+    "weather": 5,
+    "seed": 1,
+    "dawn_day": 227,
+    "year": 1,
+    "phase": "dry",
+    "rain_mm": 0.0,
+    "row": 0,
+    "col": 0,
+    "end_row": 0,
+    "end_col": 0,
+    "global_edible_kg": 1474.11012614271,
+    "local_edible_kg": 0.0,
+    "best_local_cell_kg": 0.0,
+    "affordable_paths": 1,
+    "path_length_m": 0,
+    "path": "0:0",
+    "dawn_energy_mj": 0.0,
+    "dawn_reserve_mj": 0.0,
+    "dawn_tissue_mj": 0.0,
+    "intake_kg": 0.0,
+    "request_kg": 5.18,
+    "cells_used": 0,
+    "unpaid_maintenance_mj": 33.35,
+    "reserve_mj": 0.0,
+    "tissue_mj": 0.0
+  },
+  "pair_counts": {
+    "both_survive": 0,
+    "both_die": 78,
+    "rescue": 6,
+    "harm": 24
+  },
+  "wet_shortage_days": 253,
+  "shortage_days": 550,
+  "reserved_weather": [
+    6,
+    7
+  ],
+  "defaults": {
+    "bouts": 1,
+    "travel_m": 16,
+    "vision_m": 16,
+    "exploration": 0.1
+  }
+}

@@ -15,6 +15,7 @@ from .grazing import settle
 from .multiyear_trials import FOLLOW_DAYS, census
 from .scenario import build, scenario
 from .spatial_check import write
+from .weather import DEFAULTS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/landscape/seasonal'
@@ -35,12 +36,18 @@ LOCAL_VISION_M = 16.
 LOCAL_PATH_M = 16.
 
 
-def season(day):
-    if day < 180:
-        return 'wet'
-    if day < 365:
-        return 'dry'
-    return 'next_rain'
+def season(day, wet_days=None, year_days=365):
+    """Return the forcing phase. Year and phase stay separate."""
+    wet_days = DEFAULTS['wet_days'] if wet_days is None else wet_days
+    return 'wet' if day % year_days < wet_days else 'dry'
+
+
+def season_year(day, year_days=365):
+    return day // year_days + 1
+
+
+def world_wet_days(world):
+    return int(world.settings['wet_days'])
 
 
 def pool_cap(world, animal, cap, residual=10.):
@@ -220,7 +227,8 @@ def run_case(task):
         streak = trial.shortfalls.get(animal.name, 0) if trial.animals else spec.starvation_days
         days.append(dict(
             version=VERSION, weather=weather, seed=placement, arm=arm, dawn_day=dawn,
-            season=season(dawn), stock_kg=stock, request_kg=request, intake_kg=intake,
+            season=season(dawn, world_wet_days(trial.world)),
+            stock_kg=stock, request_kg=request, intake_kg=intake,
             cells_used=len(cells), travel_mj=travel, path=route, ties=ties,
             paid_maintenance_mj=paid, unpaid_maintenance_mj=unpaid,
             required_maintenance_mj=paid + unpaid,
@@ -288,7 +296,8 @@ def withdrawal_days(task):
         world.step()
         rows.append(dict(
             version=VERSION, weather=weather, seed=placement, policy=policy,
-            dawn_day=dawn, season=season(dawn), stock_kg=stock, taken_kg=taken,
+            dawn_day=dawn, season=season(dawn, world_wet_days(world)),
+            stock_kg=stock, taken_kg=taken,
             unmet_kg=max(0., MEAL_KG - taken), short=taken + 1e-9 < MEAL_KG,
         ))
     flags = [row['short'] for row in rows]
@@ -302,7 +311,6 @@ def withdrawal_days(task):
             carryover_730_kg=next(row['stock_kg'] for row in rows if row['dawn_day'] == 730),
             wet_short=sum(row['short'] and row['season'] == 'wet' for row in rows),
             dry_short=sum(row['short'] and row['season'] == 'dry' for row in rows),
-            next_rain_short=sum(row['short'] and row['season'] == 'next_rain' for row in rows),
             day_362_short=next(row['short'] for row in rows if row['dawn_day'] == 362),
             day_362_stock_kg=next(row['stock_kg'] for row in rows if row['dawn_day'] == 362),
         ),
@@ -362,7 +370,8 @@ def decide(summaries, withdrawals):
         decision=decision, reason=reason,
         local_survivors=local_survivors, unlimited_survivors=unlimited_survivors,
         withdrawal_failure=withdrawal_failure,
-        paired_local_rescues=local_survivors,
+        paired_local_rescues=0,
+        local_survivors_are_not_rescues=True,
     )
 
 

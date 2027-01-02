@@ -29,9 +29,11 @@ All 12 local runs died. Extinction ranged from day 228 to day 382. Placement cha
 
 ## Seasonal timing
 
-No fixed withdrawal missed demand during the wet season. Weather 0 and 2 first failed after dawn 715. Weather 1 is split: richest-first stock on dawn 362 was 1.22 kg and the meal was short, while proportional withdrawal first failed on dawn 715. Weather 3–5 failed in the first dry season, from dawn 322 to dawn 337. Both policies failed on every run. Fixed withdrawals continued through day 790 after animal death.
+The original C3 season labels treated every dawn from 365 onward as `next_rain`. That label is wrong. The forcing calendar repeats a 180-day wet window each 365 days. The original files keep those labels. Corrected counts, rainfall and recovery are in [Milestone C3.1](MilestoneC3.1.md).
 
-Unlimited pooling died on weather 3–5 on days 355–357, after first unpaid maintenance on dawn 341–343. Three-cell pooling on weather 1 died on day 389, after the dawn 362 richest-first shortage. Local deaths followed 14 unpaid days.
+On placement 0, 253 of 550 withdrawal shortage days fall inside wet windows. Every first shortage starts in a dry window. Weather 0 and 2 first failed after dawn 715, then continued past dawn 730. Weather 1 richest-first stock on dawn 362 was 1.22 kg and the meal was short for dawns 362–366, including wet dawns 365–366; proportional withdrawal first failed on dawn 715. Weather 3–5 failed in the first dry season, from dawn 322 to dawn 337, and remained short after dawn 365. Both policies failed on every run. Fixed withdrawals continued through day 790 after animal death.
+
+Unlimited pooling died on weather 3–5 on days 355–357, after first unpaid maintenance on dawn 341–343. Three-cell pooling on weather 1 died on day 389, after the dawn 362 richest-first shortage. Local deaths followed 14 unpaid days. Weather 5 placement 1 died on day 228 with about 1,474 kg still edible on the grid.
 
 ## Decision
 
