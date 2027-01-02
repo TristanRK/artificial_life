@@ -1,6 +1,6 @@
 # Project status · 23 December 2026
 
-**Current work · 30 December 2026** — [C3 feeding diagnostics are ready for independent review](landscape/seasonal/MilestoneC3.md). Preserve app defaults and hold lifecycle changes.
+**Current work · 2 January 2027** — [C3 feeding reviewed](landscape/seasonal/MilestoneC3Review.md). Correct seasonal timing in C3.1 before C4 evidence review. Preserve defaults and hold lifecycle changes.
 
 Phase 3J usability work is in place on phase-3d/body-condition. Start
 Living Landscape.command and follow the

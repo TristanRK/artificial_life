@@ -6,7 +6,7 @@ Review of commit 4106a49, 30 December 2026. Follow the current milestone below. 
 
 **Review of 0194645 · 30 December 2026** — B0 passes. Keep one bout as default. Correct B1 and rerun the paired experiment before closing B. C resource accounting on the one-bout control can proceed independently. [Review and Cursor checklist](landscape/seasonal/MilestoneBReview.md).
 
-**Current work · 30 December 2026** — [C3 feeding diagnostics are ready for independent review](landscape/seasonal/MilestoneC3.md). Preserve app defaults and hold lifecycle changes.
+**Current work · 2 January 2027** — [C3 feeding reviewed](landscape/seasonal/MilestoneC3Review.md). Correct seasonal timing in C3.1 before C4 evidence review. Preserve defaults and hold lifecycle changes.
 
 ### B0 · Correct the comparator first
 
@@ -64,12 +64,22 @@ Decision: if low-density supply can sustain the fixed schedule but animals fail,
 3. Compare the free whole-grid single-cell arm with a diagnostic that takes the same animal request across multiple cells, richest first with deterministic ties. Debit real shoots above stubble, settle energy once and step plants once. Test mass and energy closure, partial meals and no double withdrawal. Keep this outside app defaults. Track separate fixed maintenance withdrawals under richest-first and proportional removal through day 790 even after death. Report unmet kg, longest shortage and dry-season carryover by weather.
 4. If pooling rescues survival, investigate feasible local routes next. If both withdrawal policies fail, quantify seasonal deficits and review standing-dry evidence. Report mixed results by weather and distinguish early mortality from later shortages. Return for review before using weather 6–7, changing physiology, adding forage or enabling births. The scenario constructor currently accepts only weather 0–5.
 
-### C3 · Diagnostics complete, awaiting review
+### C3 · Feeding reviewed, seasonal analysis open
 
 1. Apply the [C2 review corrections](landscape/seasonal/MilestoneC2Review.md) with regression tests. Keep original results traceable. Replay the six weather blocks and two placements, one adult on 192 m, through day 790 or death. Report duplicate placement histories explicitly.
 2. Compare free global richest-first caps of 1, 2, 3 and unlimited with identical tie rules. Reproduce the review table. Record cells used, daily stock, request, intake, paid and unpaid maintenance, reserve, tissue, starvation streak and recovery. Keep fixed withdrawals going after death.
 3. Test one local comparator using the origin and a cumulative 16 m path within dawn vision, with existing travel costs. Enumerate affordable paths, maximize immediate net energy and document ties. Use one capped request, real debits, one settlement and one plant step. Test distance, affordability, stubble, no duplicate consumption, mass and energy closure.
 4. For each weather and season explain the timing of shortages under both withdrawal policies and the animal arms. Include day 362 on weather 1. Quantify unmet kg, longest streak, dry-season carryover and condition at 790. If local feeding fails, review evidence for movement scale and seasonal edible forage before selecting a mechanism. Keep weather 6–7 reserved. Return for review before tuning, adding pools, enabling births or changing app defaults.
+
+### C3.1 · Next Cursor assignment
+
+- Fix season labels using the forcing calendar and configured wet days. Keep year and phase separate. Test both sides of dawns 180, 365, 545 and 730. Retain original artifacts and publish corrected daily animal and withdrawal data. Reconcile the [independent counts](landscape/seasonal/MilestoneC3Review.md), unmet kg, longest continuous shortages across boundaries and carryover. Correct the C3 report. Confirm identical survival, intake and trajectories.
+- For each shortage show its timing relative to actual rainfall, shoot recovery above stubble and sustained return to maintenance. Distinguish the first paid day from reserve and tissue recovery. Show unfinished episodes. Trace weather 5 placement 1 before day 228 using local and global edible stock, affordable paths, energy and intake. Contrast with weather 3 global depletion.
+- Compute paired outcomes by weather and placement with named controls. Test both survive, both die, rescue and harm. Verify duplicate histories from daily rows. Retain weather 6–7 for confirmation.
+
+### C4 · Evidence review before implementation
+
+Compare the model's cell size, daily route length, vision, bite aggregation and patch boundaries with evidence for the intended grazer and habitat. Separate cumulative daily travel from displacement. Review seasonal green and standing-dry edible mass, quality and regrowth timing with primary sources, units, uncertainty and applicability. Identify unsupported assumptions. Recommend one discriminating experiment with a stated failure criterion. Return for review before changing movement, forage pools, physiology, births or app defaults.
 
 ### C · Establish a defensible resource regime and lifecycle
 
@@ -85,4 +95,4 @@ Decision: if low-density supply can sustain the fixed schedule but animals fail,
 
 ## How to hand work back
 
-For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. C3 is ready for review. Return before changing lifecycle rules.
+For each gate, send the commit, diff summary, test commands and results, comparison table, assumptions, counterexamples and one decision requiring review. Keep the narrative in short linked reports. Update the current milestone here and avoid appending the entire research history to every earlier report. Return after C3.1 and the C4 evidence review before selecting a mechanism.
